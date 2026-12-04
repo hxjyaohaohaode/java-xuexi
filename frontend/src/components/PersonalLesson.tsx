@@ -13,6 +13,7 @@ import type {
 } from '../types';
 import { ErrorNotice, Loading } from './ui';
 import { CoursewareStudy } from './CoursewareStudy';
+import { LessonOutline } from './LessonOutline';
 
 const Player = lazy(() => import('./MaicLessonPlayer'));
 const strategies = {
@@ -318,6 +319,10 @@ export function PersonalLesson({
               {generation.busy ? '正在更新…' : '按最新学习记录更新课件'}
             </button>
           </div>
+          <details className="personal-outline-editor">
+            <summary>编排本节大纲</summary>
+            <LessonOutline key={plan.id} plan={plan} onSaved={setPlan} />
+          </details>
           {can('STUDY_WORKFLOW') && <CoursewareStudy key={plan.id} plan={plan} scope={scope} />}
         </>
       )}

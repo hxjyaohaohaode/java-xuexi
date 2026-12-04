@@ -1,6 +1,6 @@
 # 联动课堂运行验收记录
 
-这是当前实现的实测记录，不是最终课程成绩或完整产品验收。生成时间：2026-11-27T10:39:11.784226+00:00。机器证据见 [runtime-check-results.json](runtime-check-results.json)，由 [record_verification.py](../scripts/record_verification.py)读取实际测试输出生成；源码摘要变化必须重新核对相关门禁。
+这是当前实现的实测记录，不是最终课程成绩或完整产品验收。生成时间：2026-12-04T13:41:41.509521+00:00。机器证据见 [runtime-check-results.json](runtime-check-results.json)，由 [record_verification.py](../scripts/record_verification.py)读取实际测试输出生成；源码摘要变化必须重新核对相关门禁。
 
 ## 课程组交付的来源
 
@@ -10,21 +10,22 @@
 
 | 门禁 | 已观察的结果 | 证明边界 |
 |---|---|---|
-| Java/Maven | 500 项，失败/错误/跳过均为 0 | 固定语言语义、账户/会话、SQL/HTTP、编译协议、学习任务/模型协议夹具、发布、素材与原生文件导出回归 |
-| 契约与架构 | 835 项通过；135 个 implemented / 0 个 planned 操作 | 真实路由、schema、模块依赖、索引和文档对应；数量不是产品完成率 |
-| MySQL 8.4 | 207 项；92 张业务表；18 条迁移 | 真实 MySQL 建表、复合外键、唯一性、CHECK、JSON及评测/导入/审核/状态约束 |
+| Java/Maven | 506 项，失败/错误/跳过均为 0 | 固定语言语义、账户/会话、SQL/HTTP、编译协议、学习任务/模型协议夹具、发布、素材与原生文件导出回归 |
+| 契约与架构 | 859 项通过；140 个 implemented / 0 个 planned 操作 | 真实路由、schema、模块依赖、索引和文档对应；数量不是产品完成率 |
+| MySQL 8.4 | 208 项；94 张业务表；19 条迁移 | 真实 MySQL 建表、复合外键、唯一性、CHECK、JSON及评测/导入/审核/状态约束 |
 | MySQL 隔离 | 2 项 | 实际 READ COMMITTED、锁后可见已提交写入，并有 REPEATABLE READ 对照 |
 | MySQL 内容服务 | 15 项 | 实际 JDBC 引擎证明；人工录入、审核hash、发布/激活及并发服务在真实 MySQL 上复跑 |
 | MySQL 账户与素材 | 22 项 | 实际 JDBC 引擎证明；账户关闭/会话/并发身份、UTC统计、上传/撤回/配额及下载隔离 |
-| MySQL v0.6 业务链 | 79 项 | 实际 JDBC 引擎证明；批量导入/原子回滚、修订对比、私有评测/容量/取消、TEXT独立审核判分、六类错题块、管理统计及个人课件生成和恢复 |
-| 编译 broker Python | 19 项 | 离线协议/边界/清理归属；真实容器隔离在远端 CI 独立执行 |
-| 验收脚本回归 | 20 项 | 临时 Git/进程夹具验证旧 PASS 复用、缺失测试、源码/JAR变化与驱动失败；不是实际 Maven、浏览器或数据库执行 |
-| H2 实际 HTTP/重启 | 162 项；259 次请求 | 单独进程、真实会话/CSRF、业务链、真实下载、重启保留与撤回后失效 |
-| MySQL 实际 HTTP/重启 | 177 项；262 次请求 | 同一应用包在真实 MySQL 上运行，独立 SQL 查询验证已写入事实 |
-| 前端类型/构建/单元 | 82 项单元通过；TypeScript 与 Vite 构建成功 | 编译与组件/状态逻辑；不等于真实浏览器布局验收 |
+| MySQL v0.6 业务链 | 84 项 | 实际 JDBC 引擎证明；批量导入/原子回滚、修订对比、私有评测/容量/取消、TEXT独立审核判分、六类错题块、管理统计及个人课件生成和恢复 |
+| 编译 broker Python | 23 项 | 离线协议/边界/清理归属；真实容器隔离在远端 CI 独立执行 |
+| 验收脚本回归 | 23 项 | 临时 Git/进程夹具验证旧 PASS 复用、缺失测试、源码/JAR变化与驱动失败；不是实际 Maven、浏览器或数据库执行 |
+| H2 实际 HTTP/重启 | 162 项；284 次请求 | 单独进程、真实会话/CSRF、业务链、真实下载、重启保留与撤回后失效 |
+| MySQL 实际 HTTP/重启 | 177 项；288 次请求 | 同一应用包在真实 MySQL 上运行，独立 SQL 查询验证已写入事实 |
+| 前端类型/构建/单元 | 84 项单元通过；TypeScript 与 Vite 构建成功 | 编译与组件/状态逻辑；不等于真实浏览器布局验收 |
 | 前端 DOM + 真实 HTTP | 24 条链通过 | 无服务端响应 mock；jsdom 驱动真实后端；不验证浏览器布局/原生下载 |
 | 双账户同课 | G01 · FOUNDATION / EXAMPLE_FIRST / REPAIR | 浏览器观测的首学、偏好及错因分镜，打开原判分，从课程恢复本人讲解幻灯片；私人导出独立授权 |
-| Chromium 浏览器 | 24 个检查段通过 | 真实浏览器操作同一份 JAR；CI 另行验证推送的提交 |
+| 资料与大纲联动 | 原件字节、全文检索、版本化移动、固定资料来源、不可变大纲及刷新恢复通过 | 真实注册账户、上传和文件库；撤回使正文来源失效；项目入口有七个学习步骤，程序执行由独立容器门禁另验 |
+| Chromium 浏览器 | 25 个检查段通过 | 真实浏览器操作同一份 JAR；CI 另行验证推送的提交 |
 
 Java 测试类汇总
 
@@ -52,6 +53,7 @@ Java 测试类汇总
 | `KnowledgeRuntimeTest` | 14 | 0 / 0 / 0 |
 | `LocalLearningToolsTest` | 8 | 0 / 0 / 0 |
 | `NotebookInteractionIntegrationTest` | 15 | 0 / 0 / 0 |
+| `OpenMaicExperienceTest` | 5 | 0 / 0 / 0 |
 | `PersonalCoursewareTest` | 8 | 0 / 0 / 0 |
 | `PrivateAssetsIntegrationTest` | 8 | 0 / 0 / 0 |
 | `RootArchitectureInvariantsTest` | 24 | 0 / 0 / 0 |
@@ -64,6 +66,7 @@ Java 测试类汇总
 | `TutorRuntimeTest` | 16 | 0 / 0 / 0 |
 | `WorkspaceArtifactReferenceTest` | 1 | 0 / 0 / 0 |
 | `WorkspaceContextSelectionTest` | 4 | 0 / 0 / 0 |
+| `MaterialPdfTest` | 1 | 0 / 0 / 0 |
 | `TextRubricTest` | 7 | 0 / 0 / 0 |
 | `BoundedDocumentTextTest` | 14 | 0 / 0 / 0 |
 | `InterestApplicationTest` | 1 | 0 / 0 / 0 |
@@ -114,8 +117,8 @@ python scripts/record_verification.py --check-snapshot
 
 ## 当前包与源码
 
-- JAR SHA-256：`149c014e1a43ee95d4644e2c7c0dbc07ecc2b289ef6d38fe9c7ab8ab477e1194`。
-- 源码文件数：460；SHA-256 摘要：`eb185120b052d8b55908b6c926a3a5755a0728805dbc789aa1064228b1705f61`。
+- JAR SHA-256：`72b3e2c9eab204b373919acf624f9ba9b10109b29534a7623abfd1f63ab78329`。
+- 源码文件数：489；SHA-256 摘要：`ed717384c70ff37f72c182808ea1843b96685265c4ea4be407d5a07962c529e1`。
 - 只有本记录与机器报告自身从源码摘要排除，避免循环hash；迁移、代码、契约、页面、锁文件、文档及CI均包含。
 - 发布提交的远端结果在 [GitHub Actions](https://github.com/hxjyaohaohaode/java-xuexi/actions)核对，不能把本地环境结果当成Java17/Ubuntu/Chromium结果。
 
@@ -123,4 +126,4 @@ python scripts/record_verification.py --check-snapshot
 
 真实供应商模型的教学效果、费用账单、通用任意工具调度、隔离编译服务的生产部署、生成式图像/音频/视频、全课程人工审核、生产负载与备份恢复、正式答辩和个人贡献均不在本轮PASS范围内。Docker 上的 Java/Python 运行和浏览器提交结果由 GitHub Actions 独立记录。逐模块剩余事项及代码入口见 [接手指南](../docs/02-modules.md)。最终40项课程验收保持独立，不因自动测试通过而自动升级。
 
-旧基线报告和重复字段字典已清理；历史保留在Git。V001–V018为合法升级链，由 `database/migrations.lock.json`锁定，不能为清理旧版本而删除。
+旧基线报告和重复字段字典已清理；历史保留在Git。V001–V019为合法升级链，由 `database/migrations.lock.json`锁定，不能为清理旧版本而删除。

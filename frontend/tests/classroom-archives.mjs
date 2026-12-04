@@ -28,7 +28,10 @@ export async function verifyPublishedClassrooms(page, workspaceId) {
   try {
     await page.setViewportSize({ width: 320, height: 850 });
     for (const topic of items) {
-      await page.getByRole('button', { name: '课程目录', exact: true }).click();
+      await page
+        .getByRole('navigation', { name: '手机课堂面板' })
+        .getByRole('button', { name: '目录', exact: true })
+        .click();
       await page
         .locator('.classroom-index button')
         .filter({ has: page.getByText(topic.code, { exact: true }) })

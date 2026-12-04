@@ -292,7 +292,7 @@ class Smoke:
             self.report["database"] = database
         else:
             self.env["TYPEFORGE_DB_URL"] = ("jdbc:h2:file:" + str(self.work / "typeforge") +
-                                           ";MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_ON_EXIT=FALSE;DEFAULT_NULL_ORDERING=HIGH")
+                                           ";MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_ON_EXIT=FALSE;WRITE_DELAY=0;DEFAULT_NULL_ORDERING=HIGH")
             self.env["TYPEFORGE_DB_USER"] = "sa"
             self.env["TYPEFORGE_DB_PASSWORD"] = ""
             self.report["engine"] = "H2 persistent file (not MySQL)"

@@ -20,6 +20,10 @@ it('retries a failed model lecture in place, switches to evidence mode, and rest
       id,
       workspaceId: plan.workspaceId,
       status: id === 'failed-model' ? 'FAILED' : 'COMPLETED',
+      steps: [],
+      spentTokens: 0,
+      planRevision: 1,
+      runEpoch: 1,
     };
   }
   const get = vi.spyOn(api, 'get').mockImplementation(async (path) => {

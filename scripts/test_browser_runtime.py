@@ -147,6 +147,10 @@ class BrowserRuntimeTest(unittest.TestCase):
             "TYPEFORGE_TUTOR_PROVIDER_URL", "TYPEFORGE_TUTOR_API_KEY", "TYPEFORGE_TUTOR_MODEL",
             "TYPEFORGE_EDITOR_USERS", "TYPEFORGE_ADMIN_USERS", "TYPEFORGE_TEST_EDITOR_AUTHOR",
             "TYPEFORGE_TEST_EDITOR_REVIEWER", "TYPEFORGE_TEST_EDITOR_PASSWORD", "TYPEFORGE_TEST_ADMIN_USERNAME")}
+        # The genuine Git inventory still needs the host executable search path on
+        # Windows. Keep OS plumbing while replacing every application setting.
+        host_environment = {name: value for name, value in os.environ.items()
+                            if name.upper() in {"PATH", "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT"}}
         socket = mock.MagicMock()
         socket.__enter__.return_value = socket
         socket.getsockname.return_value = ("127.0.0.1", 37123)
@@ -157,7 +161,7 @@ class BrowserRuntimeTest(unittest.TestCase):
             stack.enter_context(mock.patch.object(verification_inputs, "ROOT", self.root))
             stack.enter_context(mock.patch.object(sys, "argv", ["browser_runtime.py", "--jar", str(self.jar),
                 "--java", "offline-java", "--driver", driver, "--startup-timeout", "1", "--test-timeout", "1"]))
-            stack.enter_context(mock.patch.dict(os.environ, inherited, clear=True))
+            stack.enter_context(mock.patch.dict(os.environ, {**host_environment, **inherited}, clear=True))
             stack.enter_context(mock.patch.object(Path, "open", open_path))
             stack.enter_context(mock.patch.object(runtime.socket, "socket", return_value=socket))
             stack.enter_context(mock.patch.object(runtime.urllib.request, "urlopen", return_value=Response(200)))

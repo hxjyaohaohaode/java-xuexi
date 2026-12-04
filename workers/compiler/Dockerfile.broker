@@ -1,0 +1,7 @@
+# Trusted broker only. The API process never receives this socket or volume.
+FROM docker:29-cli AS dockerclient
+FROM python:3.13-slim
+COPY --from=dockerclient /usr/local/bin/docker /usr/local/bin/docker
+COPY server.py /opt/typeforge/broker.py
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 TYPEFORGE_COMPILER_BIND=0.0.0.0 TYPEFORGE_JOB_ROOT=/jobs
+ENTRYPOINT ["python3", "-I", "/opt/typeforge/broker.py"]

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Badge, Empty } from './ui';
 import type { ArtifactContent, TextBlock } from '../types';
+import { artifactLabel } from '../artifactLabel';
 
 function Block({ block }: { block: TextBlock }) {
   switch (block.kind) {
@@ -33,7 +34,7 @@ export function SourcePreview({ content }: { content: ArtifactContent }) {
     return (
       <article className="document-preview">
         <p className="eyebrow">TypeForge · 学习讲义</p>
-        <h2>{content.title}</h2>
+        <h2>{artifactLabel(content.title)}</h2>
         {content.blocks.map((block) => (
           <section key={block.id}>
             <Block block={block} />

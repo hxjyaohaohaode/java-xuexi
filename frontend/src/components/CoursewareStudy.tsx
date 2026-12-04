@@ -72,6 +72,18 @@ export function CoursewareStudy({ plan, scope }: { plan: PersonalCourseware; sco
       },
     );
   }
+  function command(kind: 'PAUSE' | 'RESUME' | 'CANCEL') {
+    if (!current) return;
+    void write.run(
+      () =>
+        api.request(`/agent-runs/${current.id}/commands`, 'POST', {
+          kind,
+          expectedPlanRevision: current.planRevision,
+          expectedRunEpoch: current.runEpoch,
+        }),
+      () => setPoll((n) => n + 1),
+    );
+  }
   return (
     <section className="courseware-study" aria-label="个人讲解课件">
       <h4>讲解课件</h4>
@@ -113,8 +125,73 @@ export function CoursewareStudy({ plan, scope }: { plan: PersonalCourseware; sco
             {(details.data?.mode || mode) === 'MODEL' ? '模型讲解任务' : '课程证据整理任务'}
           </span>
           {current && <Status value={current.status} />}
+          {current && !finished && (
+            <>
+              <button
+                className="text-button"
+                disabled={
+                  write.busy ||
+                  !['QUEUED', 'RUNNING', 'PAUSED', 'WAITING_USER'].includes(current.status) ||
+                  (['PAUSED', 'WAITING_USER'].includes(current.status) &&
+                    current.reservedTokens > 0)
+                }
+                onClick={() =>
+                  command(['PAUSED', 'WAITING_USER'].includes(current.status) ? 'RESUME' : 'PAUSE')
+                }
+              >
+                {['PAUSED', 'WAITING_USER'].includes(current.status) ? '继续任务' : '暂停任务'}
+              </button>
+              <button
+                className="text-button"
+                disabled={write.busy}
+                onClick={() => command('CANCEL')}
+              >
+                停止生成
+              </button>
+            </>
+          )}
+          {current && (
+            <button className="text-button" onClick={() => navigate('agents', current.id)}>
+              查看任务详情
+            </button>
+          )}
           {!current && !run.error && <Loading label="正在读取讲解任务…" />}
         </div>
+      )}
+      {current && (
+        <>
+          <ol className="study-task-progress" aria-label="教学任务阶段">
+            {[
+              ['规划', 'planner'],
+              ['编写', 'expert'],
+              ['审阅', 'review'],
+              ['保存', 'commit'],
+            ].map(([label, role]) => {
+              const matched = current.steps.filter((item) =>
+                role === 'expert'
+                  ? !['planner', 'review', 'await-plan'].includes(item.key) &&
+                    !item.key.startsWith('output-')
+                  : role === 'commit'
+                    ? item.key.startsWith('output-')
+                    : item.key === role,
+              );
+              const done =
+                role === 'commit'
+                  ? current.status === 'COMPLETED'
+                  : matched.length > 0 &&
+                    matched.every((item) => ['COMPLETED', 'SUCCEEDED'].includes(item.status));
+              return (
+                <li key={role} data-done={done}>
+                  {label}
+                  {done ? ' · 已完成' : ''}
+                </li>
+              );
+            })}
+          </ol>
+          <p className="small muted">
+            已确认消耗 {current.spentTokens} tokens · 仅手动启动生成，停止后保留已保存作品。
+          </p>
+        </>
       )}
       <ErrorNotice error={write.error} />
       <ErrorNotice error={restored.error} retry={restored.reload} />

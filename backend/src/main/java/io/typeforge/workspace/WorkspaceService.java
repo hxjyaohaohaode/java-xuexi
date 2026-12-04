@@ -163,9 +163,17 @@ public class WorkspaceService implements WorkspaceAccess, WorkspaceContextStore 
     public Context createContext(UUID owner,UUID workspace,List<UUID> attemptIds) {
         return createLessonContext(owner,workspace,attemptIds,null);
     }
+    public Context createContext(UUID owner,UUID workspace,List<UUID> attemptIds,List<UUID> artifactIds) {
+        return createLessonContext(owner,workspace,attemptIds,null,artifactIds);
+    }
 
     /** Reserve one memory slot for the exact, revocable preference used to teach this lesson. */
     public Context createLessonContext(UUID owner,UUID workspace,List<UUID> attemptIds,Reference lessonMemory) {
+        return createLessonContext(owner,workspace,attemptIds,lessonMemory,null);
+    }
+    private Context createLessonContext(UUID owner,UUID workspace,List<UUID> attemptIds,Reference lessonMemory,List<UUID> artifactIds) {
+        if(artifactIds!=null && (artifactIds.size()>8 || artifactIds.stream().anyMatch(java.util.Objects::isNull)
+            || new HashSet<>(artifactIds).size()!=artifactIds.size())) throw DomainException.invalid("Select at most eight distinct source documents");
         if (lessonMemory!=null && !lessonMemory.kind().equals("MEMORY")) throw DomainException.invalid("Invalid lesson memory");
         if(attemptIds!=null && (attemptIds.isEmpty() || attemptIds.size()>8 || attemptIds.stream().anyMatch(java.util.Objects::isNull)
             || new HashSet<>(attemptIds).size()!=attemptIds.size()))throw DomainException.invalid("Select 1..8 distinct graded attempts for this context");
@@ -183,9 +191,15 @@ public class WorkspaceService implements WorkspaceAccess, WorkspaceContextStore 
                 validateReferences(owner,workspace,List.of(lessonMemory));
                 refs.add(lessonMemory);
             }
-            jdbc.query("SELECT a.id,r.revision,r.content_hash FROM learning_artifact a JOIN artifact_revision r ON r.artifact_id=a.id AND r.revision=a.current_revision WHERE a.workspace_id=? AND r.review_status<>'STALE' ORDER BY a.created_at DESC,a.id LIMIT 16",rs -> {
+            if(artifactIds==null) jdbc.query("SELECT a.id,r.revision,r.content_hash FROM learning_artifact a JOIN artifact_revision r ON r.artifact_id=a.id AND r.revision=a.current_revision WHERE a.workspace_id=? AND r.review_status<>'STALE' ORDER BY a.created_at DESC,a.id LIMIT 16",rs -> {
                 refs.add(new Reference("ARTIFACT",UUID.fromString(rs.getString("id")),rs.getInt("revision"),rs.getString("content_hash")));
             },workspace.toString());
+            else for(UUID artifact:artifactIds) {
+                var sources=jdbc.query("SELECT a.id,r.revision,r.content_hash FROM learning_artifact a JOIN artifact_revision r ON r.artifact_id=a.id AND r.revision=a.current_revision WHERE a.workspace_id=? AND a.id=? AND r.review_status<>'STALE'",
+                    (rs,n)->new Reference("ARTIFACT",UUID.fromString(rs.getString(1)),rs.getInt(2),rs.getString(3)),workspace.toString(),artifact.toString());
+                if(sources.size()!=1) throw DomainException.missing();refs.add(sources.get(0));
+            }
+            validateReferences(owner,workspace,refs);
             String attemptQuery="SELECT a.id,a.answer,a.feedback,a.score FROM exercise_attempt a JOIN workspace_attempt wa ON wa.attempt_id=a.id WHERE wa.workspace_id=? AND a.user_id=? AND a.release_id=? AND a.status='GRADED' AND a.score IS NOT NULL AND a.maximum IS NOT NULL AND a.feedback IS NOT NULL";
             if(selected==null) {
                 refs.addAll(jdbc.query(attemptQuery+" ORDER BY a.created_at DESC,a.id LIMIT 8",(rs,n)->contextAttempt(rs),workspace.toString(),owner.toString(),current.releaseId().toString()));
@@ -202,6 +216,28 @@ public class WorkspaceService implements WorkspaceAccess, WorkspaceContextStore 
     }
 
     public record TeachingContext(UUID goalId, Context snapshot) {}
+
+    /** Fork an admitted context when the learner adds a brief; the original manifest remains immutable. */
+    public Context withLessonBrief(UUID owner,UUID workspace,Context admitted,UUID concept,Reference lessonMemory) {
+        return tx.execute(status->{
+            var current=lockOwned(owner,workspace);
+            if(!workspace.equals(admitted.workspaceId()) || jdbc.queryForList(
+                "SELECT id FROM context_snapshot WHERE id=? AND workspace_id=? AND content_hash=?",String.class,
+                admitted.id().toString(),workspace.toString(),admitted.contentHash()).isEmpty()) throw DomainException.missing();
+            var refs=new ArrayList<Reference>();
+            for(var ref:admitted.references()) {
+                boolean replaced=false;
+                if(ref.kind().equals("MEMORY")) {
+                    var memories=jdbc.queryForList("SELECT content_json FROM learner_memory WHERE workspace_id=? AND id=? AND kind LIKE 'LESSON:%'",String.class,workspace.toString(),ref.id().toString());
+                    replaced=!memories.isEmpty() && concept.toString().equals(json.tree(memories.get(0)).path("conceptId").asText());
+                }
+                if(!replaced) refs.add(ref);
+            }
+            if(lessonMemory!=null) refs.add(lessonMemory);
+            validateReferences(owner,workspace,refs);
+            return saveSnapshot(current,refs);
+        });
+    }
 
     /** Freeze only the learner facts admitted to this particular lesson, together with its teaching brief. */
     public TeachingContext createTeachingContext(UUID owner, UUID workspace, UUID source, List<Reference> admitted,

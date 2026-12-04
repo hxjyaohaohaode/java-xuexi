@@ -1,6 +1,10 @@
 import { createContext, useContext } from 'react';
 import type { Capabilities, Session, Workspace, WorkspaceEvent } from './types';
 export type Route =
+  | 'home'
+  | 'courses'
+  | 'library'
+  | 'projects'
   | 'learn'
   | 'practice'
   | 'progress'

@@ -6,6 +6,8 @@ import './styles.css';
 import './experience.css';
 import './workbench.css';
 import './classroom.css';
+import './components/maic-player.css';
+import './maic-experience.css';
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <ErrorBoundary>

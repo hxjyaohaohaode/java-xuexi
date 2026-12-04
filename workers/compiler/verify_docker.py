@@ -106,7 +106,9 @@ class Verification:
         for container in containers:
             for mount in container.get("Mounts", []):
                 source = mount.get("Source", "")
-                if mount.get("Destination") == "/input" and source and Path(source).resolve().is_relative_to(self.root):
+                volume = os.environ.get("TYPEFORGE_JOB_VOLUME", "")
+                admitted = (mount.get("Type") == "volume" and mount.get("Name") == volume) if volume else (source and Path(source).resolve().is_relative_to(self.root))
+                if mount.get("Destination") == "/input" and admitted:
                     owned.append(container)
                     break
         return owned
@@ -149,8 +151,12 @@ class Verification:
 
     def case(self, name, operation):
         start = time.monotonic()
-        data = operation() or {}
-        require(not self.owned_containers(), "CONTAINER_LEAK_AFTER_CASE")
+        try:
+            data = operation() or {}
+            require(not self.owned_containers(), "CONTAINER_LEAK_AFTER_CASE")
+        except BaseException:
+            self.report["failedCheck"] = name
+            raise
         self.report["checks"].append({"name": name, "status": "PASSED", "durationMillis": round((time.monotonic() - start) * 1000), **data})
 
     def start(self):
@@ -202,9 +208,17 @@ class Verification:
         tmpfs = host.get("Tmpfs", {}).get("/tmp", "")
         require(all(value in tmpfs.split(",") for value in ("noexec", "nosuid", "nodev", "size=64m")), "TMPFS_POLICY")
         mounts = container.get("Mounts", [])
-        binds = [mount for mount in mounts if mount.get("Type") == "bind"]
-        require(len(binds) == 1 and binds[0].get("Destination") == "/input" and binds[0].get("RW") is False, "HOST_MOUNT_POLICY")
-        require(all(mount.get("Type") == "bind" or mount.get("Type") == "tmpfs" and mount.get("Destination") == "/tmp" for mount in mounts), "UNADMITTED_MOUNT")
+        inputs = [mount for mount in mounts if mount.get("Destination") == "/input"]
+        require(len(inputs) == 1 and inputs[0].get("RW") is False, "HOST_MOUNT_POLICY")
+        volume = os.environ.get("TYPEFORGE_JOB_VOLUME", "")
+        if volume:
+            require(inputs[0].get("Type") == "volume" and inputs[0].get("Name") == volume, "JOB_VOLUME_POLICY")
+            declared = [mount for mount in host.get("Mounts", []) if mount.get("Target") == "/input"]
+            require(len(declared) == 1 and declared[0].get("ReadOnly") is True
+                    and bool(re.fullmatch(r"typeforge-[a-z]+-[a-zA-Z0-9_-]+", declared[0].get("VolumeOptions", {}).get("Subpath", ""))), "JOB_SUBPATH_POLICY")
+        else:
+            require(inputs[0].get("Type") == "bind", "HOST_MOUNT_POLICY")
+        require(all(mount.get("Destination") == "/input" or mount.get("Type") == "tmpfs" and mount.get("Destination") == "/tmp" for mount in mounts), "UNADMITTED_MOUNT")
         command = config.get("Cmd", [])
         require(host.get("LogConfig", {}).get("Type") == "none", "UNBOUNDED_CONTAINER_LOGS")
         if executing:
@@ -228,6 +242,9 @@ class Verification:
 
     def outcome(self, source, expected):
         result = self.compile(self.request(source))
+        if result.get("status") != expected:
+            self.report["unexpectedCompile"] = {"expected": expected, "observed": result.get("status"),
+                                                "diagnosticCodes": [row.get("code") for row in result.get("diagnostics", [])]}
         require(result.get("status") == expected, "UNEXPECTED_COMPILE_OUTCOME")
         if expected == "COMPILE_ERROR":
             require(any(d.get("severity") == "ERROR" for d in result["diagnostics"]), "MISSING_COMPILER_DIAGNOSTICS")
@@ -253,7 +270,13 @@ class Verification:
         require(all(result.get(key) == job[key] for key in ("language", "jobId", "leaseToken", "sourceHash")), "RUN_IDENTITY")
         require(result.get("stdinHash") == hashlib.sha256(stdin.encode()).hexdigest(), "RUN_INPUT")
         require(result.get("runtimeVersion") == self.report["pythonVersion" if language == "PYTHON" else "jdkVersion"], "RUN_TOOLCHAIN")
-        require(result.get("status") == expected and result.get("outputTruncated") is truncated, "RUN_OUTCOME")
+        if result.get("status") != expected or result.get("outputTruncated") is not truncated:
+            observed = result.get("status")
+            if observed not in {"SUCCEEDED", "COMPILE_ERROR", "RUNTIME_ERROR", "RESOURCE_LIMIT", "TIMED_OUT", "CANCELLED", "INFRA_ERROR"}:
+                observed = "INVALID"
+            self.report["unexpectedRun"] = {"language": language, "expected": expected, "observed": observed,
+                                            "expectedTruncated": truncated, "observedTruncated": result.get("outputTruncated") is True}
+            raise VerificationFailure("RUN_OUTCOME")
         output = result.get("output")
         require(isinstance(output, str) and len(output.encode()) <= 16384 and text in output, "RUN_OUTPUT")
         if warning:

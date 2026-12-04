@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MessageCircle, PanelsTopLeft } from 'lucide-react';
 import { SlideCanvas } from '@openmaic/renderer';
 import { useSessionDraft, useResource } from '../hooks';
 import { buildMaicLesson } from '../openmaic';
@@ -7,7 +7,7 @@ import type { Concept, CoursewareScene, PersonalCourseware, Attempt } from '../t
 import { InlinePractice, SelfCheck } from './LessonCheck';
 import { CompilePanel } from './Compiler';
 import { ErrorNotice, Loading } from './ui';
-import './maic-player.css';
+import { LessonSpeech } from './LessonSpeech';
 
 export default function MaicLessonPlayer({
   concept,
@@ -39,6 +39,7 @@ export default function MaicLessonPlayer({
   const lesson = useMemo(() => buildMaicLesson(concept, Date.now(), personal), [concept, personal]);
   const key = 'tf.maic.' + scope + '.' + concept.id + (personal ? '.' + personal.id : '');
   const [editor, setEditor] = useState('');
+  const [pagesOpen, setPagesOpen] = useState(false);
   const [savedIndex, saveIndex] = useSessionDraft(key + '.page', 0);
   const [drafts, setDrafts] = useSessionDraft<Record<number, string>>(key + '.responses', {});
   const index = Number.isInteger(savedIndex)
@@ -108,9 +109,39 @@ export default function MaicLessonPlayer({
   return (
     <section
       className="maic-lesson"
+      data-pages-open={pagesOpen}
       aria-label={personal ? '我的课件播放器' : 'OpenMAIC 课堂播放器'}
     >
+      <nav className="maic-page-list" aria-label="本节课件页面">
+        {lesson.scenes.map((slide, position) => (
+          <button
+            key={slide.order}
+            aria-current={position === index ? 'page' : undefined}
+            onClick={() => saveIndex(position)}
+          >
+            <span className="maic-thumbnail-art" aria-hidden="true">
+              {lesson.activities[position]?.kind === 'EXAMPLE'
+                ? '{ … }'
+                : lesson.activities[position]?.kind === 'PRACTICE'
+                  ? '?'
+                  : '<T>'}
+            </span>
+            <small>
+              {String(position + 1).padStart(2, '0')} / {count}
+            </small>
+            <strong>{slide.title}</strong>
+          </button>
+        ))}
+      </nav>
       <div className="maic-controls">
+        <button
+          className="maic-page-toggle icon-button"
+          aria-label="展开本节页面"
+          aria-expanded={pagesOpen}
+          onClick={() => setPagesOpen(!pagesOpen)}
+        >
+          <PanelsTopLeft size={17} />
+        </button>
         <label>
           <span className="sr-only">选择课件场景</span>
           <select value={index} onChange={(event) => saveIndex(Number(event.target.value))}>
@@ -167,7 +198,8 @@ export default function MaicLessonPlayer({
           />
         </div>
       </div>
-      <details className="maic-transcript" key={scene.order}>
+      <LessonSpeech key={'speech-' + index} text={scene.title + '。' + lesson.transcripts[index]} />
+      <details className="maic-transcript" key={'transcript-' + scene.order}>
         <summary>{code ? '阅读本页代码与出处' : '阅读本页文字与出处'}</summary>
         {code ? (
           <pre>

@@ -9,8 +9,8 @@ export async function verifyClassroom(page, screenshot) {
   const stage = page.locator('.classroom-stage');
   const lesson = await stage.locator('.classroom-lesson h2').innerText();
   await page.getByRole('region', { name: '个性化学习路径' }).waitFor();
-  await button('课堂导师').click();
   const helper = page.getByRole('complementary', { name: '课堂导师' });
+  if (!(await helper.isVisible())) await button('课堂导师').click();
   await helper.getByLabel('输入你的问题').fill('我想检验这条规则的边界。');
   const seam = page.getByRole('separator', { name: '调整导师窗格宽度' });
   await seam.focus();
@@ -23,6 +23,11 @@ export async function verifyClassroom(page, screenshot) {
   await screenshot(page, 'classroom-tutor-desktop.png');
   for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 850 });
+    if (!(await helper.isVisible()))
+      await page
+        .getByRole('navigation', { name: '手机课堂面板' })
+        .getByRole('button', { name: '导师', exact: true })
+        .click();
     assert.ok(await helper.getByLabel('输入你的问题').isVisible());
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),

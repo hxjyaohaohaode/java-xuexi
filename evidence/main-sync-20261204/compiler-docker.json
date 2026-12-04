@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "status": "PASSED",
+  "requiresDocker": true,
+  "scope": "Actual classroom compilation and Java/Python runtime, observed isolation/resource configuration, cancellation, deadline and bounded diagnostics; not an escape or model-quality audit.",
+  "checks": [
+    {
+      "name": "valid-generics",
+      "status": "PASSED",
+      "durationMillis": 3900,
+      "outcome": "SUCCEEDED",
+      "diagnosticCount": 0
+    },
+    {
+      "name": "invalid-generics",
+      "status": "PASSED",
+      "durationMillis": 3819,
+      "outcome": "COMPILE_ERROR",
+      "diagnosticCount": 1
+    },
+    {
+      "name": "hidden-positive-and-negative-contract",
+      "status": "PASSED",
+      "durationMillis": 13480,
+      "positive": "SUCCEEDED",
+      "negative": "COMPILE_ERROR",
+      "negativeLocation": "harness-only"
+    },
+    {
+      "name": "raw-types-strict-lint",
+      "status": "PASSED",
+      "durationMillis": 4423,
+      "outcome": "COMPILE_ERROR",
+      "diagnosticCount": 4
+    },
+    {
+      "name": "request-boundaries",
+      "status": "PASSED",
+      "durationMillis": 395,
+      "utf8Limit": "REJECTED",
+      "bodyLimit": "REJECTED",
+      "pathInjection": "REJECTED"
+    },
+    {
+      "name": "live-isolation-policy-and-cancellation",
+      "status": "PASSED",
+      "durationMillis": 1798,
+      "outcome": "CANCELLED",
+      "actualRunningContainerObserved": true
+    },
+    {
+      "name": "actual-worker-deadline",
+      "status": "PASSED",
+      "durationMillis": 6923,
+      "outcome": "TIMED_OUT",
+      "faultInjection": "paused-javac-container"
+    },
+    {
+      "name": "actual-output-boundary",
+      "status": "PASSED",
+      "durationMillis": 4305,
+      "outcome": "RESOURCE_LIMIT",
+      "outputTruncated": true,
+      "diagnosticCount": 38
+    },
+    {
+      "name": "java-peer-demo-stdin-stdout",
+      "status": "PASSED",
+      "durationMillis": 5098,
+      "language": "JAVA",
+      "outcome": "SUCCEEDED",
+      "outputBytes": 3
+    },
+    {
+      "name": "java-run-compile-error",
+      "status": "PASSED",
+      "durationMillis": 4183,
+      "language": "JAVA",
+      "outcome": "COMPILE_ERROR",
+      "outputBytes": 0
+    },
+    {
+      "name": "python-unicode-stdin-stdout",
+      "status": "PASSED",
+      "durationMillis": 1669,
+      "language": "PYTHON",
+      "outcome": "SUCCEEDED",
+      "outputBytes": 8
+    },
+    {
+      "name": "python-exception",
+      "status": "PASSED",
+      "durationMillis": 1877,
+      "language": "PYTHON",
+      "outcome": "RUNTIME_ERROR",
+      "outputBytes": 133
+    },
+    {
+      "name": "python-syntax",
+      "status": "PASSED",
+      "durationMillis": 1516,
+      "language": "PYTHON",
+      "outcome": "COMPILE_ERROR",
+      "outputBytes": 77
+    },
+    {
+      "name": "live-program-policy-and-cancellation",
+      "status": "PASSED",
+      "durationMillis": 1956,
+      "language": "PYTHON",
+      "outcome": "CANCELLED",
+      "outputBytes": 0
+    },
+    {
+      "name": "python-runtime-deadline",
+      "status": "PASSED",
+      "durationMillis": 12804,
+      "language": "PYTHON",
+      "outcome": "TIMED_OUT",
+      "outputBytes": 0
+    },
+    {
+      "name": "python-output-limit",
+      "status": "PASSED",
+      "durationMillis": 1461,
+      "language": "PYTHON",
+      "outcome": "RESOURCE_LIMIT",
+      "outputBytes": 16384
+    },
+    {
+      "name": "course-01-string-box",
+      "status": "PASSED",
+      "durationMillis": 3966,
+      "language": "JAVA",
+      "outcome": "SUCCEEDED",
+      "outputBytes": 5
+    },
+    {
+      "name": "course-02-box-wrong-value",
+      "status": "PASSED",
+      "durationMillis": 4058,
+      "language": "JAVA",
+      "outcome": "COMPILE_ERROR",
+      "outputBytes": 0
+    },
+    {
+      "name": "course-03-generic-source",
+      "status": "PASSED",
+      "durationMillis": 3713,
+      "language": "JAVA",
+      "outcome": "SUCCEEDED",
+      "outputBytes": 10
+    },
+    {
+      "name": "course-04-bounded-inference",
+      "status": "PASSED",
+      "durationMillis": 3980,
+      "language": "JAVA",
+      "outcome": "SUCCEEDED",
+      "outputBytes": 3
+    },
+    {
+      "name": "course-05-bound-rejects-text",
+      "status": "PASSED",
+      "durationMillis": 3676,
+      "language": "JAVA",
+      "outcome": "COMPILE_ERROR",
+      "outputBytes": 0
+    },
+    {
+      "name": "course-06-invariant-lists",
+      "status": "PASSED",
+      "durationMillis": 3789,
+      "language": "JAVA",
+      "outcome": "COMPILE_ERROR",
+      "outputBytes": 0
+    },
+    {
+      "name": "course-07-intersection-bound",
+      "status": "PASSED",
+      "durationMillis": 4267,
+      "language": "JAVA",
+      "outcome": "SUCCEEDED",
+      "outputBytes": 11
+    },
+    {
+      "name": "course-08-wildcard-unknown",
+      "status": "PASSED",
+      "durationMillis": 3737,
+      "language": "JAVA",
+      "outcome": "SUCCEEDED",
+      "outputBytes": 8
+    },
+    {
+      "name": "course-09-extends-write",
+      "status": "PASSED",
+      "durationMillis": 3618,
+      "language": "JAVA",
+      "outcome": "COMPILE_ERROR",
+      "outputBytes": 0
+    },
+    {
+      "name": "course-10-super-read",
+      "status": "PASSED",
+      "durationMillis": 3718,
+      "language": "JAVA",
+      "outcome": "COMPILE_ERROR",
+      "outputBytes": 0
+    },
+    {
+      "name": "course-11-pecs-transfer",
+      "status": "PASSED",
+      "durationMillis": 4126,
+      "language": "JAVA",
+      "outcome": "SUCCEEDED",
+      "outputBytes": 7
+    },
+    {
+      "name": "course-12-capture-swap",
+      "status": "PASSED",
+      "durationMillis": 4342,
+      "language": "JAVA",
+      "outcome": "SUCCEEDED",
+      "outputBytes": 7
+    },
+    {
+      "name": "course-13-bridge-method",
+      "status": "PASSED",
+      "durationMillis": 4345,
+      "language": "JAVA",
+      "outcome": "SUCCEEDED",
+      "outputBytes": 10
+    },
+    {
+      "name": "course-14-parameterized-array",
+      "status": "PASSED",
+      "durationMillis": 3612,
+      "language": "JAVA",
+      "outcome": "COMPILE_ERROR",
+      "outputBytes": 0
+    },
+    {
+      "name": "course-15-reifiable-array",
+      "status": "PASSED",
+      "durationMillis": 3902,
+      "language": "JAVA",
+      "outcome": "SUCCEEDED",
+      "outputBytes": 2
+    },
+    {
+      "name": "course-16-raw-pollution",
+      "status": "PASSED",
+      "durationMillis": 4113,
+      "language": "JAVA",
+      "outcome": "SUCCEEDED",
+      "outputBytes": 19
+    },
+    {
+      "name": "java-missing-main",
+      "status": "PASSED",
+      "durationMillis": 3533,
+      "language": "JAVA",
+      "outcome": "RUNTIME_ERROR",
+      "outputBytes": 96
+    }
+  ],
+  "cleanup": {
+    "status": "COMPLETED",
+    "ownedContainersRemaining": 0,
+    "brokerStopped": true
+  },
+  "hostLimitsSupported": {
+    "MemoryLimit": true,
+    "SwapLimit": true,
+    "CpuCfsQuota": true,
+    "CpuCfsPeriod": true,
+    "PidsLimit": true
+  },
+  "dockerServerVersion": "29.9.3",
+  "imageId": "sha256:2017da3077ef2dad526298c55a277c01e35fe8eb170df679057ebe1aefdecae7",
+  "pythonVersion": "Python 3.10.12",
+  "jdkVersion": "javac 17.0.21.1",
+  "observedContainerPolicy": {
+    "nonRoot": true,
+    "network": "none",
+    "rootFilesystem": "read-only",
+    "capabilitiesDropped": "ALL",
+    "noNewPrivileges": true,
+    "memoryBytes": 201326592,
+    "pids": 64,
+    "nanoCpus": 500000000,
+    "readonlySourceMount": true,
+    "annotationProcessing": "disabled",
+    "execution": "javac-only"
+  },
+  "observedRuntimePolicy": {
+    "nonRoot": true,
+    "network": "none",
+    "rootFilesystem": "read-only",
+    "capabilitiesDropped": "ALL",
+    "noNewPrivileges": true,
+    "memoryBytes": 201326592,
+    "pids": 64,
+    "nanoCpus": 500000000,
+    "readonlySourceMount": true,
+    "annotationProcessing": "disabled",
+    "execution": "bounded-python-runner"
+  },
+  "durationMillis": 139518
+}

@@ -20,6 +20,11 @@ import {
   Workflow,
   BarChart3,
   Activity,
+  House,
+  Search,
+  Sparkles,
+  FolderOpen,
+  Blocks,
 } from 'lucide-react';
 import { api } from './api';
 import { useMutation, useResource, useWorkspaceEvents } from './hooks';
@@ -34,6 +39,15 @@ import { Tutor } from './pages/Tutor';
 import { Lab } from './pages/Lab';
 import type { Capabilities, Preference, Session, Workspace } from './types';
 import { readSaved, writeSaved } from './state';
+import { CommandPalette } from './components/CommandPalette';
+
+const Home = lazy(() => import('./pages/Home').then((module) => ({ default: module.Home })));
+const Library = lazy(() =>
+  import('./pages/Library').then((module) => ({ default: module.Library })),
+);
+const Projects = lazy(() =>
+  import('./pages/Projects').then((module) => ({ default: module.Projects })),
+);
 
 const Studio = lazy(() => import('./pages/Studio').then((module) => ({ default: module.Studio })));
 const Content = lazy(() =>
@@ -48,6 +62,10 @@ const Operations = lazy(() =>
 );
 
 const navigation: [Route, string, typeof BookOpen][] = [
+  ['home', '学习首页', House],
+  ['courses', '我的课堂', BookOpen],
+  ['projects', '项目实训', Blocks],
+  ['library', '资料库', FolderOpen],
   ['learn', '学练课堂', BookOpen],
   ['practice', '题库与作答记录', CheckSquare],
   ['progress', '进度与复习', ListChecks],
@@ -74,7 +92,7 @@ function routeFromHash() {
   return {
     route: ([...navigation.map((item) => item[0]), 'settings'] as string[]).includes(route)
       ? (route as Route)
-      : ('learn' as Route),
+      : ('home' as Route),
     selection,
     scene: classroomScenes.includes(scene) ? scene : ('read' as ClassroomScene),
     exercise: params.get('exercise') || '',
@@ -83,7 +101,7 @@ function routeFromHash() {
 function clearSessionRoute() {
   // End the previous identity's private selection before another account can mount.
   // Initial authenticated boot still reads the requested deep link unchanged.
-  history.replaceState(history.state, '', `${location.pathname}${location.search}#learn`);
+  history.replaceState(history.state, '', `${location.pathname}${location.search}#home`);
 }
 export default function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -353,6 +371,26 @@ function WorkspaceShell({
   endSession: (notice?: string) => void;
 }) {
   const [locationState, setLocationState] = useState(routeFromHash);
+  const [searchOpen, setSearchOpen] = useState(false);
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.isComposing || !(event.ctrlKey || event.metaKey)) return;
+      if (
+        event.key.toLowerCase() === 'k' &&
+        !(event.target instanceof Element && event.target.closest('.compile-panel, .slide-editor'))
+      ) {
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+      if (event.key.toLowerCase() === 'j') {
+        event.preventDefault();
+        location.hash = 'home';
+        requestAnimationFrame(() => document.getElementById('learning-intent')?.focus());
+      }
+    };
+    window.addEventListener('keydown', shortcut);
+    return () => window.removeEventListener('keydown', shortcut);
+  }, []);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const sidebar = useRef<HTMLElement>(null);
@@ -444,7 +482,10 @@ function WorkspaceShell({
         endSession,
       }}
     >
-      <div className={`app-layout ${collapsed ? 'nav-collapsed' : ''}`}>
+      <div
+        className={`app-layout route-${locationState.route} ${collapsed ? 'nav-collapsed' : ''}`}
+      >
+        {searchOpen && <CommandPalette onClose={() => setSearchOpen(false)} />}
         <a
           className="skip-link"
           href="#main-content"
@@ -497,6 +538,18 @@ function WorkspaceShell({
               <X size={20} />
             </button>
           </div>
+          <div className="sidebar-quick-actions">
+            <a className="new-learning" href="#home">
+              <Sparkles size={18} />
+              <span>新建学习</span>
+              <kbd>Ctrl J</kbd>
+            </a>
+            <button className="sidebar-search" onClick={() => setSearchOpen(true)}>
+              <Search size={17} />
+              <span>搜索</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+          </div>
           <div className="workspace-picker">
             <label htmlFor="workspace-select">当前工作空间</label>
             <div className="select-wrap">
@@ -530,22 +583,65 @@ function WorkspaceShell({
               新建工作空间
             </button>
           </div>
-          <nav>
-            {visibleNavigation.map(([id, label, Icon]) => (
-              <a
-                href={`#${id}`}
-                key={id}
-                className={locationState.route === id ? 'active' : ''}
-                aria-current={locationState.route === id ? 'page' : undefined}
-                onClick={() => {
-                  menuNavigation.current = mobileOpen;
-                  setMobileOpen(false);
-                }}
-              >
-                <Icon size={19} />
-                <span className="nav-label">{label}</span>
-              </a>
-            ))}
+          <nav aria-label="学习导航">
+            {visibleNavigation
+              .filter(([id]) =>
+                ['home', 'courses', 'projects', 'studio', 'progress', 'library'].includes(id),
+              )
+              .map(([id, label, Icon]) => (
+                <a
+                  href={`#${id}`}
+                  key={id}
+                  className={locationState.route === id ? 'active' : ''}
+                  aria-current={locationState.route === id ? 'page' : undefined}
+                  onClick={() => {
+                    menuNavigation.current = mobileOpen;
+                    setMobileOpen(false);
+                  }}
+                >
+                  <Icon size={19} />
+                  <span className="nav-label">{label}</span>
+                </a>
+              ))}
+            <details
+              className="nav-advanced"
+              open={[
+                'learn',
+                'practice',
+                'lab',
+                'tutor',
+                'agents',
+                'memory',
+                'content',
+                'evaluation',
+                'operations',
+              ].includes(locationState.route)}
+            >
+              <summary>
+                <span className="nav-label">学习与创作工具</span>
+                <ChevronDown size={14} />
+              </summary>
+              {visibleNavigation
+                .filter(
+                  ([id]) =>
+                    !['home', 'courses', 'projects', 'studio', 'progress', 'library'].includes(id),
+                )
+                .map(([id, label, Icon]) => (
+                  <a
+                    href={`#${id}`}
+                    key={id}
+                    className={locationState.route === id ? 'active' : ''}
+                    aria-current={locationState.route === id ? 'page' : undefined}
+                    onClick={() => {
+                      menuNavigation.current = mobileOpen;
+                      setMobileOpen(false);
+                    }}
+                  >
+                    <Icon size={17} />
+                    <span className="nav-label">{label}</span>
+                  </a>
+                ))}
+            </details>
           </nav>
           <div className="sidebar-bottom">
             <a
@@ -609,6 +705,13 @@ function WorkspaceShell({
               <span className="separator">/</span>
               <strong>{selected}</strong>
             </div>
+            <button
+              className="topbar-search icon-button"
+              aria-label="搜索课程与作品"
+              onClick={() => setSearchOpen(true)}
+            >
+              <Search size={18} />
+            </button>
             <div
               className="sync-state"
               role="status"
@@ -640,7 +743,13 @@ function WorkspaceShell({
             )}
             <ErrorNotice error={stream.error} />
             <Suspense fallback={<Loading label="正在打开工作区…" />}>
-              {locationState.route === 'learn' ? (
+              {locationState.route === 'home' || locationState.route === 'courses' ? (
+                <Home key={locationState.route} catalog={locationState.route === 'courses'} />
+              ) : locationState.route === 'library' ? (
+                <Library />
+              ) : locationState.route === 'projects' ? (
+                <Projects key={locationState.selection || 'index'} />
+              ) : locationState.route === 'learn' ? (
                 <Learning />
               ) : locationState.route === 'practice' ? (
                 <Practice />
@@ -667,6 +776,29 @@ function WorkspaceShell({
               )}
             </Suspense>
           </main>
+          <nav className="mobile-navigation" aria-label="手机主导航">
+            {(
+              [
+                ['home', '首页', House],
+                ['courses', '课堂', BookOpen],
+                ['projects', '实训', Blocks],
+                ['studio', '作品', FolderPen],
+              ] as const
+            ).map(([id, label, Icon]) => (
+              <a
+                key={id}
+                href={'#' + id}
+                aria-current={locationState.route === id ? 'page' : undefined}
+              >
+                <Icon size={19} />
+                <span>{label}</span>
+              </a>
+            ))}
+            <button onClick={() => setMobileOpen(true)} aria-label="更多导航">
+              <Menu size={19} />
+              <span>更多</span>
+            </button>
+          </nav>
           <footer className="workspace-footer">
             课程：Java 泛型与类型安全 <span>工作空间隔离 · 服务端确认后保存</span>
           </footer>

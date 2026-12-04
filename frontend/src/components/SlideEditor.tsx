@@ -67,6 +67,10 @@ export function SlideEditor({
               setElementId('');
             }}
           >
+            <span className="slide-thumbnail-mini" aria-hidden="true">
+              {item.title}
+              <i>{item.elements.find((part) => part.text)?.text?.slice(0, 80)}</i>
+            </span>
             <span>{String(position + 1).padStart(2, '0')}</span>
             <strong>{item.title || '未命名页面'}</strong>
           </button>
@@ -76,87 +80,90 @@ export function SlideEditor({
           添加一页
         </button>
       </div>
-      <div className="row spread wrap slide-page-heading">
-        <h3>第 {index + 1} 页</h3>
-        <div className="row">
-          <button
-            className="icon-button"
-            aria-label={`前移第 ${index + 1} 页`}
-            disabled={index === 0}
-            onClick={() => move(-1)}
-          >
-            <ArrowUp size={16} />
-          </button>
-          <button
-            className="icon-button"
-            aria-label={`后移第 ${index + 1} 页`}
-            disabled={index === content.slides.length - 1}
-            onClick={() => move(1)}
-          >
-            <ArrowDown size={16} />
-          </button>
-          <button
-            className="icon-button"
-            aria-label={`复制第 ${index + 1} 页`}
-            disabled={content.slides.length >= 80}
-            onClick={() => {
-              const copy = {
-                ...slide,
-                id: crypto.randomUUID(),
-                elements: slide.elements.map((item) => ({ ...item, id: crypto.randomUUID() })),
-              };
-              const slides = [...content.slides];
-              slides.splice(index + 1, 0, copy);
-              onChange({ ...content, slides });
-              setSelected(copy.id);
-            }}
-          >
-            <Copy size={16} />
-          </button>
-          <button
-            className="icon-button"
-            aria-label={`删除第 ${index + 1} 页`}
-            disabled={content.slides.length <= 1}
-            onClick={() =>
-              onChange({
-                ...content,
-                slides: content.slides.filter((item) => item.id !== slide.id),
-              })
-            }
-          >
-            <Trash2 size={16} />
-          </button>
+      <section className="studio-slide-stage" aria-label="当前幻灯片画布">
+        <div className="row spread wrap slide-page-heading">
+          <h3>第 {index + 1} 页</h3>
+          <div className="row">
+            <button
+              className="icon-button"
+              aria-label={`前移第 ${index + 1} 页`}
+              disabled={index === 0}
+              onClick={() => move(-1)}
+            >
+              <ArrowUp size={16} />
+            </button>
+            <button
+              className="icon-button"
+              aria-label={`后移第 ${index + 1} 页`}
+              disabled={index === content.slides.length - 1}
+              onClick={() => move(1)}
+            >
+              <ArrowDown size={16} />
+            </button>
+            <button
+              className="icon-button"
+              aria-label={`复制第 ${index + 1} 页`}
+              disabled={content.slides.length >= 80}
+              onClick={() => {
+                const copy = {
+                  ...slide,
+                  id: crypto.randomUUID(),
+                  elements: slide.elements.map((item) => ({ ...item, id: crypto.randomUUID() })),
+                };
+                const slides = [...content.slides];
+                slides.splice(index + 1, 0, copy);
+                onChange({ ...content, slides });
+                setSelected(copy.id);
+              }}
+            >
+              <Copy size={16} />
+            </button>
+            <button
+              className="icon-button"
+              aria-label={`删除第 ${index + 1} 页`}
+              disabled={content.slides.length <= 1}
+              onClick={() =>
+                onChange({
+                  ...content,
+                  slides: content.slides.filter((item) => item.id !== slide.id),
+                })
+              }
+            >
+              <Trash2 size={16} />
+            </button>
+          </div>
         </div>
-      </div>
-      <Field label={`第 ${index + 1} 页标题`}>
-        <input
-          maxLength={255}
-          value={slide.title}
-          onChange={(event) => changeSlide({ title: event.target.value })}
-        />
-      </Field>
-      <div className="slide-designer" aria-label="幻灯片布局画布">
-        <div
-          className="slide-canvas editable"
-          style={{ aspectRatio: content.aspect === '16:9' ? '16/9' : '4/3' }}
-        >
-          <h3>{slide.title}</h3>
-          {slide.elements.map((item) => (
-            <CanvasElement
-              key={item.id}
-              element={item}
-              selected={item.id === element?.id}
-              select={() => setElementId(item.id)}
-              change={(patch) => changeElement(item.id, patch)}
-            />
-          ))}
+        <Field label={`第 ${index + 1} 页标题`}>
+          <input
+            maxLength={255}
+            value={slide.title}
+            onChange={(event) => changeSlide({ title: event.target.value })}
+          />
+        </Field>
+        <div className="slide-designer" aria-label="幻灯片布局画布">
+          <div
+            className="slide-canvas editable"
+            style={{ aspectRatio: content.aspect === '16:9' ? '16/9' : '4/3' }}
+          >
+            <h3>{slide.title}</h3>
+            {slide.elements.map((item) => (
+              <CanvasElement
+                key={item.id}
+                element={item}
+                selected={item.id === element?.id}
+                select={() => setElementId(item.id)}
+                change={(patch) => changeElement(item.id, patch)}
+              />
+            ))}
+          </div>
+          <p className="muted small">
+            拖动内容可调整位置，拖动右下角可缩放；也可用下面的滑块。选中内容后，方向键微调，Shift +
+            方向键加快移动。
+          </p>
         </div>
-        <p className="muted small">
-          拖动内容可调整位置，拖动右下角可缩放；也可用下面的滑块。选中内容后，方向键微调，Shift +
-          方向键加快移动。
-        </p>
-      </div>
-      <div className="slide-properties">
+      </section>
+      <aside className="slide-properties" aria-label="页面与元素属性">
+        <h4>页面与元素属性</h4>
         <div className="row spread wrap">
           <Field label="当前元素">
             <select
@@ -270,28 +277,28 @@ export function SlideEditor({
             </div>
           </>
         )}
-      </div>
-      <div className="two-column slide-notes">
-        <Field label={`第 ${index + 1} 页讲解备注`}>
-          <textarea
-            rows={3}
-            maxLength={6000}
-            value={slide.notes}
-            onChange={(event) => changeSlide({ notes: event.target.value })}
-          />
-        </Field>
-        <Field label="画幅">
-          <select
-            value={content.aspect}
-            onChange={(event) =>
-              onChange({ ...content, aspect: event.target.value as Slides['aspect'] })
-            }
-          >
-            <option value="16:9">16:9 宽屏</option>
-            <option value="4:3">4:3 标准</option>
-          </select>
-        </Field>
-      </div>
+        <div className="two-column slide-notes">
+          <Field label={`第 ${index + 1} 页讲解备注`}>
+            <textarea
+              rows={3}
+              maxLength={6000}
+              value={slide.notes}
+              onChange={(event) => changeSlide({ notes: event.target.value })}
+            />
+          </Field>
+          <Field label="画幅">
+            <select
+              value={content.aspect}
+              onChange={(event) =>
+                onChange({ ...content, aspect: event.target.value as Slides['aspect'] })
+              }
+            >
+              <option value="16:9">16:9 宽屏</option>
+              <option value="4:3">4:3 标准</option>
+            </select>
+          </Field>
+        </div>
+      </aside>
     </div>
   );
 }

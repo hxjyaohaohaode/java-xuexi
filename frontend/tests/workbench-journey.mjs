@@ -105,9 +105,11 @@ export async function runWorkbenchJourney(d, check) {
     await d.click('button', '创建工作空间');
     assert.equal(
       await d.route(),
-      '#learn',
+      '#home',
       'A new identity must not inherit a previous private selection',
     );
+    await d.heading('把好奇，变成真正的理解。');
+    await d.click('button', /进入课堂/, '.home-continuation');
     await d.heading('泛型与类型安全');
   };
   const logout = async () => {
@@ -115,7 +117,7 @@ export async function runWorkbenchJourney(d, check) {
     await d.heading('回到你的工作台');
     assert.equal(
       await d.route(),
-      '#learn',
+      '#home',
       'Confirmed logout must clear the previous private route',
     );
   };

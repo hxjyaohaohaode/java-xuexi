@@ -11,6 +11,7 @@ import {
   GitBranch,
   List,
   MessageCircle,
+  NotebookPen,
   PanelRightClose,
   RotateCcw,
   Search,
@@ -27,6 +28,7 @@ import { CoursewareExperiment, type ExperimentLink } from '../components/Coursew
 import { PersonalLesson } from '../components/PersonalLesson';
 import { CourseExamples } from '../components/CourseExamples';
 import { LessonPractice } from '../components/LessonPractice';
+import { LessonNotes } from '../components/LessonNotes';
 import { ConversationPanel } from './Tutor';
 import { Lab } from './Lab';
 import { ProgressPage } from './Progress';
@@ -81,12 +83,13 @@ export function Learning() {
   );
   const [resumeExperiment, setResumeExperiment] = useState<ExperimentLink | null>(null);
   const [lastConcept, remember] = useSessionDraft('tf.classroom.last.' + scope, '');
-  const [helperOpen, setHelper] = useSessionDraft(
-    'tf.classroom.tutor.' + scope,
-    workspace.guidanceMode === 'COLLABORATIVE',
-  );
+  const [helperOpen, setHelper] = useSessionDraft('tf.classroom.tutor.' + scope, true);
   const [width, setWidth] = useSessionDraft('tf.classroom.width.' + scope, 36);
   const [directory, setDirectory] = useState(false);
+  const [helperTab, setHelperTab] = useState<'tutor' | 'notes' | 'sources'>('tutor');
+  const [phonePanel, setPhonePanel] = useState<'lesson' | 'directory' | 'notes' | 'tutor'>(
+    'lesson',
+  );
   const [surface, setSurface] = useState<{
     id: string;
     view: 'personal' | 'source' | 'public';
@@ -145,6 +148,8 @@ export function Learning() {
     if (attempt) setAttempt({ conceptId: chosen.id, id: attempt });
     setDiscussion({ lessonId: chosen.id, text, attemptId: attempt, id: crypto.randomUUID() });
     setHelper(true);
+    setHelperTab('tutor');
+    setPhonePanel('tutor');
   };
   const activePath =
     path.data?.workspaceId === workspace.id && path.data.releaseId === workspace.releaseId
@@ -176,6 +181,7 @@ export function Learning() {
     }
   }, [helperOpen]);
   const open = (id: string, nextScene: ClassroomScene = 'read', exerciseId?: string) => {
+    setPhonePanel('lesson');
     setSubmitted('');
     setDirectory(false);
     setRecommendations(false);
@@ -184,6 +190,7 @@ export function Learning() {
   };
   const closeHelper = () => {
     setHelper(false);
+    setPhonePanel('lesson');
     const origin = discussionOrigin.current;
     (origin?.isConnected ? origin : tutorButton.current)?.focus();
     discussionOrigin.current = null;
@@ -220,7 +227,11 @@ export function Learning() {
       setWidth(Math.round(Math.min(48, Math.max(27, (100 * (rect.right - clientX)) / rect.width))));
   };
   return (
-    <section className="classroom" aria-label="互动课堂">
+    <section
+      className={'classroom' + (helperOpen ? ' has-helper' : '')}
+      data-phone-panel={phonePanel}
+      aria-label="互动课堂"
+    >
       <header className="classroom-header">
         <div>
           <p className="classroom-kicker">Java 应用开发</p>
@@ -231,7 +242,10 @@ export function Learning() {
             <button
               aria-expanded={directory}
               aria-controls="classroom-directory"
-              onClick={() => setDirectory(!directory)}
+              onClick={() => {
+                setDirectory(!directory);
+                setPhonePanel(directory ? 'lesson' : 'directory');
+              }}
             >
               <List size={17} />
               课程目录
@@ -245,6 +259,8 @@ export function Learning() {
                 else {
                   helperFocused.current = true;
                   setHelper(true);
+                  setHelperTab('tutor');
+                  setPhonePanel('tutor');
                 }
               }}
             >
@@ -695,7 +711,11 @@ export function Learning() {
                   <div className="classroom-helper-head">
                     <div>
                       <h2 ref={helperHeading} tabIndex={-1}>
-                        课堂导师
+                        {helperTab === 'notes'
+                          ? '课堂笔记'
+                          : helperTab === 'sources'
+                            ? '课程来源'
+                            : '课堂导师'}
                       </h2>
                       <p>{chosen.title}</p>
                     </div>
@@ -703,23 +723,84 @@ export function Learning() {
                       <PanelRightClose size={18} />
                     </button>
                   </div>
-                  <ConversationPanel
-                    key={chosen.id}
-                    lesson={chosen}
-                    attemptId={
-                      discussion?.lessonId === chosen.id && discussion.attemptId
-                        ? discussion.attemptId
-                        : attemptId
-                    }
-                    discussion={discussion?.lessonId === chosen.id ? discussion : undefined}
-                    onDiscussionLoaded={() => setDiscussion(null)}
-                  />
+                  <div className="classroom-tool-tabs" role="group" aria-label="课堂工具">
+                    <button
+                      aria-pressed={helperTab === 'tutor'}
+                      onClick={() => setHelperTab('tutor')}
+                    >
+                      <MessageCircle size={14} />
+                      导师
+                    </button>
+                    <button
+                      aria-pressed={helperTab === 'notes'}
+                      onClick={() => setHelperTab('notes')}
+                    >
+                      <NotebookPen size={14} />
+                      笔记
+                    </button>
+                    <button
+                      aria-pressed={helperTab === 'sources'}
+                      onClick={() => setHelperTab('sources')}
+                    >
+                      <BookOpen size={14} />
+                      来源
+                    </button>
+                  </div>
+                  {helperTab === 'notes' ? (
+                    <LessonNotes key={chosen.id} concept={chosen} />
+                  ) : helperTab === 'sources' ? (
+                    <>
+                      <EvidenceList items={chosen.evidence} />
+                      <button className="text-button" onClick={() => context.navigate('library')}>
+                        打开我的资料库 <ArrowRight size={14} />
+                      </button>
+                    </>
+                  ) : (
+                    <ConversationPanel
+                      key={chosen.id}
+                      lesson={chosen}
+                      attemptId={
+                        discussion?.lessonId === chosen.id && discussion.attemptId
+                          ? discussion.attemptId
+                          : attemptId
+                      }
+                      discussion={discussion?.lessonId === chosen.id ? discussion : undefined}
+                      onDiscussionLoaded={() => setDiscussion(null)}
+                    />
+                  )}
                 </aside>
               </>
             )}
           </div>
         </>
       )}
+      <nav className="classroom-phone-tabs" aria-label="手机课堂面板">
+        {(
+          [
+            ['lesson', '课堂', BookOpen],
+            ['directory', '目录', List],
+            ['notes', '笔记', NotebookPen],
+            ['tutor', '导师', MessageCircle],
+          ] as const
+        ).map(([id, label, Icon]) => (
+          <button
+            key={id}
+            disabled={!chosen}
+            aria-pressed={phonePanel === id}
+            onClick={() => {
+              setPhonePanel(id);
+              setDirectory(id === 'directory');
+              if (id === 'notes' || id === 'tutor') {
+                setHelper(true);
+                setHelperTab(id);
+              }
+            }}
+          >
+            <Icon size={20} />
+            {label}
+          </button>
+        ))}
+      </nav>
     </section>
   );
 }

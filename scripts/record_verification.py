@@ -199,6 +199,13 @@ def main():
                                                          'inPlaceGradingAndTutor','interestCheckAndWithdrawal')),
             'Graphical browser did not demonstrate differentiated lessons, private export and linked slide production')
     frontend['personalCourseware'] = personal
+    experience = observations.get('openmaicExperience', {})
+    require(all(experience.get(key) is True for key in ('fullTextSearch', 'versionedFolderMove',
+            'frozenMaterialSource', 'immutableOutline', 'reloadPreservesArrangement', 'originalRevocation'))
+            and experience.get('projectSteps') == 7
+            and len(experience.get('privateOriginalSha256', '')) == 64,
+            'Graphical browser did not complete the private library, frozen sources, outline, reload and revocation journey')
+    frontend['openmaicExperience'] = experience
     frontend['graphicalBrowser'] = {'localStatus': 'PASS', 'results': browser_cases,
                                     'runtime': compact(graphics)}
     require_unchanged(static['verificationInputs'], ROOT)
@@ -253,6 +260,7 @@ def main():
 | 前端类型/构建/单元 | {unit['numTotalTests']} 项单元通过；TypeScript 与 Vite 构建成功 | 编译与组件/状态逻辑；不等于真实浏览器布局验收 |
 | 前端 DOM + 真实 HTTP | {len(dom_steps['steps'])} 条链通过 | 无服务端响应 mock；jsdom 驱动真实后端；不验证浏览器布局/原生下载 |
 | 双账户同课 | {personal['concept']} · {personal['ordinary']} / {personal['preference']} / {personal['feedback']} | 浏览器观测的首学、偏好及错因分镜，打开原判分，从课程恢复本人讲解幻灯片；私人导出独立授权 |
+| 资料与大纲联动 | 原件字节、全文检索、版本化移动、固定资料来源、不可变大纲及刷新恢复通过 | 真实注册账户、上传和文件库；撤回使正文来源失效；项目入口有七个学习步骤，程序执行由独立容器门禁另验 |
 | Chromium 浏览器 | {len(browser_cases)} 个检查段通过 | 真实浏览器操作同一份 JAR；CI 另行验证推送的提交 |
 
 Java 测试类汇总
@@ -314,7 +322,7 @@ python scripts/record_verification.py --check-snapshot
 
 真实供应商模型的教学效果、费用账单、通用任意工具调度、隔离编译服务的生产部署、生成式图像/音频/视频、全课程人工审核、生产负载与备份恢复、正式答辩和个人贡献均不在本轮PASS范围内。Docker 上的 Java/Python 运行和浏览器提交结果由 GitHub Actions 独立记录。逐模块剩余事项及代码入口见 [接手指南](../docs/02-modules.md)。最终40项课程验收保持独立，不因自动测试通过而自动升级。
 
-旧基线报告和重复字段字典已清理；历史保留在Git。V001–V018为合法升级链，由 `database/migrations.lock.json`锁定，不能为清理旧版本而删除。
+旧基线报告和重复字段字典已清理；历史保留在Git。V001–V019为合法升级链，由 `database/migrations.lock.json`锁定，不能为清理旧版本而删除。
 '''
     (ROOT/REVIEW).write_text(review,encoding='utf-8')
     print(json.dumps({'result':'PASS','javaTests':totals['tests'],'frontendTests':unit['numTotalTests'],'sourceFiles':current['fileCount'],'sourceDigest':current['digest']},indent=2))

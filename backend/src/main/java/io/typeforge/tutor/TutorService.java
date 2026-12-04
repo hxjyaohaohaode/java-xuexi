@@ -73,6 +73,9 @@ public final class TutorService {
     }
 
     private CoursewareSlideSource courseware;
+    private io.typeforge.artifacts.MaterialService materials;
+    @org.springframework.beans.factory.annotation.Autowired
+    void attachMaterials(io.typeforge.artifacts.MaterialService source) {this.materials=source;}
     @org.springframework.beans.factory.annotation.Autowired
     void attachCourseware(CoursewareSlideSource source) { this.courseware=source; }
 
@@ -218,6 +221,7 @@ public final class TutorService {
             var checkpoint=roleContext==null?learningJournal.capture(row.owner(),row.workspace(),row.snapshot(),null)
                 :learningJournal.read(row.owner(),row.workspace(),roleContext.learningContextId());
             var learner=new ArrayList<Map<String,Object>>();
+            if(materials!=null) learner.addAll(materials.promptSources(row.owner(),row.workspace(),row.snapshot()));
             boolean personal=roleContext!=null && checkpoint.conceptId()!=null;
             if(personal && courseware!=null && row.mode()==Mode.MODEL)
                 courseware.edition(row.owner(),row.workspace(),turn.runId()).flatMap(ReviewedApplication::from)

@@ -45,7 +45,9 @@ public class WorkspaceController {
     public WorkspaceService.Context snapshot(Principal principal,@PathVariable UUID id,@RequestBody(required=false) JsonNode input) {
         if(input==null)return workspaces.createContext(owner(principal),id);
         schemas.validate("ContextSnapshotInput",input);
-        return workspaces.createContext(owner(principal),id,List.of(json.read(input.path("attemptIds").toString(),UUID[].class)));
+        return workspaces.createContext(owner(principal),id,
+            input.has("attemptIds")?List.of(json.read(input.get("attemptIds").toString(),UUID[].class)):null,
+            input.has("artifactIds")?List.of(json.read(input.get("artifactIds").toString(),UUID[].class)):null);
     }
     @PostMapping("/workspaces/{id}/events") @ResponseStatus(HttpStatus.CREATED)
     public EventJournal.Event event(Principal principal,@PathVariable UUID id,@RequestBody JsonNode input) {

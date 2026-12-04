@@ -117,7 +117,7 @@ it('keeps tutor drafts per lesson and submits the explicitly attached attempt wi
       <Learning />
     </TestWorkspace>,
   );
-  await user.click(await screen.findByRole('button', { name: '课堂导师' }));
+  await screen.findByRole('button', { name: '收起导师' });
   const input = await screen.findByLabelText('输入你的问题');
   await user.type(input, '请核对我的判断');
   view.rerender(

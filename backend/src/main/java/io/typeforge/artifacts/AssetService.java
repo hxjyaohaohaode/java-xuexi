@@ -56,6 +56,19 @@ public class AssetService implements RuntimeCapabilityProvider {
             byte[] bytes=input.readNBytes(MAX_FILE_BYTES+1);
             if(bytes.length>MAX_FILE_BYTES) throw new DomainException("ASSET_TOO_LARGE",413,"Each asset must be at most 8 MiB");
             MediaInspector.Inspection info=inspector.inspect(bytes);checkDeclaredType(declaredType,info.mimeType());
+            return store(owner,workspace,originalName,bytes,info,key,"STRUCTURE_VERIFIED_NO_ANTIVIRUS");
+        } catch(IOException failure) {throw new DomainException("ASSET_READ_FAILED",400,"Upload was incomplete; select the file again and retry with the same idempotency key");}
+        finally {permits.release();}
+    }
+    /** Only the bounded document service calls this; document bytes never enter a media decoder. */
+    Asset uploadDocument(UUID owner,UUID workspace,String filename,byte[] bytes,String mime,String key) {
+        WorkspaceService.requireKey(key);workspaces.requireOwned(owner,workspace);
+        String extension=filename.substring(filename.lastIndexOf('.')+1).toLowerCase(Locale.ROOT);
+        if(bytes.length<1 || bytes.length>io.typeforge.ingestion.BoundedDocumentText.MAX_FILE_BYTES
+            || !Set.of("txt","md","docx","pdf").contains(extension)) throw DomainException.invalid("Unsupported document");
+        return store(owner,workspace,filename,bytes,new MediaInspector.Inspection(mime,extension,null,null,null),key,"BOUNDED_DOCUMENT_TEXT_NO_ANTIVIRUS");
+    }
+    private Asset store(UUID owner,UUID workspace,String originalName,byte[] bytes,MediaInspector.Inspection info,String key,String validation) {
             String filename=safeName(originalName,info.extension()),hash=sha256(bytes);
             String requestHash=json.hash(Map.of("workspaceId",workspace,"filename",filename,"contentHash",hash,"mimeType",info.mimeType()));
             return tx.execute(status->{
@@ -66,11 +79,9 @@ public class AssetService implements RuntimeCapabilityProvider {
                 if(daily!=null && daily>=500) throw new DomainException("ASSET_UPLOAD_DAILY_LIMIT",429,"At most 500 asset uploads are accepted per account in a rolling 24-hour window");
                 UUID id=UUID.randomUUID();Instant now=clock.instant();
                 jdbc.update("INSERT INTO asset_object(id,workspace_id,object_key,mime_type,byte_size,content_hash,scan_status,created_at) VALUES(?,?,?,?,?,?,'CLEAN',?)",id.toString(),workspace.toString(),"private-db/"+id,info.mimeType(),bytes.length,hash,Timestamp.from(now));
-                jdbc.update("INSERT INTO asset_payload(asset_id,filename,content_bytes,pixel_width,pixel_height,duration_millis,validation_method) VALUES(?,?,?,?,?,?,'STRUCTURE_VERIFIED_NO_ANTIVIRUS')",id.toString(),filename,bytes,info.width(),info.height(),info.durationMillis());
+                jdbc.update("INSERT INTO asset_payload(asset_id,filename,content_bytes,pixel_width,pixel_height,duration_millis,validation_method) VALUES(?,?,?,?,?,?,?)",id.toString(),filename,bytes,info.width(),info.height(),info.durationMillis(),validation);
                 workspaces.remember(owner,"uploadAsset",key,requestHash,id);events.append(workspace,"ASSET_UPLOADED","CLIENT",Map.of("assetId",id,"byteSize",bytes.length,"mimeType",info.mimeType(),"contentHash",hash));return get(owner,id);
             });
-        } catch(IOException failure) {throw new DomainException("ASSET_READ_FAILED",400,"Upload was incomplete; select the file again and retry with the same idempotency key");}
-        finally {permits.release();}
     }
     public Asset get(UUID owner,UUID id) {
         UUID workspace=workspace(owner,id);workspaces.requireOwned(owner,workspace);

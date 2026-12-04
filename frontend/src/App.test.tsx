@@ -75,6 +75,8 @@ it.each(['logout', 'expired session', 'initial session 401'])(
       if (path === '/capabilities') return testWorkspace(['EVALUATION_WORKBENCH']).capabilities;
       if (path === '/releases/active') return { releaseId: 'release-1' };
       if (path.includes('/events?')) return [];
+      if (path.endsWith('/artifacts')) return [];
+      if (path.endsWith('/learning-path')) return { steps: [] };
       if (path.startsWith('/concepts?')) return { releaseId: 'release-1', items: [testConcept] };
       if (path.includes('/evaluation-suites?'))
         return { items: owner === first.userId ? [suite] : [], nextCursor: null, limit: 30 };
@@ -99,11 +101,11 @@ it.each(['logout', 'expired session', 'initial session 401'])(
       else await act(async () => api.onUnauthenticated?.());
     }
     await screen.findByRole('heading', { name: '回到你的工作台' });
-    expect(location.hash).toBe('#learn');
+    expect(location.hash).toBe('#home');
     await user.type(screen.getByLabelText('用户名', { exact: false }), second.username);
     await user.type(screen.getByLabelText('密码', { exact: true }), 'A-realistic-test-password');
     await user.click(screen.getByRole('button', { name: '进入工作台' }));
-    await screen.findByRole('heading', { name: '泛型与类型安全' });
+    await screen.findByRole('heading', { name: '把好奇，变成真正的理解。' });
     await waitFor(() =>
       expect(screen.getByLabelText('当前工作空间')).toHaveValue('second-workspace'),
     );

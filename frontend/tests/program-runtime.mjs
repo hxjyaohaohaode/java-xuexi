@@ -68,6 +68,10 @@ try {
   await page.getByRole('button', { name: '注册并进入' }).click();
   await page.getByLabel('工作空间名称').fill('程序运行验收');
   await page.getByRole('button', { name: '创建工作空间' }).click();
+  await page
+    .getByRole('region', { name: '继续学习', exact: true })
+    .getByRole('button', { name: /进入课堂/ })
+    .click();
   const capabilities = await page.request.get(base + '/api/v1/capabilities');
   assert.equal(capabilities.status(), 200);
   assert.ok((await capabilities.json()).enabled.includes('UNTRUSTED_CODE_EXECUTION'));

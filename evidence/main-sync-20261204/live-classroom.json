@@ -1,0 +1,613 @@
+{
+  "result": "PASS",
+  "scope": "Actual local CPU model, synthetic students, same published concept. AI drafts require academic review.",
+  "students": [
+    {
+      "student": "basketball",
+      "lesson": "G06",
+      "releaseId": "29f405da-3e5f-318f-a9ac-790603cfa1bb",
+      "brief": {
+        "interest": "篮球比赛统计",
+        "requirements": "用通俗例子说明一次传参和一次写入，再让我预测。"
+      },
+      "lessonSHA256": "bf53233e4d5dd5a5eb4b318df837dc9986c40131a5e1c2e33fb1de9af1ffe953",
+      "exercise": "教练要在后卫训练名单上登记队员，并阻止把中锋误写入这份名单。\n本例中 Guard 和 Center 都继承 Player，两者互不继承。Player 声明 String label()。\nList<Guard> records = new ArrayList<>();\n\n待判断的一行\nList<Player> view = records;",
+      "answer": "编译器会拒绝这行代码",
+      "explanation": "List<Guard> 与 List<Player> 的实参不同。若允许赋值，就能通过后者写入 Center，破坏原列表的保证；编译器在赋值处拒绝。\n换成下面这一行，结论会改变：\nList<? extends Player> view = records;\n通配符把“恰好是 Player”放宽为“某个 Player 的子类型”。读取结果可视作 Player；无法据此向 view 安全追加任意 Player。",
+      "sceneCount": 8,
+      "slides": 13,
+      "slidesSHA256": "26155b1da7a0e1f6d7174db5517d08a0aec34329ece1d9b8e52d614f4937d93b",
+      "studyStatus": "COMPLETED",
+      "accountedTokens": 6218,
+      "roles": {
+        "planner": "conductor",
+        "expert-0": "generics-expert",
+        "expert-1": "learning-designer",
+        "review": "fact-checker",
+        "output-slides": "slide-designer"
+      },
+      "freeDraftsWithTopicTerm": 2,
+      "freeDraftCount": 2,
+      "interpretation": "Expert drafts are free-form model text; topic-term counts measure lexical overlap. The student fixes requested activities. Where several activities are permitted, the reviewer chooses one. Published activity text comes from checked course material.",
+      "providerTurns": [
+        {
+          "requestId": "1b81640c-58ea-4f1f-b3c0-bca7317cc6d2",
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_teaching_plan",
+          "reviewSchema": false,
+          "allowedReviewMoves": {},
+          "questionSHA256": "6a0c5e3540de2caea17ba070464665101f244188769ac85c6746b36ddbd8ca58",
+          "handoffs": [],
+          "publishedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "maxOutputTokens": 1536,
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "elapsedSeconds": 24.38,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 132,
+            "prompt_tokens": 1127,
+            "total_tokens": 1259,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "b29d5626e6af3417cce4996a0e8b34764f050723561ac2c0074d6c9e6dd3873b",
+          "answerSample": "concept-first",
+          "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "plan": {
+            "strategy": "concept-first",
+            "sections": [
+              {
+                "focus": "概念分析",
+                "role": "CONCEPT",
+                "title": "泛型不变性与容器赋值"
+              },
+              {
+                "focus": "例子引导",
+                "role": "EXAMPLE",
+                "title": "实例说明一次传参和一次写入"
+              }
+            ]
+          },
+          "citedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "reviewMoves": {},
+          "step": "planner",
+          "role": "conductor",
+          "draftSHA256": "56826a2e0d15f4e7605ec049f3c995d3633eb783a2c29596fae260b9bb6f8e8e"
+        },
+        {
+          "requestId": "e378d754-7eb2-4e2f-92f5-11de84bbf223",
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_expert_turn",
+          "reviewSchema": false,
+          "allowedReviewMoves": {},
+          "questionSHA256": "0fca886b96ae39c5e2d8f375ea20b81cc4d825ae0e21f33ef3aabf7ae946423c",
+          "handoffs": [
+            {
+              "step": "planner",
+              "excerptSHA256": "463c8b37db1c32e3672e351defa7a5b0edf2a81e3ff1df92730795eebf1790eb"
+            }
+          ],
+          "publishedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "maxOutputTokens": 6144,
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "elapsedSeconds": 45.36,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 276,
+            "prompt_tokens": 1226,
+            "total_tokens": 1502,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "237915b1f6292ce6c6ab026f00db289ba5010198a96ecf98ef379b7c87b6ae44",
+          "answerSample": "教练要在后卫训练名单上登记队员，并阻止把中锋误写入这份名单。本例中 Guard 和 Center 都继承 Player，两者互不继承。Player 声明 String label()。\n\nList<Guard> records = new ArrayList<>();\n\n待判断的一行\nList<Player> view = records;\n\n编译器会拒绝这行代码，因为 List<Guard> 与 List<Player> 的实参不同。若允许赋值，就能通过后者写入 Center，破坏原列表的保证；编译器在赋值处拒绝。\n\n换成下面这一行，结论会改变：\nList<? extends Player> view = records;\n\n通配符把“恰好是 Player”放宽为“某个 Player 的子类型”。读取结果可视作 Player；无法据此向 view 安全追加任意 Player。",
+          "answerSHA256": "501996521033f2693308d6c027938b6e36c2b4b10896cf550ae9f5d81d8df343",
+          "plan": {},
+          "citedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "reviewMoves": {},
+          "step": "expert-0",
+          "role": "generics-expert",
+          "draftSHA256": "8d0dea743b0afd6444d64ceb519431ebf31235b47184547ec8897e09bc716896",
+          "freeDraftTopicTerms": [
+            "后卫",
+            "中锋",
+            "Player",
+            "Guard",
+            "Center"
+          ]
+        },
+        {
+          "requestId": "ce251f1a-bf0b-4e80-b560-5f53dabee4fd",
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_expert_turn",
+          "reviewSchema": false,
+          "allowedReviewMoves": {},
+          "questionSHA256": "245b98b57e929a6a7a0178c5a474d2ee43aa769e9170aaa16569c48a891b8ed3",
+          "handoffs": [
+            {
+              "step": "planner",
+              "excerptSHA256": "463c8b37db1c32e3672e351defa7a5b0edf2a81e3ff1df92730795eebf1790eb"
+            }
+          ],
+          "publishedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "maxOutputTokens": 6144,
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "elapsedSeconds": 40.15,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 260,
+            "prompt_tokens": 1237,
+            "total_tokens": 1497,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "b9d1cd576fc4fb2808f4552f0f20d57d3358ec455ef50487d32dd90a8c236d0b",
+          "answerSample": "教练要在后卫训练名单上登记队员，并阻止把中锋误写入这份名单。本例中 Guard 和 Center 都继承 Player，两者互不继承。Player 声明 String label()。\n\nList<Guard> records = new ArrayList<>();\n\n待判断的一行\nList<Player> view = records;\n\n编译器会拒绝这行代码，因为 List<Guard> 与 List<Player> 的实参不同。若允许赋值，就能通过后者写入 Center，破坏原列表的保证；编译器在赋值处拒绝。\n\n换成下面这一行，结论会改变：\nList<? extends Player> view = records;\n\n通配符把“恰好是 Player”放宽为“某个 Player 的子类型”。读取结果可视作 Player；无法据此向 view 安全追加任意 Player。",
+          "answerSHA256": "501996521033f2693308d6c027938b6e36c2b4b10896cf550ae9f5d81d8df343",
+          "plan": {},
+          "citedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "reviewMoves": {},
+          "step": "expert-1",
+          "role": "learning-designer",
+          "draftSHA256": "af8ad08e6efda8d68255068ef03cc27a68110e17e2ae68094acf7419cd4733f0",
+          "freeDraftTopicTerms": [
+            "后卫",
+            "中锋",
+            "Player",
+            "Guard",
+            "Center"
+          ]
+        },
+        {
+          "requestId": "29950694-1296-41c0-bc70-41b151844db7",
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_expert_turn",
+          "reviewSchema": true,
+          "allowedReviewMoves": {
+            "expert-0": [
+              "CHECK_COMPILE"
+            ],
+            "expert-1": [
+              "TRACE_TYPES",
+              "COUNTEREXAMPLE",
+              "TRANSFER"
+            ]
+          },
+          "questionSHA256": "6faf9531aee1907f931b32733292626b69094734dfa5c6907e34428ea104f415",
+          "handoffs": [
+            {
+              "step": "expert-0",
+              "excerptSHA256": "501996521033f2693308d6c027938b6e36c2b4b10896cf550ae9f5d81d8df343"
+            },
+            {
+              "step": "expert-1",
+              "excerptSHA256": "501996521033f2693308d6c027938b6e36c2b4b10896cf550ae9f5d81d8df343"
+            }
+          ],
+          "publishedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "maxOutputTokens": 3072,
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "elapsedSeconds": 56.83,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 236,
+            "prompt_tokens": 1724,
+            "total_tokens": 1960,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "1f0719be4a83aec711a6d8ad71473d38d72c32817fcefa9c726cbc70be64c9d1",
+          "answerSample": "本例中，List<Guard> 与 List<Player> 的实参不同，编译器会拒绝该行代码。若允许赋值，可以安全地将 Center 作为 Player 赋值，从而破坏原列表的限制。换用 List<? extends Player> 通配符后，编译器会允许该行代码运行，因为通配符放宽了类型约束，读取结果可视为 Player 类型，且无法安全地向 view 添加任意 Player 类型。因此，结论会改变。",
+          "answerSHA256": "1c9e1877ecf2fde601afe4dad16ea3e8daa371740798d381b1c693cf8ab60881",
+          "plan": {},
+          "citedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "reviewMoves": {
+            "expert-0": "CHECK_COMPILE",
+            "expert-1": "TRACE_TYPES"
+          },
+          "step": "review",
+          "role": "fact-checker",
+          "draftSHA256": "6f6d58457193a6d950f4b94c7db66eb1679252cd367be4079228fed5f1c9148d"
+        }
+      ],
+      "reviewedActivities": [
+        {
+          "expert": "expert-0",
+          "returnedActivity": "CHECK_COMPILE",
+          "allowedActivities": [
+            "CHECK_COMPILE"
+          ],
+          "selectionOrigin": "student instruction enforced in reviewer schema",
+          "freeDraftTopicTerms": [
+            "后卫",
+            "中锋",
+            "Player",
+            "Guard",
+            "Center"
+          ],
+          "reviewReceivedExactDraft": true,
+          "sourceBoundActivityInSlides": true,
+          "sample": "篮球队训练名单 · 类型建模 · 编译预测\n教练要在后卫训练名单上登记队员，并阻止把中锋误写入这份名单。\n本例中 Guard 和 Center 都继承 Player，两者互不继承。Player 声明 String label()。\nList<Guard> records = new ArrayList<>();\n\n待判断的一行\nList<Player> view = records;\n\n先在编辑器中单独检验待判断的一行，再逐项核对。\n编译器会拒绝这行代码。\nList<Guard> 与 List<Player> 的实参不同。若允许赋值，就能通过后者写入 Center，破坏原列表的保证；编译器在赋值处拒绝。\n换成下面这一行，结论会改变：\nList<? extends Player> view = records;\n通配符把“恰好是 Player”放宽为“某个 Player 的子类型”。读取结果可视作 Player；无法据此向 view 安全追加任意 Player。"
+        },
+        {
+          "expert": "expert-1",
+          "returnedActivity": "TRACE_TYPES",
+          "allowedActivities": [
+            "TRACE_TYPES",
+            "COUNTEREXAMPLE",
+            "TRANSFER"
+          ],
+          "selectionOrigin": "model choice among allowed activities",
+          "freeDraftTopicTerms": [
+            "后卫",
+            "中锋",
+            "Player",
+            "Guard",
+            "Center"
+          ],
+          "reviewReceivedExactDraft": true,
+          "sourceBoundActivityInSlides": true,
+          "sample": "篮球队训练名单 · 类型建模 · 类型推导\n教练要在后卫训练名单上登记队员，并阻止把中锋误写入这份名单。\n本例中 Guard 和 Center 都继承 Player，两者互不继承。Player 声明 String label()。\n\n一张专用清单交给另一段代码时，原来的元素限制仍然有效。观察清单与维护清单需要的权限不同。\n\n本例声明\nList<Guard> records = new ArrayList<>();\n\n你可以画三张记录卡：在最上方写 Player，下方并排写 Guard 和 Center。在代码中逐个圈出对应的类型名，再用箭头标明哪一类记录交给哪个位置。\n\n在本例每个变量旁标出声明类型，再画出同一对象经过哪些变量被访问。\n编译器会拒绝这行代码。\nList<Guard> 与 List<Player> 的实参不同。若允许赋值，就能通过后者写入 Center，破坏原列表的保证；编译器在赋值处拒绝。\n换成下面这一行，结论会改变：\nList<? extends Player> view = records;\n通配符把“恰好是 Player”放宽为“某个 Player 的子类型”。读取结果可视作 Player；无法据此向 view 安全追加任意 Player。"
+        }
+      ],
+      "studentRequestedActivities": [
+        {
+          "activity": "CHECK_COMPILE",
+          "origin": "student instruction enforced in reviewer schema",
+          "assignedSteps": [
+            "expert-0"
+          ],
+          "supplementPageIds": [],
+          "evidence": {
+            "judgedLine": "List<Player> view = records;",
+            "comparisonLine": "List<? extends Player> view = records;",
+            "answer": "编译器会拒绝这行代码",
+            "groundedInJavaUnit": true
+          }
+        }
+      ]
+    },
+    {
+      "student": "astronomy",
+      "lesson": "G06",
+      "releaseId": "29f405da-3e5f-318f-a9ac-790603cfa1bb",
+      "brief": {
+        "interest": "天文观测星表",
+        "requirements": "深入解释编译期拒绝的反例，给我一个可以迁移的变式。"
+      },
+      "lessonSHA256": "be2e7fcc23489b5f18f58449cf3e0fcb9fab88f0a75bd22ebb982195362186a9",
+      "exercise": "观测员要从凌日记录提取名称，并把结果交给能处理多类观测记录的工具。\n本例中 Transit 和 Eclipse 都继承 Observation，两者互不继承。Observation 声明 String label()。\nList<Transit> records = new ArrayList<>();\n\n待判断的一行\nList<Observation> view = records;",
+      "answer": "编译器会拒绝这行代码",
+      "explanation": "List<Transit> 与 List<Observation> 的实参不同。若允许赋值，就能通过后者写入 Eclipse，破坏原列表的保证；编译器在赋值处拒绝。\n换成下面这一行，结论会改变：\nList<? extends Observation> view = records;\n通配符把“恰好是 Observation”放宽为“某个 Observation 的子类型”。读取结果可视作 Observation；无法据此向 view 安全追加任意 Observation。",
+      "sceneCount": 7,
+      "slides": 12,
+      "slidesSHA256": "5b77e9f41b63d8d3ccb93b3940cccf38ec2537e909b7c149e4691d4a2286a7c0",
+      "studyStatus": "COMPLETED",
+      "accountedTokens": 6071,
+      "roles": {
+        "planner": "conductor",
+        "expert-0": "generics-expert",
+        "expert-1": "learning-designer",
+        "review": "fact-checker",
+        "output-slides": "slide-designer"
+      },
+      "freeDraftsWithTopicTerm": 2,
+      "freeDraftCount": 2,
+      "interpretation": "Expert drafts are free-form model text; topic-term counts measure lexical overlap. The student fixes requested activities. Where several activities are permitted, the reviewer chooses one. Published activity text comes from checked course material.",
+      "providerTurns": [
+        {
+          "requestId": "7acccbcc-eda5-4de9-955f-1309a6a3ac19",
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_teaching_plan",
+          "reviewSchema": false,
+          "allowedReviewMoves": {},
+          "questionSHA256": "98bf66c3c57ca97dee982b16c81f4460281974b76084e21aba7b02a3d0a9090e",
+          "handoffs": [],
+          "publishedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "maxOutputTokens": 1536,
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "elapsedSeconds": 24.82,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 130,
+            "prompt_tokens": 1155,
+            "total_tokens": 1285,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "8aefcf77bbef1d45abb5cfe0131cfa787e33657af87710bfaf67613bdf295b44",
+          "answerSample": "concept-first",
+          "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "plan": {
+            "strategy": "concept-first",
+            "sections": [
+              {
+                "focus": "概念分析",
+                "role": "CONCEPT",
+                "title": "泛型不变性与容器赋值"
+              },
+              {
+                "focus": "实例讲解",
+                "role": "EXAMPLE",
+                "title": "编译期拒绝的反例"
+              }
+            ]
+          },
+          "citedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "reviewMoves": {},
+          "step": "planner",
+          "role": "conductor",
+          "draftSHA256": "465d0af42e59e501947c608faae2a79136b0fd010c008e217aa22a116ef5a886"
+        },
+        {
+          "requestId": "4b49e089-baa4-41a4-92dd-d1557210d820",
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_expert_turn",
+          "reviewSchema": false,
+          "allowedReviewMoves": {},
+          "questionSHA256": "6087cce679e8e9cabfbf90e75a1a36fc7c36d8e1d8982ec6c6e218c9539de3f6",
+          "handoffs": [
+            {
+              "step": "planner",
+              "excerptSHA256": "81a7155a19c6963131a6f93650e0264fd14221395afb47bb2fe14cc13d256914"
+            }
+          ],
+          "publishedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "maxOutputTokens": 6144,
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "elapsedSeconds": 37.58,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 1252,
+            "total_tokens": 1508,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "997bdee93c053129d2682a154f45cc61386b560a12dcbd3fcb74a4b9cd290aa6",
+          "answerSample": "观测员要从凌日记录提取名称，并把结果交给能处理多类观测记录的工具。\n\n本例中 Transit 和 Eclipse 都继承 Observation，两者互不继承。Observation 声明 String label()。\n\n待判断的一行：List<Observation> view = records;\n\n编译器会拒绝这行代码，因为 List<Transit> 与 List<Observation> 的实参不同。若允许赋值，就能通过后者写入 Eclipse，破坏原列表的保证；编译器在赋值处拒绝。\n\n换成下面这一行：List<? extends Observation> view = records;\n\n通配符把“恰好是 Observation”放宽为“某个 Observation 的子类型”，读取结果可视作 Observation；无法据此向 view 安全追加任意 Observation。",
+          "answerSHA256": "28e98e039a7640b563b347fc383509af7a2d1a492a6ab82db0237834ec35c405",
+          "plan": {},
+          "citedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "reviewMoves": {},
+          "step": "expert-0",
+          "role": "generics-expert",
+          "draftSHA256": "744e0ce3476a6f003e76144c8e7a7f1fa9d8e4946e675d128caf3a1b1edb4982",
+          "freeDraftTopicTerms": [
+            "观测",
+            "凌日",
+            "Observation",
+            "Transit",
+            "Eclipse"
+          ]
+        },
+        {
+          "requestId": "cedd826f-d6d1-4347-81be-2b0cafcc3ab6",
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_expert_turn",
+          "reviewSchema": false,
+          "allowedReviewMoves": {},
+          "questionSHA256": "41914f92e42c294f7b033bb7f7439b6a0d958f77f1b1536bfd64863e9638c82f",
+          "handoffs": [
+            {
+              "step": "planner",
+              "excerptSHA256": "81a7155a19c6963131a6f93650e0264fd14221395afb47bb2fe14cc13d256914"
+            }
+          ],
+          "publishedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "maxOutputTokens": 6144,
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "elapsedSeconds": 28.14,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 145,
+            "prompt_tokens": 1261,
+            "total_tokens": 1406,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "4963b241e5f0b56665db08c1c1f29e250513f264cf6e746fcce88ce7fefaf7ab",
+          "answerSample": "观测员要从凌日记录提取名称，并把结果交给能处理多类观测记录的工具。\n\n本例中 Transit 和 Eclipse 都继承 Observation，两者互不继承。Observation 声明 String label()。\n\n待判断的一行：List<Observation> view = records;",
+          "answerSHA256": "8dab3efd9503c90647bc96f3633e75a774e07cdaba2392f60135176f8dcb0173",
+          "plan": {},
+          "citedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "reviewMoves": {},
+          "step": "expert-1",
+          "role": "learning-designer",
+          "draftSHA256": "fffba3f9741db72dbea006663ffb4fa06ccc0aa585b7d06f66d9f10a69582489",
+          "freeDraftTopicTerms": [
+            "观测",
+            "凌日",
+            "Observation",
+            "Transit",
+            "Eclipse"
+          ]
+        },
+        {
+          "requestId": "4dbb00a3-6d30-4881-b2be-995e1dc2130d",
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_expert_turn",
+          "reviewSchema": true,
+          "allowedReviewMoves": {
+            "expert-0": [
+              "COUNTEREXAMPLE"
+            ],
+            "expert-1": [
+              "TRANSFER"
+            ]
+          },
+          "questionSHA256": "c4d173c9c1e071323c574ebe906283fede34ee2ec3f8863f951a159a373a5d45",
+          "handoffs": [
+            {
+              "step": "expert-0",
+              "excerptSHA256": "28e98e039a7640b563b347fc383509af7a2d1a492a6ab82db0237834ec35c405"
+            },
+            {
+              "step": "expert-1",
+              "excerptSHA256": "8dab3efd9503c90647bc96f3633e75a774e07cdaba2392f60135176f8dcb0173"
+            }
+          ],
+          "publishedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "maxOutputTokens": 3072,
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "elapsedSeconds": 58.74,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 253,
+            "prompt_tokens": 1619,
+            "total_tokens": 1872,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "73478616de7478dcd0e13fa0d424a812446bbb7410c73548f2bbca8a262c6814",
+          "answerSample": "本例中，List<Transit> 与 List<Observation> 的实参不同，编译器会拒绝该行代码，因为它们的类型参数不同。若允许赋值，可以将 Eclipse 作为 Observation 的子类型写入，这会破坏原列表的类型约束。通配符 List<? extends Observation> 可以将 Eclipse 作为子类型，但无法安全地向 view 安全追加任意 Observation。因此，正确的做法是使用 List<? extends Observation> 来实现多类型观测记录的处理。",
+          "answerSHA256": "67568699043db3a0d28ddd2003cde1b1accc7a7ce09909a43170317be2ebc406",
+          "plan": {},
+          "citedChunkIds": [
+            "318e8232-f98e-31aa-882c-54c524bf17d5"
+          ],
+          "reviewMoves": {
+            "expert-0": "COUNTEREXAMPLE",
+            "expert-1": "TRANSFER"
+          },
+          "step": "review",
+          "role": "fact-checker",
+          "draftSHA256": "ab706e5c81495a97649e9356097d9167c0d9afe42391a18819c4de26f991a868"
+        }
+      ],
+      "reviewedActivities": [
+        {
+          "expert": "expert-0",
+          "returnedActivity": "COUNTEREXAMPLE",
+          "allowedActivities": [
+            "COUNTEREXAMPLE"
+          ],
+          "selectionOrigin": "student instruction enforced in reviewer schema",
+          "freeDraftTopicTerms": [
+            "观测",
+            "凌日",
+            "Observation",
+            "Transit",
+            "Eclipse"
+          ],
+          "reviewReceivedExactDraft": true,
+          "sourceBoundActivityInSlides": true,
+          "sample": "天文观测档案 · 类型建模 · 对照反例\n观测员要从凌日记录提取名称，并把结果交给能处理多类观测记录的工具。\n本例中 Transit 和 Eclipse 都继承 Observation，两者互不继承。Observation 声明 String label()。\nList<Transit> records = new ArrayList<>();\n\n待判断的一行\nList<Observation> view = records;\n\n编译器会拒绝这行代码。\nList<Transit> 与 List<Observation> 的实参不同。若允许赋值，就能通过后者写入 Eclipse，破坏原列表的保证；编译器在赋值处拒绝。\n换成下面这一行，结论会改变：\nList<? extends Observation> view = records;\n通配符把“恰好是 Observation”放宽为“某个 Observation 的子类型”。读取结果可视作 Observation；无法据此向 view 安全追加任意 Observation。\n\n比较两行中发生变化的类型标记。保留原始赋值，解释为什么同一结论不能同时适用于两行。"
+        },
+        {
+          "expert": "expert-1",
+          "returnedActivity": "TRANSFER",
+          "allowedActivities": [
+            "TRANSFER"
+          ],
+          "selectionOrigin": "student instruction enforced in reviewer schema",
+          "freeDraftTopicTerms": [
+            "观测",
+            "凌日",
+            "Observation",
+            "Transit",
+            "Eclipse"
+          ],
+          "reviewReceivedExactDraft": true,
+          "sourceBoundActivityInSlides": true,
+          "sample": "天文观测档案 · 类型建模 · 迁移练习\n若另一个调用者只负责写入 Transit，比较 List<? super Transit> 与只读场景中使用的上界通配符。\n\n结合你写下的本节要求「深入解释编译期拒绝的反例，给我一个可以迁移的变式。」，选定一个具体改动，把旧声明、新声明和预期的编译结果并排解释。\n\n把新情境中的对象与原例的一一对应。用下面的已审判断检验你采用的规则，然后预测改变一个条件后的结果。\n编译器会拒绝这行代码。\nList<Transit> 与 List<Observation> 的实参不同。若允许赋值，就能通过后者写入 Eclipse，破坏原列表的保证；编译器在赋值处拒绝。\n换成下面这一行，结论会改变：\nList<? extends Observation> view = records;\n通配符把“恰好是 Observation”放宽为“某个 Observation 的子类型”。读取结果可视作 Observation；无法据此向 view 安全追加任意 Observation。"
+        }
+      ],
+      "studentRequestedActivities": [
+        {
+          "activity": "COUNTEREXAMPLE",
+          "origin": "student instruction enforced in reviewer schema",
+          "assignedSteps": [
+            "expert-0"
+          ],
+          "supplementPageIds": [],
+          "evidence": {
+            "judgedLine": "List<Observation> view = records;",
+            "comparisonLine": "List<? extends Observation> view = records;",
+            "answer": "编译器会拒绝这行代码",
+            "groundedInJavaUnit": true
+          }
+        },
+        {
+          "activity": "TRANSFER",
+          "origin": "student instruction enforced in reviewer schema",
+          "assignedSteps": [
+            "expert-1"
+          ],
+          "supplementPageIds": [],
+          "evidence": {
+            "changedConstraint": "List<? super Transit>",
+            "transferTask": "若另一个调用者只负责写入 Transit，比较 List<? super Transit> 与只读场景中使用的上界通配符。",
+            "originalCaseRationaleIncluded": true
+          }
+        }
+      ]
+    }
+  ],
+  "jarSHA256": "72b3e2c9eab204b373919acf624f9ba9b10109b29534a7623abfd1f63ab78329",
+  "weightSHA256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "model": "Qwen3-0.6B-Q8_0",
+  "contextWindowTokens": 16384
+}

@@ -168,8 +168,21 @@ const step = async (name: string, work: () => Promise<void>) => {
     throw error;
   }
 };
-const find = (role: Parameters<typeof screen.findByRole>[0], name: string | RegExp) =>
-  screen.findByRole(role, { name }, { timeout: 25000 });
+async function exposeNavigation(kind: string, name: string | RegExp) {
+  if (kind !== 'link') return;
+  await waitFor(() => expect(document.querySelector('#workspace-navigation')).not.toBeNull());
+  const menu = document.querySelector<HTMLDetailsElement>('.nav-advanced');
+  const contains = Array.from(menu?.querySelectorAll('a') || []).some((link) =>
+    typeof name === 'string'
+      ? link.textContent?.trim() === name
+      : name.test(link.textContent || ''),
+  );
+  if (menu && contains && !menu.open) await userEvent.click(menu.querySelector('summary')!);
+}
+const find = async (role: Parameters<typeof screen.findByRole>[0], name: string | RegExp) => {
+  await exposeNavigation(role, name);
+  return screen.findByRole(role, { name }, { timeout: 25000 });
+};
 const settledProgress = async () => {
   let result: Progress | undefined;
   await waitFor(
@@ -242,6 +255,7 @@ function workbenchDriver(user: ReturnType<typeof userEvent.setup>): JourneyDrive
       return location.hash;
     },
     async click(kind, name, selector) {
+      await exposeNavigation(kind, name);
       const target = await role(kind, name, selector);
       if (target instanceof HTMLButtonElement) await waitFor(() => expect(target).toBeEnabled());
       await user.click(target);
@@ -425,6 +439,12 @@ it('connects the rendered workspace learning, notebook, artifact, tutor and inva
     await user.clear(input);
     await user.type(input, 'DOM 联调 A');
     await user.click(screen.getByRole('button', { name: '创建工作空间' }));
+    await find('heading', '把好奇，变成真正的理解。');
+    const enter = within(await find('region', '继续学习')).getByRole('button', {
+      name: /进入课堂/,
+    });
+    await waitFor(() => expect(enter).toBeEnabled());
+    await user.click(enter);
     await find('heading', '泛型与类型安全');
     workspaceA = (screen.getByLabelText('当前工作空间') as HTMLSelectElement).value;
     const capabilities = await (await fetch('/api/v1/capabilities')).json();

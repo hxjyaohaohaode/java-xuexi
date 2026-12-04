@@ -45,7 +45,9 @@ export function AssetsPanel({ onInsert }: { onInsert?: (asset: Asset) => void })
       .filter((event) => event.type === 'ASSET_REVOKED')
       .map((event) => String(event.data.assetId)),
   );
-  const visibleItems = items.filter((item) => !revoked.has(item.id));
+  const visibleItems = items.filter(
+    (item) => !revoked.has(item.id) && /^(image|audio|video)\//.test(item.mimeType),
+  );
   useEffect(() => {
     if (resource.data)
       setItems((current) =>

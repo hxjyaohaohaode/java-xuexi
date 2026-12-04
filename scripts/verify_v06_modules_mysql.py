@@ -21,7 +21,7 @@ from verification_inputs import (VerificationFailure, capture_inputs, java_test_
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = ("BatchImportIntegrationTest", "ContentComparisonIntegrationTest",
           "EvaluationWorkbenchIntegrationTest", "TextLearningIntegrationTest", "NotebookInteractionIntegrationTest",
-          "CoursewareStudyIntegrationTest")
+          "CoursewareStudyIntegrationTest", "OpenMaicExperienceTest")
 PREFIX = "TYPEFORGE_PRIVATE_MODULE_EVIDENCE "
 REPORT = ROOT / ".work/mysql-v06-modules-verification.json"
 

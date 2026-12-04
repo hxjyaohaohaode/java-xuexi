@@ -40,6 +40,8 @@ RUNNING_LOCK = threading.Lock()
 TOKEN = ""
 IMAGE = ""
 JDK_VERSION = ""
+JOB_ROOT = os.environ.get("TYPEFORGE_JOB_ROOT") or None
+JOB_VOLUME = os.environ.get("TYPEFORGE_JOB_VOLUME", "")
 # javac -XDrawDiagnostics prefixes diagnostics without a source position with "- ".
 # In particular, -Werror emits its rejecting ERROR this way after positioned warnings.
 DIAGNOSTIC = re.compile(r"^(?:(?:/input/)?([^:]+\.java):(\d+):(\d+): |- )?(compiler\.(err|warn|note)\.[A-Za-z0-9_.]+)(?:: (.*))?$")
@@ -87,10 +89,18 @@ def validate_request(value):
 
 def sandbox_command(name: str, directory: Path) -> list[str]:
     # The immutable image id is resolved once at startup. No command/flag/path comes from JSON.
+    mount = f"type=bind,src={directory},dst=/input,readonly"
+    if JOB_VOLUME:
+        if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}", JOB_VOLUME) or not JOB_ROOT:
+            raise ValueError("invalid operator-configured job volume")
+        relative = directory.resolve().relative_to(Path(JOB_ROOT).resolve())
+        if len(relative.parts) != 1 or not re.fullmatch(r"typeforge-[a-z]+-[a-zA-Z0-9_-]+", relative.name):
+            raise ValueError("job directory is outside its dedicated volume")
+        mount = f"type=volume,src={JOB_VOLUME},dst=/input,volume-subpath={relative.name},readonly"
     return ["docker", "run", "--rm", "--pull=never", "--name", name, "--network=none", "--log-driver=none", "--read-only", "--user=65534:65534",
             "--cap-drop=ALL", "--security-opt=no-new-privileges", "--pids-limit=64", "--memory=192m", "--memory-swap=192m",
             "--cpus=0.5", "--ulimit=nofile=128:128", "--ulimit=fsize=16777216:16777216", "--ipc=none",
-            "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777", "--mount", f"type=bind,src={directory},dst=/input,readonly",
+            "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777", "--mount", mount,
             "--workdir=/tmp", IMAGE]
 
 
@@ -102,10 +112,22 @@ def docker_command(name: str, directory: Path, files: list[str]) -> list[str]:
 
 
 def remove_container(name: str):
-    try:
-        subprocess.run(["docker", "rm", "-f", name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3, check=False)
-    except (OSError, subprocess.TimeoutExpired):
-        pass
+    # --rm can already be removing a finished container when the client exits.
+    # Docker then rejects a concurrent rm with "removal ... already in progress".
+    # Do not publish a result until removal succeeds or absence is confirmed.
+    deadline = time.monotonic() + 5
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise RuntimeError("Container cleanup could not be confirmed")
+        try:
+            result = subprocess.run(["docker", "rm", "-f", name], stdout=subprocess.DEVNULL,
+                                    stderr=subprocess.PIPE, timeout=min(3, remaining), check=False)
+            if result.returncode == 0 or b"No such container:" in result.stderr:
+                return
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        time.sleep(min(0.1, remaining))
 
 
 def kill_process_group(process):
@@ -186,7 +208,7 @@ def diagnostics(output: str):
 
 
 def compile_one(source: str, check, cancelled: threading.Event, job_deadline: float):
-    with tempfile.TemporaryDirectory(prefix="typeforge-compile-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="typeforge-compile-", dir=JOB_ROOT) as temporary:
         folder = Path(temporary)
         folder.chmod(0o755)
         (folder / "empty").mkdir(mode=0o555)
@@ -262,7 +284,7 @@ def execute_request(request, cancelled):
               "stdinHash": hashlib.sha256(request["stdin"].encode()).hexdigest(),
               "jdkVersion": JDK_VERSION, "runtimeVersion": PYTHON_VERSION if language == "PYTHON" else JDK_VERSION,
               "diagnostics": [], "checks": [], "output": "", "outputTruncated": False, "status": "INFRA_ERROR"}
-    with tempfile.TemporaryDirectory(prefix="typeforge-run-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="typeforge-run-", dir=JOB_ROOT) as temporary:
         folder = Path(temporary)
         folder.chmod(0o755)
         (folder / "empty").mkdir(mode=0o555)
@@ -460,7 +482,7 @@ def main():
     if not re.fullmatch(r"sha256:[0-9a-f]{64}", IMAGE):
         raise SystemExit("A locally pinned immutable compiler image id is required")
     # Fail closed if the container policy cannot launch. This is a readiness check, not an escape audit.
-    with tempfile.TemporaryDirectory(prefix="typeforge-check-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="typeforge-check-", dir=JOB_ROOT) as temporary:
         path = Path(temporary)
         path.chmod(0o755)
         command = docker_command("typeforge-check-" + uuid.uuid4().hex, path, [])

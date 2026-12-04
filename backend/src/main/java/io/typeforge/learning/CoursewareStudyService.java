@@ -47,7 +47,10 @@ public class CoursewareStudyService {
         var prior=latest(owner,workspace,planId,mode);
         var run=prior.filter(r->!Set.of("FAILED","CANCELLED","PARTIAL").contains(r.status()) || hasUnsettledTools(r.id())).orElseGet(()->{
             var memory=journal.read(owner,workspace,plan.checkpointId());
-            var admitted=memory.facts().stream().map(f->new Reference(f.kind(),f.sourceId(),f.revision(),f.contentHash())).toList();
+            var admitted=new java.util.ArrayList<>(memory.facts().stream().map(f->new Reference(f.kind(),f.sourceId(),f.revision(),f.contentHash())).toList());
+            var frozen=workspaces.readContext(owner,workspace,plan.snapshotId());
+            for(var ref:frozen.references()) if(ref.kind().equals("ARTIFACT") && !jdbc.queryForList(
+                "SELECT id FROM private_learning_material WHERE workspace_id=? AND artifact_id=?",String.class,workspace.toString(),ref.id().toString()).isEmpty()) admitted.add(ref);
             var context=workspaces.createTeachingContext(owner,workspace,plan.snapshotId(),admitted,teachingBrief(plan),
                 List.of("按本节个人分镜顺序授课，每一页给出对应的知识依据。","保留预测、练习和回顾的学生任务。"));
             String runKey="courseware:"+UUID.nameUUIDFromBytes((owner+"/"+key).getBytes(StandardCharsets.UTF_8));

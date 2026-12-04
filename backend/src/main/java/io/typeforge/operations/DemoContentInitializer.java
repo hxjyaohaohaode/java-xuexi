@@ -131,13 +131,16 @@ public final class DemoContentInitializer implements ApplicationRunner {
         var old = RELEASE_ID.toString();
         var next = CLASSROOM_RELEASE_ID.toString();
         tx.executeWithoutResult(status -> {
-            // Both demo initializers serialize here, including on an existing H2/MySQL installation.
-            String active = jdbc.queryForObject("SELECT release_id FROM active_release WHERE singleton_id=1 FOR UPDATE", String.class);
+            // The publication mutex also exists when the active pointer was removed.
+            jdbc.queryForObject("SELECT singleton_id FROM content_workbench_lock WHERE singleton_id=1 FOR UPDATE", Integer.class);
+            var pointers = jdbc.queryForList("SELECT release_id FROM active_release WHERE singleton_id=1 FOR UPDATE", String.class);
+            String active = pointers.isEmpty() ? null : pointers.get(0);
             String parentHash = jdbc.queryForObject("SELECT manifest_hash FROM content_release WHERE id=?", String.class, old);
             String hash = json.hash(Map.of("parent", parentHash, "questions", questions, "companion", read("knowledge/peer-course-20261118.json")));
             var existing = jdbc.queryForList("SELECT manifest_hash FROM content_release WHERE id=?", String.class, next);
             if (!existing.isEmpty()) {
                 if (!hash.equals(existing.get(0))) throw new IllegalStateException("Classroom edition differs from its published manifest");
+                if (active == null) jdbc.update("INSERT INTO active_release(singleton_id,release_id,revision) VALUES(1,?,1)", next);
                 return;
             }
             var now = Timestamp.from(clock.instant());
@@ -152,7 +155,8 @@ public final class DemoContentInitializer implements ApplicationRunner {
             for (JsonNode question : questions) {
                 addQuestion(CLASSROOM_RELEASE_ID, question, conceptIds.get(question.path("conceptCode").asText()), now);
             }
-            if (old.equals(active)) jdbc.update("UPDATE active_release SET release_id=?,revision=revision+1 WHERE singleton_id=1", next);
+            if (active == null) jdbc.update("INSERT INTO active_release(singleton_id,release_id,revision) VALUES(1,?,1)", next);
+            else if (old.equals(active)) jdbc.update("UPDATE active_release SET release_id=?,revision=revision+1 WHERE singleton_id=1", next);
             jdbc.update("INSERT INTO audit_event(id,actor_id,action,resource_id,trace_id,safe_metadata,created_at) VALUES(?,?,?,?,?,?,?)",
                 stableId("audit:classroom-v2").toString(), AUTHOR_ID.toString(), "DEMO_CONTENT_INITIALIZED", next, "demo-classroom-v2",
                 json.write(Map.of("origin", ORIGIN, "humanReview", false, "newExercises", questions.size(), "parentRelease", old)), now);

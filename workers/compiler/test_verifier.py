@@ -9,6 +9,16 @@ import verify_docker
 
 
 class VerifierSafeguardsTest(unittest.TestCase):
+    def test_named_volume_cleanup_does_not_claim_another_broker(self):
+        verifier=object.__new__(verify_docker.Verification)
+        verifier.root=Path("/tmp/owned-fixture")
+        ids=["a"*12,"b"*12]
+        rows=[{"Id":ids[0],"Mounts":[{"Type":"volume","Name":"exclusive-verification-jobs","Destination":"/input"}]},
+              {"Id":ids[1],"Mounts":[{"Type":"volume","Name":"active-user-broker-jobs","Destination":"/input"}]}]
+        results=[subprocess.CompletedProcess([],0,"\n".join(ids).encode(),b""),subprocess.CompletedProcess([],0,json.dumps(rows).encode(),b"")]
+        with patch.dict(verify_docker.os.environ,{"TYPEFORGE_JOB_VOLUME":"exclusive-verification-jobs"}),patch.object(verifier,"command",side_effect=results):
+            self.assertEqual([ids[0]],[item["Id"] for item in verifier.owned_containers()])
+
     def test_fixed_sources_stay_within_the_actual_admission_limit(self):
         for source in (verify_docker.VALID, verify_docker.INVALID, verify_docker.RAW,
                        verify_docker.heavy_source(), verify_docker.output_source()):

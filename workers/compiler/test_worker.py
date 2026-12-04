@@ -15,6 +15,33 @@ import start_workbench
 
 
 class WorkerProtocolTest(unittest.TestCase):
+    def test_cleanup_waits_for_automatic_removal_to_complete(self):
+        results = [subprocess.CompletedProcess([], 1, stderr=b"removal of container is already in progress"),
+                   subprocess.CompletedProcess([], 1, stderr=b"Error response from daemon: No such container: fixture")]
+        with patch.object(server.subprocess, "run", side_effect=results) as run, patch.object(server.time, "sleep"):
+            server.remove_container("fixture")
+        self.assertEqual(2, run.call_count)
+        self.assertTrue(all(item.args[0] == ["docker", "rm", "-f", "fixture"] for item in run.call_args_list))
+
+    def test_cleanup_failure_is_bounded_and_cannot_report_success(self):
+        now = 0.0
+        def advance(seconds):
+            nonlocal now
+            now += seconds
+        with patch.object(server.time, "monotonic", side_effect=lambda: now), \
+                patch.object(server.time, "sleep", side_effect=advance), \
+                patch.object(server.subprocess, "run", return_value=subprocess.CompletedProcess([], 1, stderr=b"daemon unavailable")):
+            with self.assertRaisesRegex(RuntimeError, "cleanup could not be confirmed"):
+                server.remove_container("fixture")
+        self.assertAlmostEqual(5, now, delta=0.1)
+
+    def test_named_job_volume_cannot_mount_an_arbitrary_path(self):
+        with patch.object(server,"JOB_ROOT","/jobs"), patch.object(server,"JOB_VOLUME","typeforge-fixture-jobs"):
+            command=server.sandbox_command("test-job",Path("/jobs/typeforge-run-fixture"))
+            self.assertIn("type=volume,src=typeforge-fixture-jobs,dst=/input,volume-subpath=typeforge-run-fixture,readonly",command)
+            with self.assertRaises(ValueError):server.sandbox_command("test-job",Path("/etc"))
+            with self.assertRaises(ValueError):server.sandbox_command("test-job",Path("/jobs/nested/typeforge-run-fixture"))
+
     def request(self):
         source = "public class Main {}"
         return {"protocol": server.PROTOCOL, "jobId": str(uuid.uuid4()), "leaseToken": str(uuid.uuid4()),

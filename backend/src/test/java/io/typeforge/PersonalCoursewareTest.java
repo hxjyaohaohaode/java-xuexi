@@ -123,7 +123,9 @@ class PersonalCoursewareTest {
         assertTrue(revision.scenes().get(0).body().contains("先假设容许"));
         assertEquals(hoops,revision.brief()); assertEquals(plan,courseware.get(owner,space,concept.id(),plan.id()));
         assertEquals(music,courseware.generate(owner,space,concept.id(),plan.snapshotId(),"AUTO",key()).brief());
-        assertThrows(DomainException.class,()->courseware.generate(owner,space,concept.id(),plan.snapshotId(),"AUTO",hoops,key()));
+        var forked=courseware.generate(owner,space,concept.id(),plan.snapshotId(),"AUTO",hoops,key());
+        assertEquals(hoops,forked.brief());assertNotEquals(plan.snapshotId(),forked.snapshotId());
+        assertEquals(plan,courseware.get(owner,space,concept.id(),plan.id()));
 
         var custom=new PersonalCourseware.Brief("蓝色螺旋票根","按我提供的三种票面做一个小项目");
         var handmade=courseware.generate(owner,space,concept.id(),null,"AUTO",custom,key());

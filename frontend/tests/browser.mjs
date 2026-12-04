@@ -7,6 +7,7 @@ import { verifyPublishedClassrooms } from './classroom-archives.mjs';
 import { verifyPersonalCourseware } from './personal-courseware.mjs';
 import { verifyClassroom } from './classroom-journey.mjs';
 import { runWorkbenchJourney } from './workbench-journey.mjs';
+import { verifyOpenmaicExperience } from './openmaic-experience.mjs';
 
 // A real integration test. No intercepted fixture answers or mocked backend responses.
 const base = (process.env.TYPEFORGE_BASE_URL || 'http://127.0.0.1:8080').replace(/\/$/, '');
@@ -49,6 +50,7 @@ const results = [];
 const visualChecks = [];
 let classroomArchives = [];
 let personalCourseware;
+let openmaicExperience;
 let failurePages = [];
 const expectedConflict = { url: '', active: false, responses: 0, consoleMessages: 0 };
 function monitor(p) {
@@ -80,6 +82,20 @@ function monitor(p) {
   });
 }
 monitor(page);
+async function navigateTo(name) {
+  const sidebar = page.locator('#workspace-navigation');
+  await sidebar.waitFor({ state: 'attached' });
+  if (!(await sidebar.isVisible()))
+    await page.getByRole('button', { name: '打开菜单', exact: true }).click();
+  await sidebar.waitFor({ state: 'visible' });
+  const target = page.getByRole('link', { name, exact: typeof name === 'string' });
+  if (!(await target.isVisible())) {
+    const menu = page.locator('.nav-advanced');
+    if ((await menu.count()) && !(await menu.evaluate((element) => element.open)))
+      await menu.locator('summary').click();
+  }
+  await target.click();
+}
 const check = async (name, work) => {
   process.stdout.write(`${name} ... `);
   try {
@@ -87,9 +103,11 @@ const check = async (name, work) => {
     results.push({ name, status: 'PASS' });
     console.log('PASS');
   } catch (error) {
-    results.push({ name, status: 'FAIL', error: sanitizeText(error) });
+    const detail = sanitizeText(error?.stack || error);
+    results.push({ name, status: 'FAIL', error: detail });
     failures.push(name);
     console.log('FAIL');
+    console.error(detail);
     throw error;
   }
 };
@@ -317,6 +335,7 @@ function workbenchDriver() {
       return page.evaluate(() => location.hash);
     },
     async click(kind, name, selector) {
+      if (kind === 'link' && !selector) return navigateTo(name);
       await role(kind, name, selector).click();
     },
     async select(name, value, selector) {
@@ -472,7 +491,7 @@ function workbenchDriver() {
             const size = await controls.nth(i).boundingBox();
             assert.ok(
               size && size.height >= 43,
-              `${prefix} has a button below the 44px touch target at ${width}px`,
+              `${prefix}: ${(await controls.nth(i).textContent())?.trim().slice(0, 80)} has height ${size?.height}px below the 44px touch target at ${width}px`,
             );
           }
           await capture(`${prefix}-${width}.png`, selector);
@@ -517,6 +536,11 @@ try {
     await page.getByRole('button', { name: '注册并进入', exact: true }).click();
     await page.getByLabel('工作空间名称', { exact: true }).fill('浏览器验收 A');
     await page.getByRole('button', { name: '创建工作空间', exact: true }).click();
+    await page.getByRole('heading', { name: '把好奇，变成真正的理解。', exact: true }).waitFor();
+    await page
+      .getByRole('region', { name: '继续学习', exact: true })
+      .getByRole('button', { name: /进入课堂/ })
+      .click();
     await page.getByRole('heading', { name: '泛型与类型安全', exact: true }).waitFor();
     workspaceA = await page.locator('#workspace-select').inputValue();
     assert.match(workspaceA, /^[a-f0-9-]{36}$/);
@@ -538,6 +562,12 @@ try {
     },
   );
   await check(
+    'private document library, frozen classroom sources, immutable outline and revocation survive real UI and reload',
+    async () => {
+      openmaicExperience = await verifyOpenmaicExperience(browser, base, monitor, capturePage);
+    },
+  );
+  await check(
     'all 16 published lessons export exact Java sources and official OpenMAIC schemas at 320px; the embedded player renders and presents discussion',
     async () => {
       classroomArchives = await verifyPublishedClassrooms(page, workspaceA);
@@ -546,7 +576,7 @@ try {
   await check(
     'wrong answer creates evidence notebook, real hints and an assisted new attempt',
     async () => {
-      await page.getByRole('link', { name: '题库与作答记录', exact: true }).click();
+      await navigateTo('题库与作答记录');
       await page
         .locator('.exercise-nav')
         .filter({ hasText: 'Java17中哪种数组创建表达式合法？' })
@@ -643,7 +673,7 @@ try {
       const previous = await (
         await context.request.get(`${base}/api/v1/workspaces/${workspaceA}/attempts`)
       ).json();
-      await page.getByRole('link', { name: '题库与作答记录', exact: true }).click();
+      await navigateTo('题库与作答记录');
       await page
         .locator('.exercise-nav')
         .filter({ hasText: '关于@SafeVarargs，下列哪项正确？' })
@@ -687,7 +717,7 @@ try {
       assert.equal(attempt.hintLevel, 3);
       await page.getByRole('heading', { name: '服务端反馈', exact: true }).waitFor();
       assert.equal(independentSamples(await settledProgress()), independentSamples(before));
-      await page.getByRole('link', { name: '作品与错题集', exact: true }).click();
+      await navigateTo('作品与错题集');
       await page.getByRole('button', { name: '新建作品', exact: true }).waitFor();
     },
   );
@@ -802,7 +832,7 @@ try {
     );
     await page.getByRole('heading', { name: '作品不在当前工作空间', exact: true }).waitFor();
     assert.equal(await page.locator('.editor-heading').count(), 0);
-    await page.getByRole('link', { name: '题库与作答记录', exact: true }).click();
+    await navigateTo('题库与作答记录');
     await page
       .getByText('尚未收到作答记录。完成一题后，反馈与错题集入口会出现在这里。', { exact: true })
       .waitFor();
@@ -815,11 +845,11 @@ try {
   await check(
     'finite rule result and persisted preferences respond through real services',
     async () => {
-      await page.getByRole('link', { name: '类型实验', exact: true }).click();
+      await navigateTo('类型实验');
       await page.getByRole('button', { name: '检验类型关系', exact: true }).click();
       await page.getByRole('heading', { name: '规则求值结果', exact: true }).waitFor();
       assert.ok(await page.locator('.lab-result').getByText('拒绝', { exact: true }).isVisible());
-      await page.getByRole('link', { name: '偏好与能力', exact: true }).click();
+      await navigateTo('偏好与能力');
       const initial = await context.request.get(`${base}/api/v1/me/preferences`);
       assert.equal(initial.status(), 200);
       let revision = (await initial.json()).revision;
@@ -864,7 +894,7 @@ try {
   await check(
     'evidence-only tutor is explicit, persistent and converts to a source document',
     async () => {
-      await page.getByRole('link', { name: '导师与证据任务', exact: true }).click();
+      await navigateTo('导师与证据任务');
       const [created] = await Promise.all([
         page.waitForResponse(
           (response) =>
@@ -907,6 +937,7 @@ try {
         await page.setViewportSize({ width: 1440, height: 1000 });
         const link = page.locator(`.sidebar a[href="#${route}"]`);
         if (!(await link.count())) continue;
+        if (!(await link.isVisible())) await page.locator('.nav-advanced > summary').click();
         await link.click();
         if (route === 'learn')
           await page.getByRole('button', { name: '阅读原文', exact: true }).click();
@@ -1046,6 +1077,7 @@ try {
     visualChecks,
     classroomArchives,
     personalCourseware,
+    openmaicExperience,
     expectedConflict: {
       url: expectedConflict.url,
       responses: expectedConflict.responses,

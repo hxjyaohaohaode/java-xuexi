@@ -21,6 +21,10 @@ async function enroll(browser, base, suffix, monitor) {
     await page.getByRole('button', { name: '注册并进入', exact: true }).click();
     await page.getByLabel('工作空间名称', { exact: true }).fill('独立教学验收 ' + suffix);
     await page.getByRole('button', { name: '创建工作空间', exact: true }).click();
+    await page
+      .getByRole('region', { name: '继续学习', exact: true })
+      .getByRole('button', { name: /进入课堂/ })
+      .click();
     await page.getByRole('region', { name: '我的课件播放器', exact: true }).waitFor();
     const workspaceId = await page.locator('#workspace-select').inputValue();
     const spaces = await (await context.request.get(base + '/api/v1/workspaces?limit=100')).json();
@@ -110,7 +114,7 @@ export async function verifyPersonalCourseware(browser, base, monitor, screensho
     assert.notDeepEqual(titles(example), titles(baseline));
     await b.page
       .getByRole('region', { name: '我的课件播放器' })
-      .locator('.base-element-code')
+      .locator('.maic-reading-copy pre code')
       .waitFor();
     const publicA = await exported(a.page, false),
       publicB = await exported(b.page, false);

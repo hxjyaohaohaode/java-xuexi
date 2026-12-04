@@ -71,7 +71,7 @@ def main() -> int:
     administrator = "verify-admin-" + run_id[:16]
     fixture_password = secrets.token_urlsafe(24) + "Aa7!"
     command = [java, "-Xmx512m", "-jar", str(jar), "--spring.profiles.active=demo",
-               f"--spring.datasource.url=jdbc:h2:file:{db};MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_ON_EXIT=FALSE;DEFAULT_NULL_ORDERING=HIGH",
+               f"--spring.datasource.url=jdbc:h2:file:{db};MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_ON_EXIT=FALSE;WRITE_DELAY=0;DEFAULT_NULL_ORDERING=HIGH",
                "--typeforge.tutor.provider-url=", "--typeforge.tutor.api-key=", "--typeforge.tutor.model=", "--typeforge.compiler.enabled=false", "--typeforge.bootstrap.editor-users=", "--typeforge.bootstrap.admin-users=",
                "--spring.datasource.username=sa", "--spring.datasource.password=", f"--server.port={port}", "--server.address=127.0.0.1"]
     report = {"driver": args.driver, "jar": jar.name, "jarSha256": hashlib.sha256(jar.read_bytes()).hexdigest(), "baseUrl": base, "status": "STARTING", "log": log_path.name,

@@ -90,7 +90,8 @@ public class PersonalCourseware implements RuntimeCapabilityProvider {
 
         var previous=stored(workspace,concept,null);
         WorkspaceService.Context snapshot=selected==null?null:workspaces.readContext(owner,workspace,selected);
-        var instruction=briefs.resolve(owner,workspace,concept,requested,snapshot);
+        var instruction=briefs.resolve(owner,workspace,concept,requested,requested==null?snapshot:null);
+        if(snapshot!=null && requested!=null) snapshot=workspaces.withLessonBrief(owner,workspace,snapshot,concept,instruction==null?null:instruction.reference());
         Brief brief=instruction==null?null:instruction.brief();
         if (snapshot==null && previous.isPresent() && previous.get().automatic()) {
             var saved=json.read(previous.get().plan(),Plan.class);
@@ -158,6 +159,42 @@ public class PersonalCourseware implements RuntimeCapabilityProvider {
             """,id.toString(),workspace.toString(),release.toString(),concept.toString(),revision,snapshot.id().toString(),
             checkpoint.id().toString(),selected==null,generation,hash,json.write(body),json.write(sources));
         workspaces.remember(owner,"personal.courseware",key,signature,id);
+        return body.withHash(hash);
+    }
+
+    /** Human arrangement creates an immutable edition; concurrent edits cannot silently overwrite it. */
+    @Transactional
+    public Plan arrange(UUID owner,UUID workspace,UUID concept,UUID planId,int expectedRevision,List<String> keys,String key) {
+        WorkspaceService.requireKey(key);
+        if(planId==null || expectedRevision<1 || keys==null || keys.isEmpty() || keys.size()>128
+            || keys.stream().anyMatch(k->k==null || k.isBlank() || k.length()>160) || new HashSet<>(keys).size()!=keys.size())
+            throw DomainException.invalid("Choose distinct activities from the saved courseware");
+        var scope=workspaces.lockOwned(owner,workspace);
+        String signature=json.hash(List.of(workspace,concept,planId,expectedRevision,keys));
+        UUID replay=workspaces.replay(owner,"personal.arrange",key,signature);
+        if(replay!=null) return get(owner,workspace,concept,replay);
+        var base=stored(workspace,concept,planId).orElseThrow(DomainException::missing);
+        var latest=stored(workspace,concept,null).orElseThrow(DomainException::missing);
+        if(!latest.id().equals(planId) || expectedRevision!=base.revision())
+            throw DomainException.conflict("Courseware changed; keep your arrangement and reopen the latest version");
+        var admitted=validate(owner,workspace,concept,scope.releaseId(),base);
+        Map<String,Scene> available=new LinkedHashMap<>();
+        admitted.scenes().forEach(scene->available.put(scene.key(),scene));
+        if(!available.keySet().containsAll(keys)) throw DomainException.invalid("An activity is outside this courseware edition");
+        var scenes=keys.stream().map(available::get).toList();
+        if(scenes.equals(admitted.scenes())) { workspaces.remember(owner,"personal.arrange",key,signature,planId);return admitted; }
+        UUID id=UUID.randomUUID();
+        var body=new Plan(id,workspace,admitted.releaseId(),concept,admitted.conceptCode(),admitted.title(),
+            Math.addExact(base.revision(),1),clock.instant(),admitted.snapshotId(),admitted.contextSequence(),admitted.checkpointId(),
+            admitted.checkpointDigest(),"",admitted.requestedApproach(),admitted.strategy(),admitted.pace(),admitted.reasons(),scenes,admitted.brief());
+        var sources=json.read(base.sources(),Sources.class);
+        String hash=json.hash(List.of(body,sources));
+        jdbc.update("""
+            INSERT INTO personal_courseware(id,workspace_id,release_id,concept_id,revision,snapshot_id,checkpoint_id,
+            auto_snapshot,generation_hash,content_hash,plan_json,sources_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+            """,id.toString(),workspace.toString(),body.releaseId().toString(),concept.toString(),body.revision(),body.snapshotId().toString(),
+            body.checkpointId().toString(),false,json.hash(List.of("arrange-v1",planId,keys)),hash,json.write(body),json.write(sources));
+        workspaces.remember(owner,"personal.arrange",key,signature,id);
         return body.withHash(hash);
     }
 

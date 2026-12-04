@@ -12,8 +12,10 @@ import {
   Undo2,
   Redo2,
   Image,
+  ArrowLeft,
 } from 'lucide-react';
 import { ApiError, api } from '../api';
+import { artifactLabel } from '../artifactLabel';
 import { useWorkspace } from '../context';
 import { useMutation, usePolling, useResource, useSessionDraft, useUnsavedChanges } from '../hooks';
 import { readSaved, removeSaved, reconcileDraft, writeSaved } from '../state';
@@ -103,6 +105,7 @@ export function Studio() {
   const selected =
     artifacts.data?.find((a) => a.id === selection) ||
     (selection ? undefined : artifacts.data?.[0]);
+  const focusedSlides = !!selection && selected?.kind === 'SLIDES';
   const create = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     void mutation.run(
@@ -121,30 +124,43 @@ export function Studio() {
     );
   };
   return (
-    <>
-      <SectionTitle
-        eyebrow="把理解写成可以继续使用的成果"
-        title="作品与错题集"
-        description="讲义、幻灯片和错题源稿共享版本与证据引用。预览展示当前源稿；只有保存成功的版本可以导出。"
-        action={
-          <div className="row wrap">
-            {can('PRIVATE_ASSETS') && (
-              <button aria-expanded={mediaOpen} onClick={() => setMediaOpen(!mediaOpen)}>
-                <Image size={17} />
-                素材库
+    <div className={'studio-page' + (focusedSlides ? ' is-focused' : '')}>
+      {focusedSlides && (
+        <div className="studio-contextbar">
+          <button className="text-button" onClick={() => navigate('studio')}>
+            <ArrowLeft size={16} />
+            全部作品
+          </button>
+          <span>/</span>
+          <strong>{artifactLabel(selected.title)}</strong>
+          <span className="soft-tag">幻灯片编辑</span>
+        </div>
+      )}
+      <div className="studio-intro">
+        <SectionTitle
+          eyebrow="把理解写成可以继续使用的成果"
+          title="作品与错题集"
+          description="讲义、幻灯片和错题源稿共享版本与证据引用。预览展示当前源稿；只有保存成功的版本可以导出。"
+          action={
+            <div className="row wrap">
+              {can('PRIVATE_ASSETS') && (
+                <button aria-expanded={mediaOpen} onClick={() => setMediaOpen(!mediaOpen)}>
+                  <Image size={17} />
+                  素材库
+                </button>
+              )}
+              <button
+                className="primary"
+                disabled={mutation.busy}
+                onClick={() => setCreating((v) => !v)}
+              >
+                <Plus size={17} />
+                新建作品
               </button>
-            )}
-            <button
-              className="primary"
-              disabled={mutation.busy}
-              onClick={() => setCreating((v) => !v)}
-            >
-              <Plus size={17} />
-              新建作品
-            </button>
-          </div>
-        }
-      />
+            </div>
+          }
+        />
+      </div>
       {mediaOpen && can('PRIVATE_ASSETS') && (
         <div className="panel">
           <AssetsPanel />
@@ -180,7 +196,7 @@ export function Studio() {
       {artifacts.loading && !artifacts.data ? (
         <Loading />
       ) : (
-        <div className="studio-layout">
+        <div className={'studio-layout' + (focusedSlides ? ' studio-focus' : '')}>
           <aside className="artifact-list" aria-label="作品列表">
             {artifacts.data?.map((artifact) => (
               <button
@@ -196,7 +212,7 @@ export function Studio() {
                   <FileText size={19} />
                 )}
                 <span>
-                  <strong>{artifact.title}</strong>
+                  <strong>{artifactLabel(artifact.title)}</strong>
                   <small>
                     {artifact.kind === 'DOCUMENT'
                       ? '文档'
@@ -231,7 +247,7 @@ export function Studio() {
           </section>
         </div>
       )}
-    </>
+    </div>
   );
 }
 function ArtifactEditor({ artifact }: { artifact: Artifact }) {
@@ -471,7 +487,7 @@ function ArtifactEditor({ artifact }: { artifact: Artifact }) {
     >
       <header className="editor-heading">
         <div>
-          <h2>{artifact.title}</h2>
+          <h2>{artifactLabel(artifact.title)}</h2>
           <div className="row wrap">
             <Badge>基线版本 {draft.baseRevision}</Badge>
             {currentRemote && <Status value={currentRemote.reviewStatus} />}

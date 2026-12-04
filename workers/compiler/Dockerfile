@@ -3,6 +3,7 @@
 FROM eclipse-temurin:17-jdk-jammy
 RUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*
 COPY --chmod=0444 runner.py /opt/typeforge/runner.py
+RUN chmod 0555 /opt/typeforge
 USER 65534:65534
 WORKDIR /tmp
 ENTRYPOINT []

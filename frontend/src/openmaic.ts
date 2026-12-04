@@ -91,18 +91,19 @@ export function buildMaicLesson(concept: Concept, now = Date.now(), personal?: P
       viewportSize: 1000,
       viewportRatio: 0.5625,
       theme: {
-        backgroundColor: '#ffffff',
-        themeColors: ['#147367'],
-        fontColor: '#20322e',
+        backgroundColor: '#fcfbff',
+        themeColors: ['#7365d8'],
+        fontColor: '#29283e',
         fontName: 'sans-serif',
       },
-      background: { type: 'solid', color: '#ffffff' },
+      background: { type: 'solid', color: '#fcfbff' },
       elements: [
-        textBox('title', escapeHtml(title), 30, 78, 30, '#20322e'),
+        textBox('eyebrow', escapeHtml(concept.code + ' / JAVA · TYPEFORGE'), 20, 28, 12, '#898298'),
+        textBox('title', escapeHtml(title), 57, 64, 31, '#332e4f'),
         typeof body === 'string'
-          ? textBox('body', escapeHtml(body).replace(/\n/g, '<br>'), 118, 353, 23, '#20322e')
+          ? textBox('body', escapeHtml(body).replace(/\n/g, '<br>'), 142, 328, 23, '#454157')
           : body,
-        textBox('source', footer, 498, 54, 14, '#475c53'),
+        textBox('source', footer, 508, 40, 12, '#82798c'),
       ],
       script: notes,
     };
