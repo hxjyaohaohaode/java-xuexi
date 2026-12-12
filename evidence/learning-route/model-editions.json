@@ -1,0 +1,222 @@
+{
+  "result": "PASS",
+  "scope": "Actual local CPU model, synthetic students, same published concept. AI drafts require academic review.",
+  "students": [
+    {
+      "student": "basketball",
+      "lesson": "G06",
+      "brief": {
+        "interest": "篮球比赛统计",
+        "requirements": "用通俗例子说明一次传参和一次写入，再让我预测。"
+      },
+      "lessonSHA256": "7c640f3b35028b433952f4aa5e238154d160e4454663dddfa0132e5390f2ea1f",
+      "sceneCount": 8,
+      "slides": 13,
+      "slidesSHA256": "26155b1da7a0e1f6d7174db5517d08a0aec34329ece1d9b8e52d614f4937d93b",
+      "studyStatus": "COMPLETED",
+      "accountedTokens": 6218,
+      "roles": {
+        "planner": "conductor",
+        "expert-0": "generics-expert",
+        "expert-1": "learning-designer",
+        "review": "fact-checker",
+        "output-slides": "slide-designer"
+      },
+      "freeDraftsWithTopicTerm": 2,
+      "freeDraftCount": 2,
+      "interpretation": "Expert drafts are free-form model text; topic-term counts measure lexical overlap. The student fixes requested activities. Where several activities are permitted, the reviewer chooses one. Published activity text comes from checked course material.",
+      "providerTurns": [
+        {
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_teaching_plan",
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 132,
+            "prompt_tokens": 1127,
+            "total_tokens": 1259,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "b29d5626e6af3417cce4996a0e8b34764f050723561ac2c0074d6c9e6dd3873b",
+          "step": "planner",
+          "role": "conductor"
+        },
+        {
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_expert_turn",
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 276,
+            "prompt_tokens": 1226,
+            "total_tokens": 1502,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "237915b1f6292ce6c6ab026f00db289ba5010198a96ecf98ef379b7c87b6ae44",
+          "step": "expert-0",
+          "role": "generics-expert"
+        },
+        {
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_expert_turn",
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 260,
+            "prompt_tokens": 1237,
+            "total_tokens": 1497,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "b9d1cd576fc4fb2808f4552f0f20d57d3358ec455ef50487d32dd90a8c236d0b",
+          "step": "expert-1",
+          "role": "learning-designer"
+        },
+        {
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_expert_turn",
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 236,
+            "prompt_tokens": 1724,
+            "total_tokens": 1960,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "1f0719be4a83aec711a6d8ad71473d38d72c32817fcefa9c726cbc70be64c9d1",
+          "step": "review",
+          "role": "fact-checker"
+        }
+      ]
+    },
+    {
+      "student": "astronomy",
+      "lesson": "G06",
+      "brief": {
+        "interest": "天文观测星表",
+        "requirements": "深入解释编译期拒绝的反例，给我一个可以迁移的变式。"
+      },
+      "lessonSHA256": "05270c20034b36733703ff5f60877cb98768682b0bf0605e8bf1773db6b1de2a",
+      "sceneCount": 7,
+      "slides": 12,
+      "slidesSHA256": "5b77e9f41b63d8d3ccb93b3940cccf38ec2537e909b7c149e4691d4a2286a7c0",
+      "studyStatus": "COMPLETED",
+      "accountedTokens": 6071,
+      "roles": {
+        "planner": "conductor",
+        "expert-0": "generics-expert",
+        "expert-1": "learning-designer",
+        "review": "fact-checker",
+        "output-slides": "slide-designer"
+      },
+      "freeDraftsWithTopicTerm": 2,
+      "freeDraftCount": 2,
+      "interpretation": "Expert drafts are free-form model text; topic-term counts measure lexical overlap. The student fixes requested activities. Where several activities are permitted, the reviewer chooses one. Published activity text comes from checked course material.",
+      "providerTurns": [
+        {
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_teaching_plan",
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 130,
+            "prompt_tokens": 1155,
+            "total_tokens": 1285,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "8aefcf77bbef1d45abb5cfe0131cfa787e33657af87710bfaf67613bdf295b44",
+          "step": "planner",
+          "role": "conductor"
+        },
+        {
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_expert_turn",
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 1252,
+            "total_tokens": 1508,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "997bdee93c053129d2682a154f45cc61386b560a12dcbd3fcb74a4b9cd290aa6",
+          "step": "expert-0",
+          "role": "generics-expert"
+        },
+        {
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_expert_turn",
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 145,
+            "prompt_tokens": 1261,
+            "total_tokens": 1406,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "4963b241e5f0b56665db08c1c1f29e250513f264cf6e746fcce88ce7fefaf7ab",
+          "step": "expert-1",
+          "role": "learning-designer"
+        },
+        {
+          "model": "Qwen3-0.6B-Q8_0",
+          "schema": "study_expert_turn",
+          "interestInPrompt": true,
+          "requirementsInPrompt": true,
+          "otherInterestInPrompt": false,
+          "http": 200,
+          "finishReason": "stop",
+          "usage": {
+            "completion_tokens": 253,
+            "prompt_tokens": 1619,
+            "total_tokens": 1872,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "responseSha256": "73478616de7478dcd0e13fa0d424a812446bbb7410c73548f2bbca8a262c6814",
+          "step": "review",
+          "role": "fact-checker"
+        }
+      ]
+    }
+  ],
+  "jarSHA256": "36604c0594d505911fcbc17c35ac2c2a30163d3d78c01560515dea59e2c65f26",
+  "weightSHA256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "model": "Qwen3-0.6B-Q8_0",
+  "contextWindowTokens": 16384
+}

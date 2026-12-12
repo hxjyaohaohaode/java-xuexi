@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "language": "JAVA",
+      "mode": "COMPILE_AND_RUN",
+      "toolchain": "javac 17.0.21.1",
+      "debriefPhase": "RUN",
+      "status": "SUCCEEDED"
+    },
+    {
+      "language": "JAVA",
+      "mode": "COMPILE_AND_RUN",
+      "toolchain": "javac 17.0.21.1",
+      "debriefPhase": "TYPE_WARNING",
+      "status": "SUCCEEDED"
+    },
+    {
+      "language": "PYTHON",
+      "mode": "COMPILE_AND_RUN",
+      "toolchain": "Python 3.10.12",
+      "debriefPhase": "RUN",
+      "status": "SUCCEEDED"
+    }
+  ],
+  "comparedRealJavaRuns": true,
+  "restoredDraftAndOutput": true,
+  "openedTutorDraftFromReceipt": true,
+  "interestPredictionExperiment": {
+    "first": "COMPILE_ERROR",
+    "corrected": "SUCCEEDED",
+    "retainedBothDrafts": true
+  },
+  "jarSha256": "cc0aec20c4a801489a7326a62597a96f1e9c2119f0c547cf31aadbdee9de80ae",
+  "observed": "2026-12-12T02:23:21.510963+00:00"
+}

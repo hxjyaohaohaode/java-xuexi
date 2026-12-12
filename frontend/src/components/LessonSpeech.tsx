@@ -56,7 +56,7 @@ export function LessonSpeech({ text }: { text: string }) {
         <option value="1.2">1.2×</option>
         <option value="1.5">1.5×</option>
       </select>
-      <small role="status">{error || '使用设备语音'}</small>
+      {error && <small role="status">{error}</small>}
     </div>
   );
 }

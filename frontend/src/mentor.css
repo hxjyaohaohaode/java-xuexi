@@ -1,0 +1,261 @@
+/* Keep actions aligned as answers, notes and the active activity change. */
+.classroom .classroom-lesson,
+.classroom .classroom-helper-head {
+  min-height: 36px;
+}
+.classroom .classroom-scenes,
+.classroom .classroom-tool-tabs {
+  margin: 0 0 12px;
+  min-height: 40px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.classroom .classroom-scenes button,
+.classroom .classroom-tool-tabs button {
+  scroll-margin: 92px 12px;
+  font-size: 13px;
+  min-height: 34px;
+}
+.classroom .classroom-helper {
+  scrollbar-gutter: stable;
+  min-width: 0;
+}
+.helper-conversation,
+.lesson-conversation,
+.mentor-proposal,
+.code-coach,
+.coach-result {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.coach-tabs,
+.coach-options {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.coach-tabs {
+  background: var(--soft);
+  padding: 3px;
+  border-radius: 9px;
+  margin-bottom: 10px;
+}
+.coach-tabs button,
+.classroom .mentor-actions button {
+  font-size: 13px;
+  line-height: 1.4;
+  min-height: 34px;
+  padding: 5px;
+  border: none;
+  font-weight: 500;
+}
+.coach-tabs button {
+  background: transparent;
+  color: var(--muted);
+}
+.coach-tabs button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 1px 3px #142c2114;
+  font-weight: 600;
+}
+.lesson-conversation .conversation-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  border: 0;
+  align-items: end;
+}
+.lesson-conversation .conversation-toolbar .field {
+  margin: 0;
+  gap: 4px;
+  font-size: 12px;
+}
+.lesson-conversation .conversation-toolbar select,
+.coach-options select {
+  font-size: 13px;
+  min-width: 0;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.classroom .mentor-actions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.classroom .mentor-actions button {
+  flex: 1 0 auto;
+  background: transparent;
+  padding-inline: 4px;
+}
+.classroom .mentor-actions button:is(:hover, [aria-expanded='true']) {
+  background: var(--accent-soft);
+}
+.lesson-conversation .provider-disclosure,
+.lesson-conversation .coach-task {
+  line-height: 1.6;
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  background: var(--soft);
+}
+.classroom .lesson-conversation .composer {
+  padding: 9px;
+  margin-top: 8px;
+  border: 1px solid var(--input-border);
+  background: var(--surface);
+  border-radius: 10px;
+}
+.classroom .lesson-conversation .composer:focus-within {
+  border-color: var(--accent);
+}
+.lesson-conversation .composer textarea {
+  min-height: 64px;
+  padding: 4px;
+}
+.lesson-conversation .composer > .row {
+  margin: 0;
+  gap: 6px;
+}
+.classroom .lesson-conversation .composer .primary {
+  min-height: 36px;
+  min-width: 36px;
+  width: 36px;
+}
+.lesson-conversation .composer .small,
+.lesson-conversation .tutor-message .small {
+  font-size: 12px;
+}
+.lesson-conversation .user-message {
+  margin: 0 0 12px 12%;
+  padding: 10px 12px;
+}
+.lesson-conversation .tutor-message > .row {
+  margin-bottom: 6px;
+}
+.lesson-conversation .conversation-turn {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.lesson-conversation .conversation-turn:last-child {
+  border-bottom: 0;
+}
+.lesson-conversation .tutor-message > button {
+  font-size: 13px;
+  margin-top: 8px;
+}
+.code-coach,
+.mentor-proposal {
+  margin-block: 10px;
+  display: grid;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.65;
+  border-block: 1px solid var(--line);
+  padding-block: 10px;
+}
+.code-coach button,
+.mentor-proposal button {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 6px 10px;
+  justify-self: start;
+}
+.code-coach small,
+.mentor-proposal small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.mentor-proposal p,
+.coach-result p {
+  margin: 4px 0;
+  white-space: pre-wrap;
+}
+.mentor-proposal textarea {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.coach-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.classroom-activity .compile-panel .empty {
+  padding: 8px 0;
+}
+.classroom-activity .compile-panel .empty h3 {
+  font-size: 15px;
+}
+.classroom-activity .compile-panel .empty svg {
+  display: none;
+}
+@media (max-width: 760px) {
+  .classroom .classroom-helper {
+    scrollbar-gutter: auto;
+  }
+  .classroom .classroom-helper,
+  .classroom .classroom-stage {
+    padding: 12px;
+  }
+  .classroom .classroom-scenes button,
+  .classroom .classroom-tool-tabs button,
+  .classroom .mentor-actions button,
+  .coach-tabs button,
+  .code-coach button,
+  .mentor-proposal button {
+    min-height: 40px;
+  }
+  .classroom .classroom-helper textarea,
+  .code-coach input {
+    font-size: 16px;
+  }
+}
+
+.classroom .classroom-helper-head .icon-button {
+  min-width: 32px;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+}
+.classroom .classroom-lesson h2,
+.classroom .classroom-helper-head h2 {
+  line-height: 1.35;
+  margin: 0;
+}
+.classroom .classroom-helper-head,
+.classroom .classroom-lesson {
+  padding: 0;
+}
+.classroom .classroom-helper-head .icon-button:hover {
+  background: var(--soft);
+}
+.classroom .compile-panel {
+  padding: 12px 0;
+  border: 0;
+  box-shadow: none;
+}
+.classroom .compile-panel .compiler-layout {
+  align-items: start;
+  gap: 16px;
+}
+.classroom .compile-panel textarea.code-editor {
+  min-height: 218px;
+  height: min(32vh, 340px);
+}
+.classroom .compile-panel .compile-result {
+  padding: 12px;
+}
+.classroom .compile-panel .compile-result h3 {
+  font-size: 14px;
+}
+.classroom .lesson-conversation .conversation-main:not([data-task='GUIDE']) .conversation-toolbar {
+  grid-template-columns: minmax(0, 1fr);
+}
+.classroom .classroom-helper {
+  scroll-padding-top: 60px;
+}
+@container (max-width: 900px) {
+  .classroom .compile-panel .compiler-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "result": "PASS",
+  "compiler": "javac 17.0.21.1",
+  "examples": [
+    {
+      "type": "Byte",
+      "readAndClear": "COMPILED",
+      "write": "COMPILE_ERROR",
+      "line": 7,
+      "diagnostic": "compiler.err.cant.apply.symbols:"
+    },
+    {
+      "type": "Short",
+      "readAndClear": "COMPILED",
+      "write": "COMPILE_ERROR",
+      "line": 7,
+      "diagnostic": "compiler.err.cant.apply.symbols:"
+    },
+    {
+      "type": "Integer",
+      "readAndClear": "COMPILED",
+      "write": "COMPILE_ERROR",
+      "line": 7,
+      "diagnostic": "compiler.err.cant.apply.symbols:"
+    },
+    {
+      "type": "Long",
+      "readAndClear": "COMPILED",
+      "write": "COMPILE_ERROR",
+      "line": 7,
+      "diagnostic": "compiler.err.cant.apply.symbols:"
+    },
+    {
+      "type": "Float",
+      "readAndClear": "COMPILED",
+      "write": "COMPILE_ERROR",
+      "line": 7,
+      "diagnostic": "compiler.err.cant.apply.symbols:"
+    },
+    {
+      "type": "Double",
+      "readAndClear": "COMPILED",
+      "write": "COMPILE_ERROR",
+      "line": 7,
+      "diagnostic": "compiler.err.cant.apply.symbols:"
+    }
+  ],
+  "sourceSha256": "960d58876944663894a1a0760ffc6ee12b89c7918094a6fd0b785e5f2ce765cc"
+}

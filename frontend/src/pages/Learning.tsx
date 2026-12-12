@@ -1,3 +1,5 @@
+import { createPortal } from 'react-dom';
+import { ChoiceRail } from '../components/Interaction';
 import { lazy, Suspense, useEffect, useRef, useState, useMemo, type CSSProperties } from 'react';
 import {
   ArrowLeft,
@@ -5,10 +7,10 @@ import {
   BookOpen,
   Check,
   CheckSquare,
-  ChevronDown,
   ChevronRight,
   FlaskConical,
   GitBranch,
+  Route,
   List,
   MessageCircle,
   NotebookPen,
@@ -21,7 +23,7 @@ import {
 import { api } from '../api';
 import { WorkspaceContext, useWorkspace, type ClassroomScene } from '../context';
 import { useMutation, useResource, useSessionDraft } from '../hooks';
-import { Confirmed, Empty, ErrorNotice, EvidenceList, Loading } from '../components/ui';
+import { Dialog, Confirmed, Empty, ErrorNotice, EvidenceList, Loading } from '../components/ui';
 import { ConceptMap } from '../components/ConceptMap';
 import { ClassroomExport } from '../components/ClassroomExport';
 import { CoursewareExperiment, type ExperimentLink } from '../components/CoursewareExperiment';
@@ -45,24 +47,29 @@ const scenes = [
   ['workshop', '协作创作', Workflow],
 ] as const;
 
-type PathStep = {
-  conceptId: string;
-  code: string;
-  title: string;
-  action: 'READ' | 'PRACTICE' | 'REPAIR' | 'REVISIT';
-  reason: string;
-  exerciseId: string | null;
-  attemptId: string | null;
-  readCompleted: boolean;
-  gradedAttempts: number;
-  independentCorrectFamilies: number;
-};
-const actionNames = {
-  READ: '开始阅读',
-  PRACTICE: '做一道练习',
-  REPAIR: '复练这个概念',
-  REVISIT: '回看课程',
-};
+import { writeSaved } from '../state';
+import { RouteControls } from '../components/RouteControls';
+import {
+  openStep,
+  projectFor,
+  stepLabel,
+  type PathStep,
+  type LearningPath,
+} from '../learningRoute';
+
+function useNarrowScreen(width: number) {
+  const query = `(max-width:${width}px)`;
+  const [matches, setMatches] = useState(() => window.matchMedia?.(query).matches ?? false);
+  useEffect(() => {
+    const mq = window.matchMedia?.(query);
+    if (!mq) return;
+    const update = () => setMatches(mq.matches);
+    update();
+    mq.addEventListener?.('change', update);
+    return () => mq.removeEventListener?.('change', update);
+  }, [query]);
+  return matches;
+}
 
 export function Learning() {
   const context = useWorkspace();
@@ -73,7 +80,7 @@ export function Learning() {
     can('READING_HISTORY') ? `/workspaces/${workspace.id}/readings` : null,
     tick,
   );
-  const path = useResource<{ workspaceId: string; releaseId: string; steps: PathStep[] }>(
+  const path = useResource<LearningPath>(
     can('LEARNING_PATH') ? `/workspaces/${workspace.id}/learning-path` : null,
     tick,
   );
@@ -84,12 +91,29 @@ export function Learning() {
   const [resumeExperiment, setResumeExperiment] = useState<ExperimentLink | null>(null);
   const [lastConcept, remember] = useSessionDraft('tf.classroom.last.' + scope, '');
   const [helperOpen, setHelper] = useSessionDraft('tf.classroom.tutor.' + scope, true);
-  const [width, setWidth] = useSessionDraft('tf.classroom.width.' + scope, 36);
+  const [width, setWidth] = useSessionDraft('tf.classroom.width.' + scope, 32);
   const [directory, setDirectory] = useState(false);
   const [helperTab, setHelperTab] = useState<'tutor' | 'notes' | 'sources'>('tutor');
   const [phonePanel, setPhonePanel] = useState<'lesson' | 'directory' | 'notes' | 'tutor'>(
     'lesson',
   );
+  const singlePane = useNarrowScreen(1040);
+  const phone = useNarrowScreen(760);
+  const helperVisible =
+    helperOpen && (!singlePane || phonePanel === 'tutor' || phonePanel === 'notes');
+  const lastLessonScroll = useRef(0);
+  const lastPanel = useRef(phonePanel);
+  useEffect(() => {
+    if (lastPanel.current === phonePanel) return;
+    const before = lastPanel.current;
+    lastPanel.current = phonePanel;
+    if (!singlePane || phonePanel === 'directory' || before === 'directory') return;
+    if (before === 'lesson') lastLessonScroll.current = window.scrollY;
+    window.scrollTo({
+      top: phonePanel === 'lesson' ? lastLessonScroll.current : 0,
+      behavior: 'instant',
+    });
+  }, [phonePanel, singlePane]);
   const [surface, setSurface] = useState<{
     id: string;
     view: 'personal' | 'source' | 'public';
@@ -97,6 +121,7 @@ export function Learning() {
   const [refreshAttempt, setRefreshAttempt] = useState<{ conceptId: string; id: string } | null>(
     null,
   );
+  const [requestedRefresh, requestRefresh] = useState<string>();
   const [discussion, setDiscussion] = useState<{
     lessonId: string;
     text: string;
@@ -165,6 +190,25 @@ export function Learning() {
       ...ordered.filter((s) => s.readCompleted).map((s) => s.conceptId),
     ]),
   ];
+  const [practiceSelection, setPracticeSelection] = useState<{
+    conceptId: string;
+    exerciseId: string;
+  } | null>(null);
+  const position = chosen
+    ? {
+        conceptId: chosen.id,
+        scene,
+        exerciseId:
+          scene === 'practice'
+            ? practiceSelection?.conceptId === chosen.id
+              ? practiceSelection.exerciseId
+              : context.classroomExercise || null
+            : null,
+      }
+    : null;
+  useEffect(() => {
+    if (position) writeSaved('tf.classroom.return.' + scope, position);
+  }, [scope, position?.conceptId, position?.scene, position?.exerciseId]);
   const idx = items.findIndex((c) => c.id === chosen?.id);
   const attemptId =
     lastAttempt && lastAttempt.conceptId === chosen?.id
@@ -175,13 +219,32 @@ export function Learning() {
     if (chosen && selection && selection !== lastConcept) remember(chosen.id);
   }, [selection, chosen?.id]);
   useEffect(() => {
-    if (helperOpen && helperFocused.current) {
+    if (helperVisible && helperFocused.current) {
       helperHeading.current?.focus();
       helperFocused.current = false;
     }
-  }, [helperOpen]);
+  }, [helperVisible]);
   const open = (id: string, nextScene: ClassroomScene = 'read', exerciseId?: string) => {
+    lastLessonScroll.current = 0;
+    const returningFromHelper =
+      phonePanel !== 'lesson' || !!document.activeElement?.closest('.classroom-helper');
+    requestAnimationFrame(() => {
+      const tab = stage.current?.querySelector<HTMLElement>(
+        '.classroom-scenes [aria-current="page"]',
+      );
+      if (!tab) return;
+      if (returningFromHelper) tab.focus({ preventScroll: true });
+      const rect = tab.getBoundingClientRect();
+      if (
+        rect.top < 64 ||
+        rect.bottom > window.innerHeight - 72 ||
+        rect.right > window.innerWidth ||
+        rect.left < 0
+      )
+        tab.scrollIntoView?.({ block: 'start', inline: 'nearest' });
+    });
     setPhonePanel('lesson');
+    setPracticeSelection(null);
     setSubmitted('');
     setDirectory(false);
     setRecommendations(false);
@@ -195,12 +258,7 @@ export function Learning() {
     (origin?.isConnected ? origin : tutorButton.current)?.focus();
     discussionOrigin.current = null;
   };
-  const follow = (step: PathStep) =>
-    open(
-      step.conceptId,
-      step.action === 'PRACTICE' || step.action === 'REPAIR' ? 'practice' : 'read',
-      step.exerciseId || undefined,
-    );
+  const follow = (step: PathStep) => openStep(open, step);
   const recordRead = (id: string) =>
     mutation.run(
       () =>
@@ -221,6 +279,93 @@ export function Learning() {
       },
     );
   const effectiveWidth = Math.min(48, Math.max(27, Number(width) || 36));
+  const [bar, setBar] = useState<HTMLElement | null>(null);
+  useEffect(() => setBar(document.getElementById('lesson-toolbar')), []);
+  const header = (
+    <header className="classroom-header">
+      <h1 tabIndex={-1}>
+        {phone ? (
+          <span className="phone-title" title={chosen?.title}>
+            {chosen?.title || '课堂'}
+          </span>
+        ) : (
+          <span className="course-title">泛型与类型安全</span>
+        )}
+      </h1>
+      {chosen && phone && (
+        <div className="phone-actions">
+          <button
+            className="text-button mobile-route"
+            aria-expanded={recommendations}
+            onClick={() => setRecommendations(!recommendations)}
+          >
+            学习路线
+          </button>
+          <button
+            className="text-button"
+            title="概念路径"
+            aria-label="概念路径"
+            aria-pressed={scene === 'map'}
+            onClick={() => open(chosen.id, 'map')}
+          >
+            <GitBranch size={17} />
+          </button>
+        </div>
+      )}
+      {chosen && !phone && (
+        <div className="classroom-tools">
+          {next && (
+            <section aria-label="个性化学习路径">
+              <button
+                className="route-toggle"
+                onClick={() => setRecommendations(true)}
+                aria-label="查看完整学习路径"
+                aria-expanded={recommendations}
+                title="学习路线"
+              >
+                <Route size={16} />
+                <span>路线</span>
+              </button>
+            </section>
+          )}
+          <button
+            className="desk-directory"
+            aria-label="课程目录"
+            title="课程目录"
+            aria-expanded={directory}
+            aria-controls="classroom-directory"
+            onClick={() => {
+              setDirectory(!directory);
+              setPhonePanel(directory ? 'lesson' : 'directory');
+            }}
+          >
+            <List size={17} />
+            <span>目录</span>
+          </button>
+          <button
+            className="desk-tutor"
+            aria-label={helperVisible ? '收起导师' : '课堂导师'}
+            title={helperVisible ? '收起导师' : '课堂导师'}
+            ref={tutorButton}
+            aria-expanded={helperVisible}
+            aria-controls="classroom-tutor"
+            onClick={() => {
+              if (helperVisible) closeHelper();
+              else {
+                helperFocused.current = true;
+                setHelper(true);
+                setHelperTab('tutor');
+                setPhonePanel('tutor');
+              }
+            }}
+          >
+            <MessageCircle size={17} />
+            <span>{helperVisible ? '收起导师' : '课堂导师'}</span>
+          </button>
+        </div>
+      )}
+    </header>
+  );
   const resize = (clientX: number) => {
     const rect = stage.current?.getBoundingClientRect();
     if (rect?.width)
@@ -232,44 +377,7 @@ export function Learning() {
       data-phone-panel={phonePanel}
       aria-label="互动课堂"
     >
-      <header className="classroom-header">
-        <div>
-          <p className="classroom-kicker">Java 应用开发</p>
-          <h1>泛型与类型安全</h1>
-        </div>
-        {chosen && (
-          <div className="classroom-tools">
-            <button
-              aria-expanded={directory}
-              aria-controls="classroom-directory"
-              onClick={() => {
-                setDirectory(!directory);
-                setPhonePanel(directory ? 'lesson' : 'directory');
-              }}
-            >
-              <List size={17} />
-              课程目录
-            </button>
-            <button
-              ref={tutorButton}
-              aria-expanded={helperOpen}
-              aria-controls="classroom-tutor"
-              onClick={() => {
-                if (helperOpen) closeHelper();
-                else {
-                  helperFocused.current = true;
-                  setHelper(true);
-                  setHelperTab('tutor');
-                  setPhonePanel('tutor');
-                }
-              }}
-            >
-              <MessageCircle size={17} />
-              {helperOpen ? '收起导师' : '课堂导师'}
-            </button>
-          </div>
-        )}
-      </header>
+      {bar ? createPortal(header, bar) : header}
       <ErrorNotice error={concepts.error} retry={concepts.reload} />
       <ErrorNotice error={readings.error} retry={readings.reload} />
       <ErrorNotice error={path.error} retry={path.reload} />
@@ -287,128 +395,188 @@ export function Learning() {
         )
       ) : (
         <>
-          {next && (
-            <section className="classroom-next" aria-label="个性化学习路径">
-              <div>
-                <span className="classroom-kicker">建议下一步</span>
-                <strong>{next.title}</strong>
-                <p>{next.reason}</p>
-              </div>
-              <div className="classroom-tools">
-                <button className="text-button" onClick={() => follow(next)}>
-                  {actionNames[next.action]} <ArrowRight size={16} />
-                </button>
-                <button
-                  className="icon-button"
-                  aria-label="查看完整学习路径"
-                  aria-expanded={recommendations}
-                  aria-controls="classroom-route"
-                  onClick={() => setRecommendations(!recommendations)}
-                >
-                  <ChevronDown size={17} />
-                </button>
-              </div>
-            </section>
-          )}
           {recommendations && (
-            <div id="classroom-route">
-              <details className="classroom-goals">
-                <summary>调整学习目标</summary>
-                <GoalsPanel />
-              </details>
-              <ol className="classroom-route">
-                {ordered.map((step) => (
-                  <li key={step.conceptId}>
-                    <button onClick={() => follow(step)}>
-                      <span>
-                        {step.code} · {step.title}
-                        <small>{step.reason}</small>
+            <Dialog title="学习路线" onClose={() => setRecommendations(false)}>
+              <div id="classroom-route">
+                <div className="row spread route-heading">
+                  <h2>学习路线</h2>
+                  <button
+                    className="close-route icon-button"
+                    aria-label="收起路线"
+                    onClick={() => setRecommendations(false)}
+                  >
+                    <X size={17} />
+                  </button>
+                </div>
+                {next && (
+                  <section className="classroom-next" aria-label="个性化学习路径">
+                    <div>
+                      <span className="classroom-kicker">
+                        {next.due ? '到期复习' : '建议下一步'}
                       </span>
-                      <strong>
-                        {actionNames[step.action]} <ChevronRight size={14} />
-                      </strong>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </div>
+                      <strong>{next.title}</strong>
+                      <p>{next.reason}</p>
+                    </div>
+                    <div className="classroom-tools">
+                      <button
+                        className="text-button"
+                        aria-label={
+                          next.destination === 'lab' || next.destination === 'workshop'
+                            ? '建议' + stepLabel(next)
+                            : undefined
+                        }
+                        onClick={() => {
+                          if (
+                            next.conceptId === chosen.id &&
+                            next.destination === scene &&
+                            scene === 'read'
+                          ) {
+                            setRecommendations(false);
+                            const heading = phone
+                              ? bar?.querySelector('h1')
+                              : stage.current?.querySelector<HTMLElement>('.classroom-stage h2');
+                            heading?.focus({ preventScroll: true });
+                            stage.current?.scrollIntoView?.({ block: 'start' });
+                          } else follow(next);
+                        }}
+                      >
+                        {stepLabel(next)} <ArrowRight size={16} />
+                      </button>
+                    </div>
+                  </section>
+                )}
+                {activePath?.settings && (
+                  <div className="route-tools">
+                    <RouteControls
+                      settings={activePath.settings}
+                      items={items}
+                      position={position || undefined}
+                      onReload={path.reload}
+                    />
+                  </div>
+                )}
+                <details className="classroom-goals">
+                  <summary>调整学习目标</summary>
+                  <GoalsPanel />
+                </details>
+                <ol className="classroom-route">
+                  {ordered.map((step) => (
+                    <li key={step.conceptId}>
+                      <button onClick={() => follow(step)} title={step.reason}>
+                        <span>
+                          {step.code} · {step.title}
+                          {step.focus === 'TARGET' && <em>目标</em>}
+                          {step.focus === 'FOUNDATION' && <em>前置</em>}
+                          {step.reviewDueAt && (
+                            <em>
+                              {step.due
+                                ? '已到期'
+                                : new Date(step.reviewDueAt).toLocaleDateString('zh-CN') + ' 复习'}
+                            </em>
+                          )}
+                          <small className="sr-only">{step.reason}</small>
+                        </span>
+                        <strong>
+                          {stepLabel(step)} <ChevronRight size={14} />
+                        </strong>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </Dialog>
           )}
           {directory && (
-            <section className="classroom-directory" id="classroom-directory" aria-label="课程目录">
-              <div className="row spread">
-                <h2>课程目录</h2>
-                <button
-                  className="icon-button"
-                  aria-label="关闭课程目录"
-                  onClick={() => setDirectory(false)}
-                >
-                  <X size={17} />
-                </button>
-              </div>
-              <form
-                className="search-form"
-                role="search"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(query.trim());
-                }}
+            <Dialog
+              title="选择章节"
+              onClose={() => {
+                setDirectory(false);
+                setPhonePanel('lesson');
+              }}
+            >
+              <section
+                className="classroom-directory"
+                id="classroom-directory"
+                aria-label="课程目录"
               >
-                <Search size={16} />
-                <input
-                  aria-label="搜索知识"
-                  placeholder="检索课程原文与来源"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  maxLength={500}
-                />
-                <button disabled={!query.trim() || search.loading}>检索</button>
-                {submitted && (
+                <div className="row spread">
+                  <h2>课程目录</h2>
                   <button
-                    type="button"
+                    className="icon-button"
+                    aria-label="关闭课程目录"
                     onClick={() => {
-                      setSubmitted('');
-                      setQuery('');
+                      setDirectory(false);
+                      setPhonePanel('lesson');
                     }}
                   >
-                    返回课程
+                    <X size={17} />
                   </button>
-                )}
-              </form>
-              {submitted ? (
-                search.loading ? (
-                  <Loading />
-                ) : search.error ? (
-                  <ErrorNotice error={search.error} retry={search.reload} />
-                ) : search.data?.items.length ? (
-                  <div className="classroom-results">
-                    {search.data.items.map((item) => (
-                      <div key={item.chunkId}>
-                        <EvidenceList compact items={[item]} />
-                        <button className="text-button" onClick={() => open(item.conceptId)}>
-                          打开所在概念 <ArrowRight size={14} />
-                        </button>
-                      </div>
+                </div>
+                <form
+                  className="search-form"
+                  role="search"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    setSubmitted(query.trim());
+                  }}
+                >
+                  <Search size={16} />
+                  <input
+                    aria-label="搜索知识"
+                    placeholder="检索课程原文与来源"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    maxLength={500}
+                  />
+                  <button disabled={!query.trim() || search.loading}>检索</button>
+                  {submitted && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted('');
+                        setQuery('');
+                      }}
+                    >
+                      返回课程
+                    </button>
+                  )}
+                </form>
+                {submitted ? (
+                  search.loading ? (
+                    <Loading />
+                  ) : search.error ? (
+                    <ErrorNotice error={search.error} retry={search.reload} />
+                  ) : search.data?.items.length ? (
+                    <div className="classroom-results">
+                      {search.data.items.map((item) => (
+                        <div key={item.chunkId}>
+                          <EvidenceList compact items={[item]} />
+                          <button className="text-button" onClick={() => open(item.conceptId)}>
+                            打开所在概念 <ArrowRight size={14} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <Empty title="当前课程中没有匹配证据">试试更具体的术语。</Empty>
+                  )
+                ) : (
+                  <div className="classroom-index">
+                    {items.map((c) => (
+                      <button
+                        key={c.id}
+                        aria-current={chosen.id === c.id ? 'step' : undefined}
+                        onClick={() => open(c.id)}
+                      >
+                        <small>{c.code}</small>
+                        <span>{c.title}</span>
+                        {read.includes(c.id) && <Check aria-label="已读" size={14} />}
+                      </button>
                     ))}
                   </div>
-                ) : (
-                  <Empty title="当前课程中没有匹配证据">试试更具体的术语。</Empty>
-                )
-              ) : (
-                <div className="classroom-index">
-                  {items.map((c) => (
-                    <button
-                      key={c.id}
-                      aria-current={chosen.id === c.id ? 'step' : undefined}
-                      onClick={() => open(c.id)}
-                    >
-                      <small>{c.code}</small>
-                      <span>{c.title}</span>
-                      {read.includes(c.id) && <Check aria-label="已读" size={14} />}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </section>
+                )}
+              </section>
+            </Dialog>
           )}
           <div
             className={'classroom-panes' + (helperOpen ? ' with-tutor' : '')}
@@ -418,39 +586,52 @@ export function Learning() {
             <div className="classroom-stage">
               <header className="classroom-lesson">
                 <div>
-                  <span className="classroom-kicker">
-                    {chosen.code} · 第 {idx + 1} / {items.length} 节
-                  </span>
-                  <h2>{chosen.title}</h2>
+                  <span className="classroom-kicker">{chosen.code}</span>
+                  <h2 tabIndex={-1}>{chosen.title}</h2>
                 </div>
                 <div className="classroom-tools">
                   <button
                     className="text-button"
+                    title="概念路径"
+                    aria-label="概念路径"
                     aria-pressed={scene === 'map'}
                     onClick={() => open(chosen.id, 'map')}
                   >
                     <GitBranch size={16} />
-                    概念路径
+                    <span>概念路径</span>
                   </button>
                 </div>
               </header>
-              <nav className="classroom-scenes" aria-label="本节学习活动">
+              <ChoiceRail nav className="classroom-scenes" label="本节学习活动">
                 {scenes
                   .filter(([id]) => id !== 'workshop' || can('STUDY_WORKFLOW'))
                   .map(([id, label, Icon]) => (
                     <button
                       key={id}
+                      aria-label={label}
                       aria-current={scene === id ? 'page' : undefined}
                       onClick={() => open(chosen.id, id)}
                     >
                       <Icon size={16} />
-                      {label}
+                      <span>
+                        {
+                          {
+                            read: '学练',
+                            practice: '练习',
+                            lab: '代码',
+                            review: '复盘',
+                            workshop: '创作',
+                          }[id]
+                        }
+                      </span>
                     </button>
                   ))}
-              </nav>
+              </ChoiceRail>
               <WorkspaceContext.Provider
                 value={{
                   ...context,
+                  learningPath: activePath || undefined,
+                  openClassroom: open,
                   selection: chosen.id,
                   navigate: (route, id) => {
                     if (route === 'learn') open(id || chosen.id);
@@ -464,21 +645,7 @@ export function Learning() {
                 <div className={'classroom-activity scene-' + scene} key={chosen.id + ':' + scene}>
                   {scene === 'read' && (
                     <>
-                      {chosen.prerequisiteIds.length > 0 && (
-                        <div className="prerequisites">
-                          <span>建议先读</span>
-                          {chosen.prerequisiteIds.map((id) => (
-                            <button key={id} className="text-button" onClick={() => open(id)}>
-                              {items.find((c) => c.id === id)?.title || id}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                      <div
-                        className="segments classroom-reading-modes"
-                        role="group"
-                        aria-label="本节学习方式"
-                      >
+                      <ChoiceRail className="segments classroom-reading-modes" label="本节学习方式">
                         {can('PERSONAL_COURSEWARE') && (
                           <button
                             aria-pressed={view === 'personal'}
@@ -499,7 +666,7 @@ export function Learning() {
                         >
                           公共课件
                         </button>
-                      </div>
+                      </ChoiceRail>
                       {view === 'personal' ? (
                         <PersonalLesson
                           key={scope + '.' + chosen.id}
@@ -522,8 +689,15 @@ export function Learning() {
                               : undefined
                           }
                           refreshAfterAttempt={
-                            refreshAttempt?.conceptId === chosen.id ? refreshAttempt.id : undefined
+                            refreshAttempt?.conceptId === chosen.id &&
+                            refreshAttempt.id === requestedRefresh
+                              ? requestedRefresh
+                              : undefined
                           }
+                          onRefreshed={() => {
+                            requestRefresh(undefined);
+                            setRefreshAttempt(null);
+                          }}
                           onActivity={(activity) => {
                             if (activity.kind === 'READ') {
                               const origin =
@@ -556,6 +730,16 @@ export function Learning() {
                           <CourseExamples concept={chosen} />
                         </>
                       )}
+                      {chosen.prerequisiteIds.length > 0 && (
+                        <div className="prerequisites">
+                          <span>建议先读</span>
+                          {chosen.prerequisiteIds.map((id) => (
+                            <button key={id} className="text-button" onClick={() => open(id)}>
+                              {items.find((c) => c.id === id)?.title || id}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                       <div className="classroom-read-actions">
                         <button
                           onClick={() => void recordRead(chosen.id)}
@@ -572,7 +756,7 @@ export function Learning() {
                         )}
                       </div>
                       <ErrorNotice error={mutation.error} />
-                      {read.includes(chosen.id) && <Confirmed>服务端已记录本次阅读。</Confirmed>}
+                      {read.includes(chosen.id) && <Confirmed>已读完本节。</Confirmed>}
                     </>
                   )}
                   {scene === 'map' && (
@@ -589,6 +773,10 @@ export function Learning() {
                         key={context.classroomExercise || chosen.id}
                         concept={chosen}
                         requestedId={context.classroomExercise}
+                        onSelected={(exerciseId) =>
+                          setPracticeSelection({ conceptId: chosen.id, exerciseId })
+                        }
+                        onDiscuss={can('TUTOR_EVIDENCE_ONLY') ? discuss : undefined}
                         onAttempt={(a) => {
                           setAttempt({ conceptId: chosen.id, id: a.id });
                           if (a.status === 'GRADED')
@@ -598,6 +786,7 @@ export function Learning() {
                       {can('PERSONAL_COURSEWARE') && refreshAttempt?.conceptId === chosen.id && (
                         <button
                           onClick={() => {
+                            requestRefresh(refreshAttempt.id);
                             setSurface({ id: chosen.id, view: 'personal' });
                             open(chosen.id, 'read');
                           }}
@@ -632,12 +821,48 @@ export function Learning() {
                   )}
                 </div>
               </WorkspaceContext.Provider>
+              {current && (
+                <nav className="lesson-forward" aria-label="本节后续活动">
+                  {current.exerciseId && scene !== 'practice' && (
+                    <button
+                      type="button"
+                      onClick={() => open(chosen.id, 'practice', current.exerciseId || undefined)}
+                    >
+                      {current.freshExercise ? '独立试一题' : '再练本节'}
+                    </button>
+                  )}
+                  {projectFor(chosen.code) && (
+                    <button
+                      type="button"
+                      onClick={() => context.navigate('projects', projectFor(chosen.code))}
+                    >
+                      做本节项目
+                    </button>
+                  )}
+                  {scene !== 'review' && (
+                    <button type="button" onClick={() => open(chosen.id, 'review')}>
+                      回顾作答
+                    </button>
+                  )}
+                  {ordered
+                    .filter((s) => s.conceptId !== chosen.id && s.action !== 'REVISIT')
+                    .slice(0, 1)
+                    .map((s) => (
+                      <button type="button" key={s.conceptId} onClick={() => follow(s)}>
+                        接着学 · {s.title}
+                        <ArrowRight size={14} />
+                      </button>
+                    ))}
+                  {ordered.every((s) => s.action === 'REVISIT') && (
+                    <button type="button" onClick={() => context.navigate('progress')}>
+                      查看学习成果
+                    </button>
+                  )}
+                </nav>
+              )}
               <details className="classroom-export">
                 <summary>导出本节课堂</summary>
-                <p className="muted small">
-                  公开 OpenMAIC 课堂只包含已发布的讲义、Java 示例与讨论。Harness
-                  资料另含当前学习建议。
-                </p>
+                <p className="muted small">Harness 资料包含当前学习建议。</p>
                 <button
                   disabled={archive.busy}
                   onClick={() =>
@@ -690,7 +915,7 @@ export function Learning() {
                   onPointerMove={(e) => {
                     if (e.currentTarget.hasPointerCapture(e.pointerId)) resize(e.clientX);
                   }}
-                  onDoubleClick={() => setWidth(36)}
+                  onDoubleClick={() => setWidth(32)}
                   onKeyDown={(e) => {
                     if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
                       e.preventDefault();
@@ -707,7 +932,12 @@ export function Learning() {
                     }
                   }}
                 />
-                <aside className="classroom-helper" id="classroom-tutor" aria-label="课堂导师">
+                <aside
+                  data-tool={helperTab}
+                  className="classroom-helper"
+                  id="classroom-tutor"
+                  aria-label="课堂导师"
+                >
                   <div className="classroom-helper-head">
                     <div>
                       <h2 ref={helperHeading} tabIndex={-1}>
@@ -717,13 +947,12 @@ export function Learning() {
                             ? '课程来源'
                             : '课堂导师'}
                       </h2>
-                      <p>{chosen.title}</p>
                     </div>
                     <button className="icon-button" aria-label="关闭课堂导师" onClick={closeHelper}>
                       <PanelRightClose size={18} />
                     </button>
                   </div>
-                  <div className="classroom-tool-tabs" role="group" aria-label="课堂工具">
+                  <ChoiceRail className="classroom-tool-tabs" label="课堂工具">
                     <button
                       aria-pressed={helperTab === 'tutor'}
                       onClick={() => setHelperTab('tutor')}
@@ -745,7 +974,7 @@ export function Learning() {
                       <BookOpen size={14} />
                       来源
                     </button>
-                  </div>
+                  </ChoiceRail>
                   {helperTab === 'notes' ? (
                     <LessonNotes key={chosen.id} concept={chosen} />
                   ) : helperTab === 'sources' ? (
@@ -755,10 +984,19 @@ export function Learning() {
                         打开我的资料库 <ArrowRight size={14} />
                       </button>
                     </>
-                  ) : (
+                  ) : null}
+                  <div className="helper-conversation" hidden={helperTab !== 'tutor'}>
                     <ConversationPanel
                       key={chosen.id}
                       lesson={chosen}
+                      step={current}
+                      openActivity={(activity) =>
+                        open(
+                          chosen.id,
+                          activity,
+                          activity === 'practice' ? current?.exerciseId || undefined : undefined,
+                        )
+                      }
                       attemptId={
                         discussion?.lessonId === chosen.id && discussion.attemptId
                           ? discussion.attemptId
@@ -767,7 +1005,7 @@ export function Learning() {
                       discussion={discussion?.lessonId === chosen.id ? discussion : undefined}
                       onDiscussionLoaded={() => setDiscussion(null)}
                     />
-                  )}
+                  </div>
                 </aside>
               </>
             )}
@@ -789,6 +1027,7 @@ export function Learning() {
             aria-pressed={phonePanel === id}
             onClick={() => {
               setPhonePanel(id);
+              setRecommendations(false);
               setDirectory(id === 'directory');
               if (id === 'notes' || id === 'tutor') {
                 setHelper(true);

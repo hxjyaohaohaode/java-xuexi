@@ -13,7 +13,8 @@ def run(language):
         # compiler diagnostics in this frame preserves stdout even for successful warning cases.
         with tempfile.TemporaryFile() as compiler_log:
             compiled = subprocess.run([
-                "javac", "-J-Xmx80m", "-J-XX:ActiveProcessorCount=1", "-J-Duser.language=en",
+                "javac", "-J-Xmx80m", "-J-XX:ActiveProcessorCount=1", "-J-XX:TieredStopAtLevel=1",
+                "-J-XX:+UseSerialGC", "-J-Duser.language=en",
                 "--release", "17", "-encoding", "UTF-8", "-proc:none", "-implicit:none",
                 "-classpath", "/input/empty", "-Xlint:all", "-XDrawDiagnostics", "-Xmaxerrs", "25",
                 "-Xmaxwarns", "25", "-d", "/tmp", "/input/Main.java",

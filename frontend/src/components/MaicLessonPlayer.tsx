@@ -1,5 +1,12 @@
+import { CodeBlock } from './Code';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, MessageCircle, PanelsTopLeft } from 'lucide-react';
+import {
+  BookOpenText,
+  ChevronLeft,
+  ChevronRight,
+  MessageCircle,
+  PanelsTopLeft,
+} from 'lucide-react';
 import { SlideCanvas } from '@openmaic/renderer';
 import { useSessionDraft, useResource } from '../hooks';
 import { buildMaicLesson } from '../openmaic';
@@ -39,6 +46,7 @@ export default function MaicLessonPlayer({
   const lesson = useMemo(() => buildMaicLesson(concept, Date.now(), personal), [concept, personal]);
   const key = 'tf.maic.' + scope + '.' + concept.id + (personal ? '.' + personal.id : '');
   const [editor, setEditor] = useState('');
+  const [reading, setReading] = useSessionDraft(key + '.reading', false);
   const [pagesOpen, setPagesOpen] = useState(false);
   const [savedIndex, saveIndex] = useSessionDraft(key + '.page', 0);
   const [drafts, setDrafts] = useSessionDraft<Record<number, string>>(key + '.responses', {});
@@ -133,7 +141,52 @@ export default function MaicLessonPlayer({
           </button>
         ))}
       </nav>
+      <div className="maic-ruler" aria-hidden="true">
+        {lesson.scenes.map((page, i) => (
+          <span
+            key={page.order}
+            data-past={i < index}
+            aria-current={i === index ? 'step' : undefined}
+          />
+        ))}
+      </div>
+      <div
+        data-reading={!!personal && reading}
+        key={scene.order}
+        className={personal ? 'maic-sheet personal-sheet' : 'maic-sheet'}
+      >
+        {personal && (
+          <article className="maic-reading-copy" aria-label="本页讲义">
+            <h3>{scene.title}</h3>
+            {code ? (
+              <CodeBlock source={lesson.transcripts[index]} />
+            ) : (
+              <p>{lesson.transcripts[index]}</p>
+            )}
+          </article>
+        )}
+        <div className="maic-canvas" aria-label={'场景画布 · ' + scene.title}>
+          <SlideCanvas
+            slide={canvas}
+            chrome={false}
+            canvasPercentage={100}
+            elementIdPrefix={'maic-' + concept.code + '-' + index + '-'}
+          />
+        </div>
+      </div>
       <div className="maic-controls">
+        {personal && (
+          <button
+            className="icon-button reading-toggle"
+            aria-pressed={reading}
+            aria-label="专注阅读"
+            title="专注阅读"
+            type="button"
+            onClick={() => setReading(!reading)}
+          >
+            <BookOpenText size={17} />
+          </button>
+        )}
         <button
           className="maic-page-toggle icon-button"
           aria-label="展开本节页面"
@@ -176,35 +229,11 @@ export default function MaicLessonPlayer({
           </button>
         </div>
       </div>
-      <div className={personal ? 'maic-sheet personal-sheet' : 'maic-sheet'}>
-        {personal && (
-          <article className="maic-reading-copy" aria-label="本页讲义">
-            <h3>{scene.title}</h3>
-            {code ? (
-              <pre>
-                <code>{lesson.transcripts[index]}</code>
-              </pre>
-            ) : (
-              <p>{lesson.transcripts[index]}</p>
-            )}
-          </article>
-        )}
-        <div className="maic-canvas" aria-label={'场景画布 · ' + scene.title}>
-          <SlideCanvas
-            slide={canvas}
-            chrome={false}
-            canvasPercentage={100}
-            elementIdPrefix={'maic-' + concept.code + '-' + index + '-'}
-          />
-        </div>
-      </div>
       <LessonSpeech key={'speech-' + index} text={scene.title + '。' + lesson.transcripts[index]} />
       <details className="maic-transcript" key={'transcript-' + scene.order}>
         <summary>{code ? '阅读本页代码与出处' : '阅读本页文字与出处'}</summary>
         {code ? (
-          <pre>
-            <code>{lesson.transcripts[index]}</code>
-          </pre>
+          <CodeBlock source={lesson.transcripts[index]} />
         ) : (
           <p>{lesson.transcripts[index]}</p>
         )}
@@ -246,6 +275,12 @@ export default function MaicLessonPlayer({
                 </div>
               )}
             </>
+          )}
+          {activity.selfCheck && activity.body !== lesson.transcripts[index] && (
+            <details className="maic-transcript" open key={'full-' + activity.key}>
+              <summary>完整判断题</summary>
+              <pre>{activity.body}</pre>
+            </details>
           )}
           {activity.selfCheck && (
             <SelfCheck
@@ -330,36 +365,43 @@ export default function MaicLessonPlayer({
         </div>
       )}
       {discussionEnabled && (
-        <form
-          className="maic-discussion"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (text.trim())
-              onDiscuss(
-                '课件第 ' +
-                  (index + 1) +
-                  ' 页 · ' +
-                  (topic || scene.title) +
-                  '\n我的想法或疑问：' +
-                  text.trim(),
-                activity?.attemptId || undefined,
-              );
-          }}
+        <details
+          className="page-discussion"
+          key={'discuss-' + scene.order}
+          open={!!topic || !!text}
         >
-          <label htmlFor="maic-discussion">{topic ? '我的课堂观点' : '就这一页提问'}</label>
-          <textarea
-            id="maic-discussion"
-            rows={2}
-            maxLength={1400}
-            value={text}
-            onChange={(e) => setDrafts({ ...drafts, [index]: e.target.value })}
-            placeholder={topic ? '写下你的判断和理由' : '写下你还想弄清楚的问题'}
-          />
-          <button className="text-button" disabled={!text.trim()}>
-            <MessageCircle size={16} />
-            带入课堂导师
-          </button>
-        </form>
+          <summary>{topic ? '课堂讨论' : '就本页提问'}</summary>
+          <form
+            className="maic-discussion"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (text.trim())
+                onDiscuss(
+                  '课件第 ' +
+                    (index + 1) +
+                    ' 页 · ' +
+                    (topic || scene.title) +
+                    '\n我的想法或疑问：' +
+                    text.trim(),
+                  activity?.attemptId || undefined,
+                );
+            }}
+          >
+            <label htmlFor="maic-discussion">{topic ? '我的课堂观点' : '就这一页提问'}</label>
+            <textarea
+              id="maic-discussion"
+              rows={2}
+              maxLength={1400}
+              value={text}
+              onChange={(e) => setDrafts({ ...drafts, [index]: e.target.value })}
+              placeholder={topic ? '写下你的判断和理由' : '写下你还想弄清楚的问题'}
+            />
+            <button className="text-button" disabled={!text.trim()}>
+              <MessageCircle size={16} />
+              带入课堂导师
+            </button>
+          </form>
+        </details>
       )}
     </section>
   );

@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "question": "PECS 中为什么 List<? extends Number> 可以读出 Number，却不能安全写入 Integer？给一个编译反例。",
+  "scope": "Single synthetic learner, G12, Chromium in isolated container. Delivery, evidence and accounting only.",
+  "status": "COMPLETED",
+  "mode": "MODEL",
+  "sourceState": "CURRENT",
+  "evidence": 3,
+  "usage": {
+    "billingState": "SETTLED",
+    "reservedTokens": 0,
+    "usedTokens": 2786
+  },
+  "requestedHintLevel": 3,
+  "courseCorrection": true,
+  "savedAsDraft": true,
+  "model": "Qwen3-0.6B-Q8_0",
+  "jarSha256": "cc0aec20c4a801489a7326a62597a96f1e9c2119f0c547cf31aadbdee9de80ae"
+}

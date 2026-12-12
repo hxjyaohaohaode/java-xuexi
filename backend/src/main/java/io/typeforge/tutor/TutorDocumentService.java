@@ -50,6 +50,15 @@ public final class TutorDocumentService {
                 Map.of("id","question","kind","PARAGRAPH","text","学习问题："+response.question(),"evidenceRefs",List.of()),
                 Map.of("id","answer","kind","PARAGRAPH","text",response.answer(),"evidenceRefs",evidenceRefs),
                 Map.of("id","limitations","kind","PARAGRAPH","text",response.limitations(),"evidenceRefs",List.of())));
+            if(response.proposal()!=null) {
+                var proposal=response.proposal();
+                boolean code=proposal.intent()==ClassroomTools.Intent.WRITE_JAVA || proposal.intent()==ClassroomTools.Intent.COMPLETE_JAVA;
+                blocks.add(Map.of("id","proposal-basis","kind","PARAGRAPH","text",proposal.basis()+" · 待核对","evidenceRefs",evidenceRefs));
+                String value=proposal.intent()==ClassroomTools.Intent.NEXT_STEP
+                    ?Map.of("read","回看讲义","practice","独立练习","review","本节复盘","lab","代码实验","map","概念路径","workshop","协作创作").get(proposal.value())
+                    :proposal.value();
+                blocks.add(Map.of("id","proposal","kind",code?"CODE":"PARAGRAPH","text",value,"evidenceRefs",evidenceRefs));
+            }
             String edits=jdbc.queryForObject("SELECT review_edits FROM tutor_message WHERE request_id=?",String.class,requestId.toString());
             if(edits!=null) json.tree(edits).properties().forEach(entry->{
                 if(!entry.getValue().asText().isBlank()) blocks.add(Map.of("id","review-edit-"+entry.getKey(),

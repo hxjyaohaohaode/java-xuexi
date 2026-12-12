@@ -20,6 +20,7 @@ export type Route =
 export const classroomScenes = ['read', 'map', 'practice', 'lab', 'review', 'workshop'] as const;
 export type ClassroomScene = (typeof classroomScenes)[number];
 export interface WorkspaceState {
+  learningPath?: import('./learningRoute').LearningPath;
   classroomScene?: ClassroomScene;
   classroomExercise?: string;
   openClassroom?: (conceptId: string, scene: ClassroomScene, exerciseId?: string) => void;

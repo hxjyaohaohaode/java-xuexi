@@ -174,8 +174,8 @@ async function exposeNavigation(kind: string, name: string | RegExp) {
   const menu = document.querySelector<HTMLDetailsElement>('.nav-advanced');
   const contains = Array.from(menu?.querySelectorAll('a') || []).some((link) =>
     typeof name === 'string'
-      ? link.textContent?.trim() === name
-      : name.test(link.textContent || ''),
+      ? (link.getAttribute('aria-label') || link.textContent?.trim()) === name
+      : name.test(link.getAttribute('aria-label') || link.textContent || ''),
   );
   if (menu && contains && !menu.open) await userEvent.click(menu.querySelector('summary')!);
 }
@@ -439,21 +439,21 @@ it('connects the rendered workspace learning, notebook, artifact, tutor and inva
     await user.clear(input);
     await user.type(input, 'DOM 联调 A');
     await user.click(screen.getByRole('button', { name: '创建工作空间' }));
-    await find('heading', '把好奇，变成真正的理解。');
+    await find('heading', '今天想学什么？');
     const enter = within(await find('region', '继续学习')).getByRole('button', {
       name: /进入课堂/,
     });
     await waitFor(() => expect(enter).toBeEnabled());
     await user.click(enter);
     await find('heading', '泛型与类型安全');
-    workspaceA = (screen.getByLabelText('当前工作空间') as HTMLSelectElement).value;
+    workspaceA = (screen.getByLabelText('当前学习档案') as HTMLSelectElement).value;
     const capabilities = await (await fetch('/api/v1/capabilities')).json();
     expect(capabilities.enabled).toContain('EXERCISE_HINTS');
     await user.click(await find('button', '记录已读'));
-    await screen.findByText('服务端已记录本次阅读。', {}, { timeout: 25000 });
+    await screen.findByText('已读完本节。', {}, { timeout: 25000 });
   });
   await step('wrong attempt -> notebook source -> real hints and assisted reattempt', async () => {
-    await user.click(screen.getByRole('link', { name: '题库与作答记录' }));
+    await user.click(await find('link', '题库与作答记录'));
     await user.click(await find('button', /Java17中哪种数组创建表达式合法/));
     await user.click(await screen.findByLabelText(/new List<String>\[2\]/));
     expect(document.querySelectorAll('.question-card input:checked')).toHaveLength(1);
@@ -511,7 +511,7 @@ it('connects the rendered workspace learning, notebook, artifact, tutor and inva
       const previous: Attempt[] = await (
         await fetch(`/api/v1/workspaces/${workspaceA}/attempts`)
       ).json();
-      await user.click(screen.getByRole('link', { name: '题库与作答记录' }));
+      await user.click(await find('link', '题库与作答记录'));
       await user.click(await find('button', /关于@SafeVarargs，下列哪项正确/));
       const receivedHints: Record<string, unknown>[] = [];
       for (const level of [1, 2, 3]) {
@@ -544,7 +544,7 @@ it('connects the rendered workspace learning, notebook, artifact, tutor and inva
       expect(receipt.status).toBe(201);
       expect(receipt.body).toMatchObject({ exerciseId, status: 'GRADED', hintLevel: 3 });
       expect(independentSamples(await settledProgress())).toBe(independentSamples(before));
-      await user.click(screen.getByRole('link', { name: '作品与错题集' }));
+      await user.click(await find('link', '作品与错题集'));
       await find('button', '新建作品');
     },
   );
@@ -604,14 +604,14 @@ it('connects the rendered workspace learning, notebook, artifact, tutor and inva
   await step(
     'explicit memory -> evidence-only tutor -> saved document with provenance',
     async () => {
-      await user.click(screen.getByRole('link', { name: '笔记与记忆' }));
+      await user.click(await find('link', '笔记与记忆'));
       await user.type(
         await screen.findByLabelText('你希望工作空间记住什么？'),
         '解释时请先区分读取与写入。',
       );
       await user.click(screen.getByRole('button', { name: '保存到工作空间' }));
       await screen.findByText('笔记已保存，可在后续上下文中使用。', {}, { timeout: 25000 });
-      await user.click(screen.getByRole('link', { name: '导师与证据任务' }));
+      await user.click(await find('link', '导师与证据任务'));
       await user.type(
         await screen.findByLabelText('输入你的问题'),
         'PECS 读取与写入的规则是什么？',
@@ -630,7 +630,7 @@ it('connects the rendered workspace learning, notebook, artifact, tutor and inva
   await step(
     'revoking a source memory makes the dependent document unavailable for export',
     async () => {
-      await user.click(screen.getByRole('link', { name: '笔记与记忆' }));
+      await user.click(await find('link', '笔记与记忆'));
       await user.click(await find('button', '撤回这条记忆'));
       await waitFor(
         () => expect(screen.queryByRole('button', { name: '撤回这条记忆' })).toBeNull(),
@@ -649,7 +649,7 @@ it('connects the rendered workspace learning, notebook, artifact, tutor and inva
     },
   );
   await step('finite rule evaluator and optimistic concurrency preferences', async () => {
-    await user.click(screen.getByRole('link', { name: '类型实验' }));
+    await user.click(await find('link', '类型实验'));
     await user.click(await find('button', '检验类型关系'));
     await find('heading', '规则求值结果');
     expect(
@@ -657,7 +657,7 @@ it('connects the rendered workspace learning, notebook, artifact, tutor and inva
         exact: true,
       }),
     ).toBeInTheDocument();
-    await user.click(screen.getByRole('link', { name: '偏好与能力' }));
+    await user.click(await find('link', '偏好与能力'));
     const initial = await fetch('/api/v1/me/preferences');
     expect(initial.status).toBe(200);
     let revision = (await initial.json()).revision;
@@ -691,7 +691,7 @@ it('connects the rendered workspace learning, notebook, artifact, tutor and inva
     const profile = await (await fetch('/api/v1/me/profile')).json();
     expect(profile.displayName).toBe('真实联调学习者');
     expect(profile.revision).toBeGreaterThan(0);
-    await user.click(screen.getByRole('link', { name: '进度与复习' }));
+    await user.click(await find('link', '进度与复习'));
     await find('heading', '学习活动趋势');
     await user.click(screen.getByRole('button', { name: '近 7 天' }));
     const analytics = await (await fetch('/api/v1/me/analytics?days=7')).json();
@@ -707,7 +707,7 @@ it('connects the rendered workspace learning, notebook, artifact, tutor and inva
   await step(
     'private image upload links an actual asset reference to editable slides and office export bytes',
     async () => {
-      await user.click(screen.getByRole('link', { name: '作品与错题集' }));
+      await user.click(await find('link', '作品与错题集'));
       await user.click(await find('button', '新建作品'));
       const title = screen.getByLabelText('作品名称');
       await user.clear(title);
@@ -776,7 +776,7 @@ it('connects the rendered workspace learning, notebook, artifact, tutor and inva
   await step(
     'evidence-only study workflow produces source-linked editable artifacts through visible controls',
     async () => {
-      await user.click(screen.getByRole('link', { name: '学习创作任务' }));
+      await user.click(await find('link', '学习创作任务'));
       await user.type(
         await screen.findByLabelText('你想真正理解什么？'),
         '用正反例分析 PECS 的读取与写入边界',
@@ -815,22 +815,25 @@ it('connects the rendered workspace learning, notebook, artifact, tutor and inva
     },
   );
   await step('second workspace isolates persisted attempts and source drafts', async () => {
-    await user.click(screen.getByRole('button', { name: '新建工作空间' }));
+    await user.click(screen.getByText('学习档案'));
+    await user.click(screen.getByRole('button', { name: '添加学习档案' }));
     const name = await screen.findByLabelText('工作空间名称');
     await user.clear(name);
     await user.type(name, 'DOM 联调 B');
     await user.click(screen.getByRole('button', { name: '创建工作空间' }));
     await waitFor(
       () =>
-        expect((screen.getByLabelText('当前工作空间') as HTMLSelectElement).value).not.toBe(
+        expect((screen.getByLabelText('当前学习档案') as HTMLSelectElement).value).not.toBe(
           workspaceA,
         ),
       { timeout: 25000 },
     );
-    await user.click(screen.getByRole('link', { name: '题库与作答记录' }));
-    await screen.findByText('尚未收到作答记录。完成一题后，反馈与错题集入口会出现在这里。');
+    await user.click(await find('link', '题库与作答记录'));
+    const history = await screen.findByRole('region', { name: '作答记录', busy: false });
+    expect(within(history).queryByRole('alert')).toBeNull();
     expect(document.querySelector('.history-row')).toBeNull();
-    await user.selectOptions(screen.getByLabelText('当前工作空间'), workspaceA);
+    await user.click(screen.getByText('学习档案'));
+    await user.selectOptions(screen.getByLabelText('当前学习档案'), workspaceA);
     await waitFor(
       () => expect(document.querySelectorAll('.history-row').length).toBeGreaterThanOrEqual(2),
       { timeout: 25000 },

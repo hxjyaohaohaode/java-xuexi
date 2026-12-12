@@ -32,7 +32,13 @@ import org.springframework.transaction.support.TransactionTemplate;
 public final class TutorService {
     public enum Mode { EVIDENCE_ONLY, MODEL }
     public record ConversationInput(UUID workspaceId,UUID releaseId,String title) {}
-    public record TutorInput(UUID conversationId,UUID snapshotId,Mode mode,String question,int hintLevel,UUID attemptId) {}
+    public record TutorInput(UUID conversationId,UUID snapshotId,Mode mode,String question,int hintLevel,UUID attemptId,
+                             @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+                             ClassroomTools.Focus focus) {
+        public TutorInput(UUID conversationId,UUID snapshotId,Mode mode,String question,int hintLevel,UUID attemptId) {
+            this(conversationId,snapshotId,mode,question,hintLevel,attemptId,null);
+        }
+    }
     public record ConversationSummary(UUID id,UUID workspaceId,UUID releaseId,String title,Instant createdAt) {}
     public record ConversationList(List<ConversationSummary> items,UUID nextCursor) {}
     public record ConversationView(UUID id,UUID workspaceId,UUID releaseId,String title,Instant createdAt,List<TutorResult> messages,UUID nextCursor) {}
@@ -40,15 +46,15 @@ public final class TutorService {
     public record TutorResult(UUID id,UUID conversationId,UUID workspaceId,UUID snapshotId,Mode mode,String status,long epoch,
                               String question,int hintLevel,String answer,List<EvidenceView> evidenceRefs,List<UUID> diagnosticRefs,
                               List<UUID> suggestedExerciseIds,String limitations,String errorCode,String sourceState,
-                              UsageView usage,Instant createdAt,Instant completedAt) {}
+                              UsageView usage,Instant createdAt,Instant completedAt,ClassroomTools.Proposal proposal) {}
     public record Ticket(UUID id,UUID ownerId,UUID workspaceId,UUID releaseId,UUID conversationId,UUID snapshotId,
                          Mode mode,String question,int hintLevel,UUID attemptId,long epoch,UUID token,Instant leaseUntil) {}
     private record Stored(UUID id,UUID owner,UUID workspace,UUID release,UUID conversation,UUID snapshot,Mode mode,String question,int hintLevel,
                           UUID attempt,String status,long epoch,UUID token,Instant leaseUntil,Instant deadline,int attempts,String contextHash,
                           List<EvidenceView> evidence,String fingerprint,long reserved,Long used,String billing,LocalDate budgetDate,
-                          Instant dispatched,String resultHash,String error,String answer,String limitations,Instant createdAt,Instant completedAt) {}
+                          Instant dispatched,String resultHash,String error,String answer,String limitations,Instant createdAt,Instant completedAt,ClassroomTools.Focus focus,ClassroomTools.Proposal proposal) {}
     private static final Set<String> ACTIVE=Set.of("QUEUED","RETRIEVING","GENERATING","VALIDATING");
-    private static final String SELECT="SELECT r.id,c.user_id,x.workspace_id,c.release_id,r.conversation_id,x.snapshot_id,x.mode,r.question,r.hint_level,r.attempt_id,r.status,x.request_epoch,x.lease_token,x.lease_until,x.deadline_at,x.attempt_count,x.context_hash,x.evidence_refs,x.provider_fingerprint,x.reserved_tokens,x.used_tokens,x.billing_state,x.budget_date,x.dispatched_at,x.result_hash,r.error_code,m.answer,m.limitations,r.created_at,x.completed_at FROM tutor_request r JOIN tutor_request_runtime x ON x.request_id=r.id JOIN conversation c ON c.id=r.conversation_id JOIN workspace_conversation wc ON wc.conversation_id=c.id AND wc.workspace_id=x.workspace_id LEFT JOIN tutor_message m ON m.request_id=r.id ";
+    private static final String SELECT="SELECT r.id,c.user_id,x.workspace_id,c.release_id,r.conversation_id,x.snapshot_id,x.mode,r.question,r.hint_level,r.attempt_id,r.status,x.request_epoch,x.lease_token,x.lease_until,x.deadline_at,x.attempt_count,x.context_hash,x.evidence_refs,x.provider_fingerprint,x.reserved_tokens,x.used_tokens,x.billing_state,x.budget_date,x.dispatched_at,x.result_hash,r.error_code,m.answer,m.limitations,r.created_at,x.completed_at,x.classroom_context,m.classroom_proposal FROM tutor_request r JOIN tutor_request_runtime x ON x.request_id=r.id JOIN conversation c ON c.id=r.conversation_id JOIN workspace_conversation wc ON wc.conversation_id=c.id AND wc.workspace_id=x.workspace_id LEFT JOIN tutor_message m ON m.request_id=r.id ";
     private final JdbcTemplate jdbc;
     private final TransactionTemplate tx;
     private final WorkspaceService workspaces;
@@ -79,9 +85,25 @@ public final class TutorService {
     @org.springframework.beans.factory.annotation.Autowired
     void attachCourseware(CoursewareSlideSource source) { this.courseware=source; }
 
-    UUID teachingConcept(TeachingTurn turn) { return turn.runId()==null?null:StudyContextJournal.courseConcept(jdbc,turn.runId()); }
+    private LessonSignals routes;
+    @org.springframework.beans.factory.annotation.Autowired
+    void attachRoutes(LessonSignals source) { routes=source; }
+
+    private String lessonTitle(UUID release, UUID concept) {
+        var titles=jdbc.queryForList("SELECT title FROM release_concept WHERE release_id=? AND concept_id=?",
+            String.class,release.toString(),concept.toString());
+        if(titles.size()!=1) throw DomainException.invalid("Lesson must belong to the published release");
+        return titles.get(0);
+    }
+    record Retrieval(String query, UUID concept) {}
+    Retrieval retrieval(Ticket ticket,TeachingTurn turn) {
+        if(turn.runId()!=null) return new Retrieval(turn.searchText(),StudyContextJournal.courseConcept(jdbc,turn.runId()));
+        var scope=raw(ticket.ownerId(),ticket.id()).focus();
+        if(scope==null) return new Retrieval(turn.searchText(),null);
+        return new Retrieval(clip(lessonTitle(ticket.releaseId(),scope.conceptId())+" "+turn.searchText(),500),scope.conceptId());
+    }
     TeachingTurn teachingTurn(Ticket ticket) { return TeachingTurn.resolve(jdbc,json,ticket); }
-    TutorAnswerProvider.Answer localAnswer(TeachingTurn turn,Prompt prompt) { return turn.localAnswer(jdbc,json,prompt); }
+    TutorAnswerProvider.Answer localAnswer(TeachingTurn turn,Prompt prompt) { return prompt.usesTool()?provider.localTool(prompt):turn.localAnswer(jdbc,json,prompt); }
 
     public ConversationSummary createConversation(UUID owner,ConversationInput input,String key) {
         WorkspaceService.requireKey(key);
@@ -144,16 +166,23 @@ public final class TutorService {
             requirePublished(conversation.releaseId());
             var context=workspaces.readContext(owner,conversation.workspaceId(),input.snapshotId());
             if(input.attemptId()!=null && context.references().stream().noneMatch(ref->ref.kind().equals("ATTEMPT") && ref.id().equals(input.attemptId()))) throw DomainException.invalid("Attempt must be part of the selected owned snapshot");
+            if(input.focus()!=null) {
+                input.focus().validate();
+                lessonTitle(conversation.releaseId(),input.focus().conceptId());
+                if(input.focus().intent()!=ClassroomTools.Intent.GUIDE && (input.attemptId()!=null ||
+                    context.references().stream().anyMatch(ref->ref.kind().equals("ARTIFACT"))))
+                    throw DomainException.invalid("Tools do not accept attached attempts or documents");
+            }
             if(input.mode()==Mode.MODEL) provider.requireConfigured();
             Integer pending=jdbc.queryForObject("SELECT COUNT(*) FROM tutor_request r JOIN conversation c ON c.id=r.conversation_id WHERE c.user_id=? AND r.status IN ('QUEUED','RETRIEVING','GENERATING','VALIDATING')",Integer.class,owner.toString());
             if(pending!=null && pending>=settings.maxPending()) throw new DomainException("TUTOR_PENDING_LIMIT",429,"Finish or cancel an existing tutor request before starting another");
             Instant now=clock.instant();LocalDate day=now.atZone(ZoneOffset.UTC).toLocalDate();long reservation=input.mode()==Mode.MODEL?settings.reservationTokens():0;
             reserve(owner,day,reservation);
             UUID id=UUID.randomUUID();
-            jdbc.update("INSERT INTO tutor_request(id,conversation_id,attempt_id,question,hint_level,status,prompt_version,model_id,created_at) VALUES(?,?,?,?,?,'QUEUED','evidence-tutor-v1',?,?)",
-                id.toString(),input.conversationId().toString(),string(input.attemptId()),input.question(),input.hintLevel(),input.mode()==Mode.MODEL?settings.model():null,Timestamp.from(now));
-            jdbc.update("INSERT INTO tutor_request_runtime(request_id,workspace_id,snapshot_id,mode,deadline_at,input_hash,context_hash,evidence_refs,provider_fingerprint,reserved_tokens,billing_state,budget_date) VALUES(?,?,?,?,?,?,?,'[]',?,?,?,?)",
-                id.toString(),conversation.workspaceId().toString(),input.snapshotId().toString(),input.mode().name(),Timestamp.from(now.plusMillis(input.mode()==Mode.MODEL?Math.max(120000L,settings.timeoutMillis()+60000L):120000L)),hash,context.contentHash(),input.mode()==Mode.MODEL?provider.fingerprint():null,reservation,reservation>0?"RESERVED":"NONE",day);
+            jdbc.update("INSERT INTO tutor_request(id,conversation_id,attempt_id,question,hint_level,status,prompt_version,model_id,created_at) VALUES(?,?,?,?,?,'QUEUED',?,?,?)",
+                id.toString(),input.conversationId().toString(),string(input.attemptId()),input.question(),input.hintLevel(),input.focus()==null?"evidence-tutor-v1":"lesson-tutor-v2",input.mode()==Mode.MODEL?settings.model():null,Timestamp.from(now));
+            jdbc.update("INSERT INTO tutor_request_runtime(request_id,workspace_id,snapshot_id,mode,deadline_at,input_hash,context_hash,evidence_refs,provider_fingerprint,reserved_tokens,billing_state,budget_date,classroom_context) VALUES(?,?,?,?,?,?,?,'[]',?,?,?,?,?)",
+                id.toString(),conversation.workspaceId().toString(),input.snapshotId().toString(),input.mode().name(),Timestamp.from(now.plusMillis(input.mode()==Mode.MODEL?Math.max(120000L,settings.timeoutMillis()+60000L):120000L)),hash,context.contentHash(),input.mode()==Mode.MODEL?provider.fingerprint():null,reservation,reservation>0?"RESERVED":"NONE",day,input.focus()==null?null:json.write(input.focus()));
             workspaces.remember(owner,"tutor.request",key,hash,id);
             events.append(conversation.workspaceId(),"TUTOR_REQUEST_QUEUED","CLIENT",Map.of("requestId",id,"conversationId",conversation.id(),"mode",input.mode().name(),"epoch",1));
             return view(owned(owner,id));
@@ -218,6 +247,19 @@ public final class TutorService {
             validateEvidence(row,evidence);
             jdbc.update("UPDATE tutor_request_runtime SET evidence_refs=? WHERE request_id=?",json.write(evidence),row.id().toString());
             var roleContext=journal.forRequest(row.owner(),row.workspace(),row.id());
+            ClassroomTools.Task task=null;
+            if(row.focus()!=null) {
+                var focus=row.focus();
+                focus.validate();
+                if(roleContext!=null || evidence.stream().anyMatch(card->!focus.conceptId().equals(card.conceptId())))
+                    throw DomainException.invalid("The selected lesson does not match this turn");
+                var step=focus.intent()==ClassroomTools.Intent.NEXT_STEP
+                    ?routes.forLesson(row.owner(),row.workspace(),focus.conceptId()):null;
+                task=ClassroomTools.prepare(focus,lessonTitle(row.release(),focus.conceptId()),step);
+                // Single-purpose tools cannot silently forward unrelated memories or private work.
+                if(focus.intent()!=ClassroomTools.Intent.GUIDE)
+                    return new Prompt(row.id(),row.question(),row.hintLevel(),List.of(),List.of(),evidence,TutorAnswerProvider.Purpose.TUTOR,List.of(),task);
+            }
             var checkpoint=roleContext==null?learningJournal.capture(row.owner(),row.workspace(),row.snapshot(),null)
                 :learningJournal.read(row.owner(),row.workspace(),roleContext.learningContextId());
             var learner=new ArrayList<Map<String,Object>>();
@@ -255,9 +297,9 @@ public final class TutorService {
                 if(code && compiler!=null) addCompileObservation(row,submitted,details);
                 learner.add(details);
             }
-            var recent=roleContext!=null?List.<String>of():recentQuestions(row);
+            var recent=roleContext!=null || row.focus()!=null && !row.focus().includeHistory()?List.<String>of():recentQuestions(row);
             var prompt=new Prompt(row.id(),row.question(),row.hintLevel(),recent,learner,evidence,TutorAnswerProvider.Purpose.valueOf(turn.role()),
-                roleContext==null?List.of():roleContext.incoming());
+                roleContext==null?List.of():roleContext.incoming(),task);
             if(roleContext!=null) journal.commitPrepared(row.id(),prompt,row.mode()==Mode.MODEL && !evidence.isEmpty()
                 ?new String(provider.body(prompt),java.nio.charset.StandardCharsets.UTF_8):null);
             return prompt;
@@ -278,18 +320,23 @@ public final class TutorService {
         details.put("compileObservation",Map.of("mode","COMPILE_ONLY","jobId",result.jobId(),"sourceHash",result.sourceHash(),
             "status",result.status(),"diagnostics",diagnostics,"diagnosticCount",result.diagnostics().size()));
     }
-    private record EarlierQuestion(UUID snapshot,String question) {}
+    private record EarlierQuestion(UUID snapshot,String question,ClassroomTools.Focus focus,String mode) {}
     private List<String> recentQuestions(Stored row) {
         var current=workspaces.readContext(row.owner(),row.workspace(),row.snapshot());
         var allowed=new HashSet<>(current.references());
         var candidates=jdbc.query("""
-            SELECT r.question,rt.snapshot_id FROM tutor_request r JOIN tutor_request_runtime rt ON rt.request_id=r.id
-            WHERE r.conversation_id=? AND r.id<>? AND r.status='COMPLETED' AND NOT EXISTS
+            SELECT r.question,rt.snapshot_id,rt.classroom_context,rt.mode FROM tutor_request r JOIN tutor_request_runtime rt ON rt.request_id=r.id
+            WHERE r.conversation_id=? AND r.id<>? AND r.status='COMPLETED' AND r.created_at<=? AND NOT EXISTS
             (SELECT 1 FROM study_step_execution s WHERE s.request_id=r.id)
             ORDER BY r.created_at DESC,r.id DESC LIMIT 12
-            """,(rs,n)->new EarlierQuestion(UUID.fromString(rs.getString(2)),rs.getString(1)),row.conversation().toString(),row.id().toString());
+            """,(rs,n)->new EarlierQuestion(UUID.fromString(rs.getString(2)),rs.getString(1),
+                decode(rs.getString(3),ClassroomTools.Focus.class),rs.getString(4)),row.conversation().toString(),row.id().toString(),Timestamp.from(row.createdAt()));
         var recent=new ArrayList<String>();
         for(var previous:candidates) {
+            if(row.mode()==Mode.MODEL && !"MODEL".equals(previous.mode())) continue;
+            if(previous.focus()!=null && (previous.focus().intent()!=ClassroomTools.Intent.GUIDE ||
+                !previous.focus().includeHistory() || row.focus()==null || !previous.focus().conceptId().equals(row.focus().conceptId()))) continue;
+            if(row.focus()!=null && previous.focus()==null) continue;
             if(!previous.snapshot().equals(row.snapshot())) {
                 try {
                     var origin=workspaces.readContext(row.owner(),row.workspace(),previous.snapshot());
@@ -343,14 +390,18 @@ public final class TutorService {
                 terminal(raw(row.owner(),row.id()),"FAILED","TUTOR_CONTEXT_CHANGED");return;
             }
             validateAnswer(row,answer);
+            if(answer.proposal()!=null && (row.focus()==null || !row.focus().conceptId().equals(answer.proposal().conceptId())
+                || row.focus().intent()!=answer.proposal().intent() || row.focus().intent()==ClassroomTools.Intent.GUIDE
+                || (row.mode()==Mode.MODEL)==(answer.proposal().origin()==ClassroomTools.Origin.COURSE)))
+                throw new TutorAnswerProvider.Failure("TUTOR_TOOL_RESULT_INVALID",answer.usage());
             if(row.mode()==Mode.MODEL && row.dispatched()==null) throw DomainException.conflict("A model answer requires an admitted provider dispatch");
             List<EvidenceView> cited=row.evidence().stream().filter(e->answer.citedChunkIds().contains(e.chunkId())).toList();
-            var rules=row.mode()==Mode.MODEL?provider.courseRules(row.evidence()):List.<HttpTutorModelProvider.CourseRule>of();
+            var rules=row.mode()==Mode.MODEL && answer.proposal()==null?provider.courseRules(row.evidence()):List.<HttpTutorModelProvider.CourseRule>of();
             var anchors=rules.stream().map(HttpTutorModelProvider.CourseRule::chunkId).collect(java.util.stream.Collectors.toSet());
             var displayedEvidence=row.evidence().stream().filter(card->answer.citedChunkIds().contains(card.chunkId()) || anchors.contains(card.chunkId())).toList();
             String limitation=row.mode()==Mode.MODEL?provider.learnerNote(rules,answer.limitations()):"本地证据整理，未调用语言模型；词项相关性不能代替完整事实核验。 "+answer.limitations();
             UUID message=UUID.randomUUID();
-            jdbc.update("INSERT INTO tutor_message(id,request_id,answer,limitations,suggestions,review_edits,created_at) VALUES(?,?,?,?,'[]',?,?)",message.toString(),row.id().toString(),answer.text(),limitation,answer.reviewEdits().isEmpty()?null:json.write(answer.reviewEdits()),Timestamp.from(clock.instant()));
+            jdbc.update("INSERT INTO tutor_message(id,request_id,answer,limitations,suggestions,review_edits,created_at,classroom_proposal) VALUES(?,?,?,?,'[]',?,?,?)",message.toString(),row.id().toString(),answer.text(),limitation,answer.reviewEdits().isEmpty()?null:json.write(answer.reviewEdits()),Timestamp.from(clock.instant()),answer.proposal()==null?null:json.write(answer.proposal()));
             for(EvidenceView e:cited) jdbc.update("INSERT INTO message_citation(message_id,release_id,chunk_id,chunk_revision,locator) VALUES(?,?,?,?,?)",message.toString(),row.release().toString(),e.chunkId().toString(),e.revision(),clip(e.sourceSection(),255));
             jdbc.update("UPDATE tutor_request SET status='COMPLETED',error_code=NULL WHERE id=?",row.id().toString());
             jdbc.update("UPDATE tutor_request_runtime SET evidence_refs=?,result_hash=?,lease_until=NULL,completed_at=? WHERE request_id=?",json.write(displayedEvidence),digest,Timestamp.from(clock.instant()),row.id().toString());
@@ -467,7 +518,41 @@ public final class TutorService {
         catch(DomainException failure) { if(!invalidSource(failure)) throw failure;current=false; }
         boolean visible=current && row.status().equals("COMPLETED");
         String limitations=!current?"请求的上下文或证据已撤回、更新或不可用，旧答案已隐藏，请选择新快照重新提问。":row.limitations()==null?pendingLimitation(row):row.limitations();
-        return new TutorResult(row.id(),row.conversation(),row.workspace(),row.snapshot(),row.mode(),row.status(),row.epoch(),row.question(),row.hintLevel(),visible?row.answer():null,visible?row.evidence():List.of(),List.of(),List.of(),limitations,row.error(),current?"CURRENT":"STALE",new UsageView(row.billing(),row.reserved(),row.used()),row.createdAt(),row.completedAt());
+        String answer = visible ? row.answer() : null;
+        // Read-time protection also covers old conversations and the document conversion path.
+        // Keep the provider transcript, metering and the idempotent receipt unchanged.
+        if (visible && row.mode() == Mode.MODEL && limitations.startsWith(HttpTutorModelProvider.REVIEW_HEADING)) {
+            String explanation = UpperBoundGuidance.correction(row.question(), answer);
+            if (explanation != null && provider.courseRules(row.evidence()).stream().anyMatch(rule -> "M03".equals(rule.reviewId()))) {
+                answer = explanation;
+                limitations = "模型原文涉及与 Java 标准类型继承关系冲突的表述，已用课程反例替换。仅检查了数值上界规则。";
+            }
+        }
+        var proposal=visible && java.util.Objects.equals(answer,row.answer())?row.proposal():null;
+        if(visible && row.mode()==Mode.MODEL && row.focus()!=null) {
+            if(proposal!=null && ClassroomTools.internalText(proposal.value())) {
+                proposal=null;
+                answer="建议中包含无关的内部字段，已隐藏。请重新描述要求或使用本地规则。";
+            } else if(proposal!=null && proposal.intent()==ClassroomTools.Intent.REVIEW_JAVA
+                && row.focus().editor()!=null && UpperBoundGuidance.integerWriteIn(
+                    row.focus().editor().before()+row.focus().editor().selection()+row.focus().editor().after())) {
+                // Check the submitted edit, not just the student's question. Protect older replies
+                // and document conversion too, preserving the exact billed provider transcript.
+                answer="课程规则复核了上界列表的整数写入。请对照下方反例检查实际变量的声明。";
+                proposal=new ClassroomTools.Proposal(proposal.conceptId(),proposal.intent(),
+                    UpperBoundGuidance.verifiedExample(), "数值上界规则 · 本地课程反例已替换模型草稿", ClassroomTools.Origin.COURSE);
+                limitations="仅核对数值上界的写入规则。没有编译或运行原稿。";
+            } else if(row.focus().intent()==ClassroomTools.Intent.GUIDE && row.hintLevel()>=2
+                && UpperBoundGuidance.numericWrite(row.question())) {
+                answer=UpperBoundGuidance.verifiedExample();
+                limitations="数值上界写入已用课程反例替换模型解释。示例未在本次会话中执行。";
+            } else if(ClassroomTools.internalText(answer)
+                || proposal!=null && proposal.intent()==ClassroomTools.Intent.WRITE_JAVA
+                    && (answer.contains("class Main") || answer.strip().equals(proposal.value().strip()))) {
+                answer=ClassroomTools.explainFallback(row.focus().intent());
+            }
+        }
+        return new TutorResult(row.id(),row.conversation(),row.workspace(),row.snapshot(),row.mode(),row.status(),row.epoch(),row.question(),row.hintLevel(),answer,visible?row.evidence():List.of(),List.of(),List.of(),limitations,row.error(),current?"CURRENT":"STALE",new UsageView(row.billing(),row.reserved(),row.used()),row.createdAt(),row.completedAt(),proposal);
     }
     private static String pendingLimitation(Stored row) {
         if(row.billing().equals("UNKNOWN")) return "外部请求的实际消耗尚未确认，预留额度仍保留；系统不会自动重复调用供应商。";
@@ -485,12 +570,14 @@ public final class TutorService {
     }
     private Stored requestRow(ResultSet rs,int index) throws SQLException {
         Long used=rs.getObject("used_tokens")==null?null:rs.getLong("used_tokens");
-        return new Stored(UUID.fromString(rs.getString("id")),UUID.fromString(rs.getString("user_id")),UUID.fromString(rs.getString("workspace_id")),UUID.fromString(rs.getString("release_id")),UUID.fromString(rs.getString("conversation_id")),UUID.fromString(rs.getString("snapshot_id")),Mode.valueOf(rs.getString("mode")),rs.getString("question"),rs.getInt("hint_level"),uuid(rs.getString("attempt_id")),rs.getString("status"),rs.getLong("request_epoch"),uuid(rs.getString("lease_token")),instant(rs,"lease_until"),instant(rs,"deadline_at"),rs.getInt("attempt_count"),rs.getString("context_hash"),List.of(json.read(rs.getString("evidence_refs"),EvidenceView[].class)),rs.getString("provider_fingerprint"),rs.getLong("reserved_tokens"),used,rs.getString("billing_state"),rs.getDate("budget_date").toLocalDate(),instant(rs,"dispatched_at"),rs.getString("result_hash"),rs.getString("error_code"),rs.getString("answer"),rs.getString("limitations"),instant(rs,"created_at"),instant(rs,"completed_at"));
+        return new Stored(UUID.fromString(rs.getString("id")),UUID.fromString(rs.getString("user_id")),UUID.fromString(rs.getString("workspace_id")),UUID.fromString(rs.getString("release_id")),UUID.fromString(rs.getString("conversation_id")),UUID.fromString(rs.getString("snapshot_id")),Mode.valueOf(rs.getString("mode")),rs.getString("question"),rs.getInt("hint_level"),uuid(rs.getString("attempt_id")),rs.getString("status"),rs.getLong("request_epoch"),uuid(rs.getString("lease_token")),instant(rs,"lease_until"),instant(rs,"deadline_at"),rs.getInt("attempt_count"),rs.getString("context_hash"),List.of(json.read(rs.getString("evidence_refs"),EvidenceView[].class)),rs.getString("provider_fingerprint"),rs.getLong("reserved_tokens"),used,rs.getString("billing_state"),rs.getDate("budget_date").toLocalDate(),instant(rs,"dispatched_at"),rs.getString("result_hash"),rs.getString("error_code"),rs.getString("answer"),rs.getString("limitations"),instant(rs,"created_at"),instant(rs,"completed_at"),
+            decode(rs.getString("classroom_context"),ClassroomTools.Focus.class),decode(rs.getString("classroom_proposal"),ClassroomTools.Proposal.class));
     }
+    private <T> T decode(String raw,Class<T> type) { return raw==null?null:json.read(raw,type); }
     private static Instant instant(ResultSet rs,String column) throws SQLException { Timestamp value=rs.getTimestamp(column);return value==null?null:value.toInstant(); }
     private static UUID uuid(String value) { return value==null?null:UUID.fromString(value); }
     private static String string(UUID value) { return value==null?null:value.toString(); }
-    private static String clip(String value,int limit) { return value.length()<=limit?value:value.substring(0,limit); }
+    private static String clip(String value,int limit) { return value.length()<=limit?value:value.substring(0,Character.isHighSurrogate(value.charAt(limit-1))?limit-1:limit); }
     private static void page(int limit) { if(limit<1 || limit>100) throw DomainException.invalid("Page size must be 1..100"); }
     private static boolean invalidSource(DomainException error) { return Set.of(400,404,409).contains(error.status()); }
 }

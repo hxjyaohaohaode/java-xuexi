@@ -50,7 +50,13 @@ describe('safe source preview', () => {
       />,
     );
     // Both the spatial slide and its full-text reading view keep code as literal text.
-    expect(screen.getAllByText(payload).every((element) => element.tagName === 'CODE')).toBe(true);
+    const snippets = screen.getAllByRole('code');
+    expect(snippets).toHaveLength(2);
+    for (const snippet of snippets) {
+      expect(snippet.tagName).toBe('CODE');
+      expect(snippet.textContent).toBe(payload);
+      expect(snippet.querySelector('.syn-keyword')).toHaveTextContent('extends');
+    }
     expect(screen.getByText('Explain the bound')).toBeInTheDocument();
   });
 });

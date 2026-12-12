@@ -94,12 +94,14 @@ export async function verifyPersonalCourseware(browser, base, monitor, screensho
     assert.equal(baseline.strategy, 'FOUNDATION');
     assert.deepEqual(titles(baseline), titles(same));
     const marker = '课堂隐私校验词' + Date.now();
+    await b.page.locator('.nav-advanced > summary').click();
     await b.page.locator('.sidebar a[href="#memory"]').click();
     await b.page
       .getByLabel('你希望工作空间记住什么？')
       .fill('学习泛型时我希望先看代码，再自己判断。' + marker);
     await b.page.getByRole('button', { name: '保存到工作空间', exact: true }).click();
     await b.page.getByText('笔记已保存，可在后续上下文中使用。', { exact: true }).waitFor();
+    await b.page.locator('.nav-advanced > summary').click();
     await b.page.locator('.sidebar a[href="#learn"]').click();
     const [updated] = await Promise.all([
       b.page.waitForResponse((r) => r.url() === b.endpoint && r.request().method() === 'POST'),

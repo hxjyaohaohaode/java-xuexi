@@ -1,0 +1,373 @@
+/* Source and output use different surfaces. Keep token colours independent of the page theme. */
+.syn-keyword {
+  color: #f6a7c5;
+}
+.syn-operator {
+  color: #b6b1ff;
+}
+.syn-type {
+  color: #72e2ce;
+}
+.syn-string {
+  color: #bedf91;
+}
+.syn-number {
+  color: #ffc381;
+}
+.syn-call {
+  color: #94c8ff;
+}
+.syn-comment {
+  color: #9cabbc;
+}
+.source-block,
+.editor-frame {
+  --syntax-ink: #e2ecf4;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--code);
+  color: var(--syntax-ink);
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate;
+  letter-spacing: normal;
+  text-align: left;
+}
+.source-block {
+  margin-block: 12px;
+  white-space: normal;
+  container-type: inline-size;
+}
+.source-actions,
+.source-actions > span,
+.source-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.source-actions {
+  min-height: 39px;
+  border-bottom: 1px solid #fff1;
+  background: #ffffff06;
+  padding: 4px 6px 4px 14px;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.source-actions > span {
+  font: 12px var(--mono);
+  color: #bfd1df;
+  margin-right: auto;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.source-actions > span svg {
+  color: #72e2ce;
+}
+.source-block .source-actions button {
+  padding: 5px 8px;
+  font-size: 12px;
+  background: transparent;
+  color: #bed0df;
+  line-height: 1.45;
+  border: none;
+  min-height: 31px;
+  box-shadow: none;
+  border-radius: 6px;
+  white-space: normal;
+}
+.source-block .source-actions button:is(:hover, [aria-pressed='true']) {
+  background: #ffffff15;
+  color: #93edd5;
+}
+.source-block .source-actions button:focus-visible {
+  outline-color: #75eacf;
+  outline-offset: -2px;
+}
+.source-block .source-actions button span {
+  color: inherit;
+}
+.source-block .source-actions button svg {
+  flex: none;
+}
+.source-block .source-actions button:active {
+  transform: scale(0.94);
+}
+.source-block.source-block pre[tabindex] {
+  font: 400 var(--code-font-size)/1.75 var(--mono);
+  font-variant-ligatures: none;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+  overflow: auto;
+  tab-size: 4;
+  max-width: 100%;
+  max-height: min(56dvh, 520px);
+  min-height: 0;
+  color: inherit;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  margin: 0;
+  border-radius: 0;
+  padding: 13px 16px 16px;
+  outline-offset: -3px;
+  scrollbar-color: #71899c transparent;
+}
+.source-block.source-block[data-wrap='true'] pre[tabindex] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.source-block.source-block pre code,
+.auth-code pre code {
+  font: inherit;
+  color: inherit;
+  white-space: inherit;
+  background: none;
+  word-break: inherit;
+  overflow-wrap: inherit;
+  padding: 0;
+}
+.source-block pre mark {
+  background: #133f3f;
+  color: #edfdfa;
+  box-shadow: 0 0 0 2px #4fceb3;
+  border-radius: 2px;
+}
+.source-block pre mark .syn-comment {
+  color: #c7d5e2;
+}
+@container (max-width:380px) {
+  .source-block.source-block pre[tabindex] {
+    padding: 12px;
+    font-size: max(13px, calc(var(--code-font-size) - 1px));
+  }
+}
+/* Align both layers exactly, including on native resize, scroll, Tab and trailing newlines. */
+.editor-frame {
+  --gutter: 4.4ch;
+  position: relative;
+  padding-inline-start: var(--gutter);
+  background: var(--code);
+  font: 400 var(--code-font-size)/1.65 var(--mono);
+  font-variant-ligatures: none;
+  cursor: text;
+  box-shadow: inset 0 0 0 1px #ffffff0b;
+  transition: box-shadow 0.18s;
+}
+.editor-frame[data-wide='true'] {
+  --gutter: 5.4ch;
+}
+.editor-frame:focus-within {
+  box-shadow:
+    0 0 0 2px var(--focus-ring),
+    0 0 0 5px var(--accent-soft);
+}
+.editor-frame[data-plain='false']:focus-within::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  top: 14px;
+  left: 0;
+  right: 0;
+  height: 1lh;
+  transform: translateY(calc(var(--caret-row, 0) * 1lh + var(--gutter-y, 0px)));
+  background: #84d6ed10;
+  box-shadow: inset 3px 0 #77dec8;
+}
+.editor-frame .line-numbers {
+  position: absolute;
+  left: 0;
+  top: 0;
+  text-align: right;
+  white-space: pre;
+  width: var(--gutter);
+  padding: 14px 0.9ch 14px 0;
+  transform: translateY(var(--gutter-y));
+  border-right: 1px solid #ffffff16;
+  color: #91a7bb;
+  user-select: none;
+  pointer-events: none;
+}
+.editor-frame .editor-mirror,
+.field > .editor-frame textarea.code-editor,
+.classroom .compile-panel .editor-frame textarea.code-editor {
+  display: block;
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  word-spacing: normal;
+  font-variant-ligatures: none;
+  tab-size: 4;
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-transform: none;
+  text-indent: 0;
+  text-align: left;
+  direction: ltr;
+  padding: 14px;
+  box-sizing: border-box;
+  background: none;
+  transition: none;
+  color: var(--syntax-ink);
+}
+.editor-frame .editor-mirror {
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  scroll-behavior: auto;
+}
+.field > .editor-frame textarea.code-editor,
+.classroom .compile-panel .editor-frame textarea.code-editor {
+  position: relative;
+  z-index: 1;
+  resize: vertical;
+  overflow: auto;
+  caret-color: #92f6d9;
+  -webkit-text-fill-color: var(--edit-text, transparent);
+  scrollbar-color: #597285 var(--code);
+  opacity: 1;
+}
+.editor-frame textarea.code-editor::selection {
+  background: #69a3ec59;
+}
+.editor-frame[data-plain='true'] {
+  --edit-text: currentColor;
+}
+.editor-frame[data-plain='true'] .editor-mirror {
+  visibility: hidden;
+}
+.field > .editor-frame textarea.code-editor:disabled {
+  cursor: wait;
+}
+.compiler-output {
+  border-left: 3px solid #30c29f;
+}
+.mentor-answer.preserve-text {
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.mentor-answer.preserve-text > :is(h4, p, ol, ul) {
+  margin: 10px 0;
+  color: var(--ink);
+  line-height: inherit;
+  white-space: pre-wrap;
+  font-size: inherit;
+}
+.mentor-answer.preserve-text > :is(ol, ul) {
+  padding-inline-start: 1.5em;
+  display: grid;
+  gap: 7px;
+}
+.mentor-answer li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+.mentor-answer :is(p, li, h4) code {
+  font: 0.94em var(--mono);
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.1em 0.32em;
+  border-radius: 4px;
+}
+.mentor-answer .ask-why {
+  font-size: 13px;
+  margin-top: -8px;
+  padding: 4px;
+  min-height: 33px;
+}
+.mentor-stats {
+  margin: 0;
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 12px;
+}
+.mentor-stats > span {
+  white-space: nowrap;
+}
+.mentor-stats b {
+  font: 600 22px/1.5 var(--mono);
+  color: var(--accent);
+}
+.answer-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 14px;
+}
+.examined-source {
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+}
+@media (forced-colors: active) {
+  .editor-frame .editor-mirror,
+  .editor-frame[data-plain='false']:focus-within::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    top: 14px;
+    left: 0;
+    right: 0;
+    height: 1lh;
+    transform: translateY(calc(var(--caret-row, 0) * 1lh + var(--gutter-y, 0px)));
+    background: #84d6ed10;
+    box-shadow: inset 3px 0 #77dec8;
+  }
+  .editor-frame .line-numbers {
+    display: none;
+  }
+  .field > .editor-frame textarea.code-editor,
+  .classroom .compile-panel .editor-frame textarea.code-editor {
+    -webkit-text-fill-color: CanvasText;
+    outline: 1px solid CanvasText;
+    caret-color: CanvasText;
+  }
+  .editor-frame {
+    padding: 0;
+  }
+}
+
+.mentor-answer .answer-original summary {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 5px 0;
+}
+.answer-original p {
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mentor-answer .evidence-origin {
+  display: inline-flex;
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 8%, var(--surface));
+  font-size: 12px;
+  line-height: 1.6;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+.mentor-answer > ol > li:only-child {
+  font-weight: 600;
+}
+.conversation-turn {
+  scroll-margin-block: 72px;
+}

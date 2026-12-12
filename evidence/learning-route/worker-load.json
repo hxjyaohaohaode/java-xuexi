@@ -1,0 +1,49 @@
+{
+  "result": "FAIL",
+  "cases": [
+    {
+      "language": "JAVA",
+      "mode": "COMPILE_AND_RUN",
+      "toolchain": "javac 17.0.21.1",
+      "debriefPhase": "RUN",
+      "status": "SUCCEEDED"
+    }
+  ],
+  "jarSha256": "a5bca8a7ebd5fbc4fae79c3f78577b6a6b7d13898d7841688627929a51d65483",
+  "failedCheck": "Java raw warning sample did not complete within the original time budget",
+  "outcome": "TIMED_OUT",
+  "retest": {
+    "result": "PASS",
+    "cases": [
+      {
+        "language": "JAVA",
+        "mode": "COMPILE_AND_RUN",
+        "toolchain": "javac 17.0.21.1",
+        "debriefPhase": "RUN",
+        "status": "SUCCEEDED"
+      },
+      {
+        "language": "JAVA",
+        "mode": "COMPILE_AND_RUN",
+        "toolchain": "javac 17.0.21.1",
+        "debriefPhase": "TYPE_WARNING",
+        "status": "SUCCEEDED"
+      },
+      {
+        "language": "PYTHON",
+        "mode": "COMPILE_AND_RUN",
+        "toolchain": "Python 3.10.12",
+        "debriefPhase": "RUN",
+        "status": "SUCCEEDED"
+      }
+    ],
+    "comparedRealJavaRuns": true,
+    "restoredDraftAndOutput": true,
+    "openedTutorDraftFromReceipt": true,
+    "interestPredictionExperiment": {
+      "first": "COMPILE_ERROR",
+      "corrected": "SUCCEEDED",
+      "retainedBothDrafts": true
+    }
+  }
+}

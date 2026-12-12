@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "beforeSHA256": "72b3e2c9eab204b373919acf624f9ba9b10109b29534a7623abfd1f63ab78329",
+  "afterSHA256": "cc0aec20c4a801489a7326a62597a96f1e9c2119f0c547cf31aadbdee9de80ae",
+  "before": {
+    "chapters": 16,
+    "revision": 1
+  },
+  "after": {
+    "originalAccount": true,
+    "sameEdition": true,
+    "samePlan": true,
+    "routeRevision": 1
+  },
+  "restart": {
+    "originalPlan": true,
+    "exactBookmark": true
+  }
+}

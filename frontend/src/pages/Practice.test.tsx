@@ -92,6 +92,7 @@ it('renders the published SINGLE kind as radio and sends one CHOICE option id', 
     ),
   );
   await screen.findByRole('heading', { name: '服务端反馈' });
+  expect(screen.getByText('回看 · 可具体化类型与数组')).toBeInTheDocument();
 });
 
 it('sends the exact bounded TEXT input to the server and keeps it after a failed request', async () => {

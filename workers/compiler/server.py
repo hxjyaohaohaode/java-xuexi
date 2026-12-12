@@ -105,7 +105,8 @@ def sandbox_command(name: str, directory: Path) -> list[str]:
 
 
 def docker_command(name: str, directory: Path, files: list[str]) -> list[str]:
-    return sandbox_command(name, directory) + ["javac", "-J-Xmx96m", "-J-XX:ActiveProcessorCount=1", "-J-Duser.language=en",
+    return sandbox_command(name, directory) + ["javac", "-J-Xmx96m", "-J-XX:ActiveProcessorCount=1", "-J-XX:TieredStopAtLevel=1",
+                                              "-J-XX:+UseSerialGC", "-J-Duser.language=en",
             "-J-Duser.country=US", "-J-Dfile.encoding=UTF-8", "--release", "17", "-encoding", "UTF-8", "-proc:none",
             "-Xlint:all", "-Werror", "-XDrawDiagnostics", "-Xmaxerrs", "50", "-Xmaxwarns", "50", "-implicit:none",
             "-sourcepath", "/input", "-classpath", "/input/empty", "-d", "/tmp", *["/input/" + name for name in files]]

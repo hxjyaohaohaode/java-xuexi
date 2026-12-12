@@ -68,7 +68,7 @@ it('keeps the draft on a failed generation, counts Unicode characters, and clear
     2,
     '/workspaces/workspace-1/courseware/concept-1',
     'POST',
-    { approach: 'AUTO', brief: generated.brief },
+    { approach: 'AUTO', brief: generated.brief, continuePlanId: expect.any(String) },
     { idempotent: true },
   );
   expect(document.activeElement).toBe(screen.getByRole('button', { name: '调整兴趣与要求' }));
@@ -78,7 +78,7 @@ it('keeps the draft on a failed generation, counts Unicode characters, and clear
   expect(post).toHaveBeenLastCalledWith(
     '/workspaces/workspace-1/courseware/concept-1',
     'POST',
-    { approach: 'AUTO', brief: { interest: '', requirements: '' } },
+    { approach: 'AUTO', brief: { interest: '', requirements: '' }, continuePlanId: generated.id },
     { idempotent: true },
   );
 });

@@ -108,7 +108,7 @@ export async function runWorkbenchJourney(d, check) {
       '#home',
       'A new identity must not inherit a previous private selection',
     );
-    await d.heading('把好奇，变成真正的理解。');
+    await d.heading('今天想学什么？');
     await d.click('button', /进入课堂/, '.home-continuation');
     await d.heading('泛型与类型安全');
   };
@@ -125,7 +125,7 @@ export async function runWorkbenchJourney(d, check) {
     await d.click('link', '内容工作台');
     await d.click('tab', tab);
   };
-  const selectedWorkspace = async () => d.readJson(`/workspaces/${await d.value('当前工作空间')}`);
+  const selectedWorkspace = async () => d.readJson(`/workspaces/${await d.value('当前学习档案')}`);
   const saveKnowledge = async (conceptId, title, body, captureId) => {
     await d.select('所属概念', conceptId);
     await d.fill('知识卡标题', title);
@@ -404,7 +404,7 @@ export async function runWorkbenchJourney(d, check) {
         '.scene-read .evidence-card',
       );
       await d.click('button', '记录已读');
-      await d.text('服务端已记录本次阅读。');
+      await d.text('已读完本节。');
       await d.click('link', '题库与作答记录');
       await d.click('button', new RegExp(escape(names.question)), '.practice-list');
       await d.fill('写下你的文本答案', 'Integer');

@@ -35,7 +35,15 @@ public final class TutorController {
     public TutorService.TutorResult request(Principal principal,@RequestBody JsonNode input,@RequestHeader("Idempotency-Key") String key) {
         schemas.validate("TutorInput",input);
         UUID attempt=input.hasNonNull("attemptId")?UUID.fromString(input.path("attemptId").asText()):null;
-        return tutors.submit(owner(principal),new TutorService.TutorInput(UUID.fromString(input.path("conversationId").asText()),UUID.fromString(input.path("snapshotId").asText()),TutorService.Mode.valueOf(input.path("mode").asText()),input.path("question").asText(),input.path("hintLevel").asInt(),attempt),key);
+        ClassroomTools.Focus focus=null;
+        if(input.has("focus")) {
+            var f=input.path("focus");
+            var e=f.path("editor");
+            focus=new ClassroomTools.Focus(UUID.fromString(f.path("conceptId").asText()),f.path("scene").asText(),
+                ClassroomTools.Intent.valueOf(f.path("intent").asText()),f.path("includeHistory").asBoolean(),
+                e.isObject()?new ClassroomTools.Editor(e.path("before").asText(),e.path("selection").asText(),e.path("after").asText()):null);
+        }
+        return tutors.submit(owner(principal),new TutorService.TutorInput(UUID.fromString(input.path("conversationId").asText()),UUID.fromString(input.path("snapshotId").asText()),TutorService.Mode.valueOf(input.path("mode").asText()),input.path("question").asText(),input.path("hintLevel").asInt(),attempt,focus),key);
     }
     @GetMapping("/requests/{id}") public TutorService.TutorResult get(Principal principal,@PathVariable UUID id) { return tutors.get(owner(principal),id); }
     @PostMapping("/requests/{id}/cancel")

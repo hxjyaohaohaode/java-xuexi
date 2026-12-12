@@ -536,7 +536,7 @@ try {
     await page.getByRole('button', { name: '注册并进入', exact: true }).click();
     await page.getByLabel('工作空间名称', { exact: true }).fill('浏览器验收 A');
     await page.getByRole('button', { name: '创建工作空间', exact: true }).click();
-    await page.getByRole('heading', { name: '把好奇，变成真正的理解。', exact: true }).waitFor();
+    await page.getByRole('heading', { name: '今天想学什么？', exact: true }).waitFor();
     await page
       .getByRole('region', { name: '继续学习', exact: true })
       .getByRole('button', { name: /进入课堂/ })
@@ -548,7 +548,7 @@ try {
     assert.equal(capabilities.status(), 200);
     assert.ok((await capabilities.json()).enabled.includes('EXERCISE_HINTS'));
     await page.getByRole('button', { name: '记录已读', exact: true }).click();
-    await page.getByText('服务端已记录本次阅读。', { exact: true }).waitFor();
+    await page.getByText('已读完本节。', { exact: true }).waitFor();
     await capturePage(page, '01-learning-desktop.png');
   });
   await check(
@@ -823,7 +823,8 @@ try {
     },
   );
   await check('workspace switch has isolated artifacts, attempts and drafts', async () => {
-    await page.getByRole('button', { name: '新建工作空间', exact: true }).click();
+    await page.locator('.profile-menu > summary').click();
+    await page.getByRole('button', { name: '添加学习档案', exact: true }).click();
     await page.getByLabel('工作空间名称', { exact: true }).fill('浏览器验收 B');
     await page.getByRole('button', { name: '创建工作空间', exact: true }).click();
     await until(
@@ -833,9 +834,11 @@ try {
     await page.getByRole('heading', { name: '作品不在当前工作空间', exact: true }).waitFor();
     assert.equal(await page.locator('.editor-heading').count(), 0);
     await navigateTo('题库与作答记录');
-    await page
-      .getByText('尚未收到作答记录。完成一题后，反馈与错题集入口会出现在这里。', { exact: true })
-      .waitFor();
+    const history = page.getByRole('region', { name: '作答记录' });
+    await history.and(page.locator('[aria-busy="false"]')).waitFor();
+    assert.equal(await history.locator('.history-row').count(), 0);
+    assert.equal(await history.getByRole('alert').count(), 0);
+    await page.locator('.profile-menu > summary').click();
     await page.locator('#workspace-select').selectOption(workspaceA);
     await until(
       async () => (await page.locator('.history-row').count()) >= 2,
@@ -913,7 +916,9 @@ try {
       await page
         .getByRole('button', { name: '保存为学习文档', exact: true })
         .waitFor({ timeout: 35000 });
-      assert.ok(await page.getByText('本地证据整理', { exact: true }).isVisible());
+      assert.ok(
+        await page.locator('.answer-identity').filter({ hasText: '课程讲解' }).first().isVisible(),
+      );
       await page.getByRole('button', { name: '保存为学习文档', exact: true }).click();
       await page.locator('.editor-heading').waitFor();
       await page.locator('.source-manifest').waitFor();

@@ -10,6 +10,7 @@ import {
   RotateCcw,
   X,
 } from 'lucide-react';
+import { lessonText } from '../lessonText';
 import { api } from '../api';
 import { useMutation, useUnsavedChanges } from '../hooks';
 import type { PersonalCourseware } from '../types';
@@ -78,7 +79,13 @@ export function LessonOutline({
               </span>
               <div className="outline-copy">
                 <strong>{scene.title}</strong>
-                <p>{scene.prompt || scene.body.slice(0, 100)}</p>
+                <p>
+                  {scene.prompt ||
+                    lessonText({ releaseId: plan.releaseId, excerpt: scene.body }).body.slice(
+                      0,
+                      100,
+                    )}
+                </p>
               </div>
               <div className="outline-actions">
                 <button

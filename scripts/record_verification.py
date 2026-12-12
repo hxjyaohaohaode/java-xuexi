@@ -13,6 +13,8 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import platform
+import shutil
 import subprocess
 import unittest
 import xml.etree.ElementTree as ET
@@ -215,7 +217,7 @@ def main():
         'scope':'Integrated classroom verification including the packaged browser journey; isolated code execution is separately verified in CI',
         'recordedAt':dt.datetime.now(dt.timezone.utc).isoformat(),
         'baselineCommit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
-        'environment':{'os':'Linux', 'maven':subprocess.check_output(['mvn','--version'],text=True).splitlines()[0],
+        'environment':{'os':platform.system(), 'maven':subprocess.check_output([shutil.which('mvn') or 'mvn','--version'],text=True).splitlines()[0],
                        'jdk':subprocess.check_output(['javac','-version'],text=True).strip(),'compilerRelease':17,
                        'springBoot':pom.find('m:parent/m:version',ns).text,'mysql':mysql['engine'],
                        'node':subprocess.check_output(['node','--version'],text=True).strip(),
@@ -322,9 +324,9 @@ python scripts/record_verification.py --check-snapshot
 
 真实供应商模型的教学效果、费用账单、通用任意工具调度、隔离编译服务的生产部署、生成式图像/音频/视频、全课程人工审核、生产负载与备份恢复、正式答辩和个人贡献均不在本轮PASS范围内。Docker 上的 Java/Python 运行和浏览器提交结果由 GitHub Actions 独立记录。逐模块剩余事项及代码入口见 [接手指南](../docs/02-modules.md)。最终40项课程验收保持独立，不因自动测试通过而自动升级。
 
-旧基线报告和重复字段字典已清理；历史保留在Git。V001–V019为合法升级链，由 `database/migrations.lock.json`锁定，不能为清理旧版本而删除。
+V001–V021 为增量升级链，迁移文件由 `database/migrations.lock.json` 锁定。本节导师功能与验证见[课堂工具](../docs/29-classroom-coach.md)。学习路线、旧库升级和本地隔离运行另见[本轮联动验收](learning-route/README.md)。
 '''
-    (ROOT/REVIEW).write_text(review,encoding='utf-8')
+    (ROOT/REVIEW).write_text(review,encoding='utf-8',newline='\n')
     print(json.dumps({'result':'PASS','javaTests':totals['tests'],'frontendTests':unit['numTotalTests'],'sourceFiles':current['fileCount'],'sourceDigest':current['digest']},indent=2))
 
 

@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>TypeForge · 课堂界面对照</title>
+    <style>
+      :root {
+        --bg: #f3f7f6;
+        --paper: #fff;
+        --ink: #172d32;
+        --muted: #506666;
+        --line: #d9e4e1;
+        --accent: #006b5f;
+        --light: #dcf2eb;
+        --border: #c2d4d0;
+        font:
+          15px/1.65 system-ui,
+          "Microsoft YaHei",
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101b1e;
+          --paper: #1a282d;
+          --ink: #e6f1ef;
+          --muted: #afc3c1;
+          --line: #384a4d;
+          --border: #597578;
+          --accent: #7ee4cd;
+          --light: #1f423d;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 1512px;
+        padding: 16px clamp(12px, 3vw, 44px) 56px;
+      }
+      header,
+      nav,
+      .tools,
+      .edition,
+      .brand {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        padding: 0 0 13px;
+      }
+      h1 {
+        display: inline;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+        line-height: 1.4;
+        margin: 0;
+      }
+      .brand img {
+        width: 30px;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 4px;
+      }
+      small,
+      .meta {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      button {
+        min-height: 38px;
+        color: inherit;
+        font: inherit;
+        font-size: 14px;
+        background: transparent;
+        border: 0;
+        padding: 7px 12px;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: background 0.15s;
+      }
+      button:hover {
+        background: var(--light);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      button[aria-pressed="true"] {
+        color: var(--accent);
+        background: var(--light);
+        font-weight: 650;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .tools {
+        justify-content: space-between;
+        margin: 17px 0;
+      }
+      nav {
+        flex: 1 1 900px;
+        gap: 3px;
+      }
+      nav button {
+        padding-inline: 10px;
+      }
+      .edition {
+        flex: none;
+      }
+      @media (min-width: 901px) {
+        .tools {
+          flex-wrap: nowrap;
+        }
+      }
+      figure.compare {
+        position: relative;
+        isolation: isolate;
+        max-width: 100%;
+        margin-inline: auto;
+        gap: 0;
+        overflow: hidden;
+        border-radius: 12px;
+        --pct: 48%;
+      }
+      figure.compare img {
+        grid-area: 1/1;
+        display: block;
+        height: auto;
+        max-width: none;
+        box-shadow: none;
+        pointer-events: none;
+      }
+      figure.compare img + img {
+        clip-path: inset(0 0 0 var(--pct));
+      }
+      figure.compare:after {
+        position: absolute;
+        content: "";
+        top: 0;
+        bottom: 0;
+        margin-left: -1px;
+        width: 2px;
+        left: var(--pct);
+        background: #0caa96;
+        pointer-events: none;
+        z-index: 1;
+      }
+      figure.compare input {
+        margin: 0;
+        inset: 0;
+        position: absolute;
+        box-sizing: border-box;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: ew-resize;
+        z-index: 3;
+        touch-action: pan-y;
+      }
+      figure.compare:focus-within {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+      figure.compare i {
+        position: absolute;
+        left: var(--pct);
+        top: 48%;
+        transform: translate(-50%, -50%);
+        color: #fff;
+        background: #007265;
+        border-radius: 50%;
+        font: 600 20px/34px system-ui;
+        width: 34px;
+        text-align: center;
+        pointer-events: none;
+        z-index: 2;
+        box-shadow: 0 1px 6px #00241f70;
+      }
+      figure.compare strong {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: #102c30e6;
+        font-size: 12px;
+        color: white;
+        padding: 3px 9px;
+        border-radius: 5px;
+        pointer-events: none;
+      }
+      figure.compare strong + strong {
+        left: auto;
+        right: 8px;
+        background: #00685fe6;
+      }
+      figure.phone.compare {
+        max-width: 390px;
+      }
+      @media (max-width: 480px) {
+        figure.phone.both {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+        .edition {
+          width: 100%;
+        }
+        .edition button {
+          flex: 1;
+          padding-inline: 4px;
+        }
+      }
+
+      .edition {
+        background: var(--paper);
+        padding: 4px;
+        gap: 2px;
+        border-radius: 12px;
+      }
+      .edition button[aria-pressed="true"] {
+        color: white;
+        background: #007265;
+      }
+      .explain {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0 0 13px;
+      }
+      #note {
+        margin: 0;
+        font-size: 14px;
+      }
+      #full {
+        font-size: 13px;
+      }
+      figure {
+        margin: 0;
+        display: grid;
+        gap: 12px;
+        justify-content: center;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      figure.both {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        object-position: top;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 8px 28px #163e3109;
+      }
+      figure.phone img {
+        max-width: 390px;
+        margin: auto;
+      }
+      figure.phone {
+        grid-template-columns: minmax(0, 390px);
+      }
+      figure.phone.both {
+        grid-template-columns: repeat(2, minmax(0, 390px));
+      }
+      figure span {
+        display: block;
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      figure a {
+        text-decoration: none;
+      }
+      footer {
+        margin-top: 24px;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+        display: flex;
+        gap: 8px 20px;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      @media (max-width: 800px) {
+        .tools {
+          gap: 14px;
+        }
+        nav {
+          gap: 2px;
+        }
+        button {
+          padding: 7px 10px;
+        }
+        figure.both:not(.phone) {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img alt="" src="../../frontend/public/favicon.svg" />
+        <h1>TypeForge · 课堂界面对照</h1>
+      </div>
+      <span class="meta">本地浏览器实测截图　·　Java 泛型与类型安全</span>
+    </header>
+    <main>
+      <div class="tools">
+        <nav id="scenes" aria-label="选择场景"></nav>
+        <div role="group" class="edition" aria-label="选择版本">
+          <button>旧版</button><button>新版</button><button>并排</button
+          ><button>滑动对照</button>
+        </div>
+      </div>
+      <div class="explain">
+        <p id="note" aria-live="polite"></p>
+        <a id="full" target="_blank" rel="noopener">打开原图 ↗</a>
+      </div>
+      <figure id="screens"></figure>
+    </main>
+    <footer>
+      <span>截图只用于对照。实际操作请启动本地课堂。</span
+      ><a href="references.json">组件演示与源码索引</a
+      ><a href="checks.json">测试结果</a>
+    </footer>
+    <script>
+      const items = [
+        [
+          "首页",
+          "home",
+          "输入学习目标和继续上次课堂放在同一屏。章节列表把代码、练习数和学习状态分开排列。",
+        ],
+        [
+          "课堂",
+          "lesson",
+          "PECS 课堂中的学习活动与导师工具保持同一基线。分段指示条显示当前课件页。",
+        ],
+        [
+          "代码编辑",
+          "code",
+          "同一份 Java 草稿。查看关键字、类型、调用、注释、数字、行号和编辑焦点。",
+        ],
+        [
+          "导师回复",
+          "answer",
+          "同一条 PECS 提问，使用本地课程证据。复制和追问都能直接从代码开始。",
+        ],
+        [
+          "手机首页",
+          "phone-home",
+          "390 像素宽的浏览器视口。输入区和学习路线按阅读顺序排列。",
+        ],
+        [
+          "手机导师",
+          "phone",
+          "手机视口下的同一条回复。代码自动换行，完整内容可在原文中核对。",
+        ],
+        ["登录", "auth", "使用相同的登录入口，比较课程介绍和代码示例。"],
+        [
+          "章节卡片",
+          "gallery",
+          "可切回卡片浏览，选择会保存在当前浏览器。",
+          true,
+        ],
+        ["深色主题", "night", "新版深色主题下的学习首页。", true],
+        [
+          "模型讲解",
+          "model-review",
+          "模型问答会记录课程来源。本题的数值上界示例由课程规则核对，教学示例未在对话中运行。",
+          true,
+        ],
+        [
+          "下一步",
+          "model-next",
+          "新账号还没有判分记录。导师分别展示判分次数与独立答对题组数，并给出可直接进入的活动。",
+          true,
+        ],
+        [
+          "模型补全",
+          "model-code",
+          "本地模型实际返回的补全建议。应用前先预览变动范围。",
+          true,
+        ],
+        [
+          "写完整示例",
+          "model-write",
+          "本地模型生成的文件预览。说明文字未通过格式检查，界面给出了提示。已验证替换与撤销，未自动编译。",
+          true,
+        ],
+        [
+          "审阅代码",
+          "code-review",
+          "审阅以文字和反例说明类型错误。图中反例来自课程校对，编辑器中的原稿保留。",
+          true,
+        ],
+        [
+          "诊断定位",
+          "diagnostic",
+          "真实隔离编译的诊断可选中出错行。代码改动后，旧定位按钮会撤下。",
+          true,
+        ],
+      ];
+      const nav = document.getElementById("scenes"),
+        modes = Array.from(document.querySelectorAll(".edition button")),
+        figure = document.getElementById("screens");
+      let current = 0,
+        mode = 1,
+        position = 48;
+      function readLocation() {
+        const [name, layout] = location.hash.slice(1).split("/");
+        const requested = items.findIndex((item) => item[1] === name);
+        current = requested < 0 ? 0 : requested;
+        mode = ["before", "after", "pair", "slider"].indexOf(layout);
+        if (mode < 0) mode = 1;
+      }
+      function change(scene, view) {
+        if (items[scene][3]) view = 1;
+        const hash =
+          items[scene][1] + "/" + ["before", "after", "pair", "slider"][view];
+        if (location.hash.slice(1) !== hash) location.hash = hash;
+      }
+      window.addEventListener("hashchange", () => {
+        readLocation();
+        show();
+      });
+      readLocation();
+      items.forEach(([label], i) => {
+        const b = document.createElement("button");
+        b.textContent = label;
+        b.onclick = () => change(i, mode);
+        nav.append(b);
+      });
+      modes.forEach((b, index) => (b.onclick = () => change(current, index)));
+      function show() {
+        const [name, file, description, onlyNew] = items[current];
+        if (onlyNew) mode = 1;
+        document.getElementById("note").textContent = description;
+        [...nav.children].forEach((b, i) =>
+          b.setAttribute("aria-pressed", String(i === current)),
+        );
+        modes.forEach((b, i) => {
+          b.disabled = Boolean(onlyNew && i !== 1);
+          b.setAttribute("aria-pressed", String(mode === i));
+        });
+        figure.className =
+          (mode === 2 ? "both " : "") +
+          (file.startsWith("phone") ? "phone" : "");
+        figure.replaceChildren();
+        const full = document.getElementById("full");
+        full.textContent = mode > 1 ? "打开新版原图 ↗" : "打开原图 ↗";
+        if (mode === 3) {
+          document.getElementById("note").textContent =
+            "拖动分界线，或聚焦后按左右方向键。" + description;
+          figure.classList.add("compare");
+          for (const isNew of [false, true]) {
+            const img = document.createElement("img");
+            img.src = (isNew ? "" : "prior-") + file + ".png";
+            img.alt = (isNew ? "新版" : "旧版") + " · " + name;
+            figure.append(img);
+          }
+          for (const text of ["旧版", "新版"]) {
+            const tag = document.createElement("strong");
+            tag.textContent = text;
+            figure.append(tag);
+          }
+          full.href = file + ".png";
+          const grip = document.createElement("i");
+          grip.setAttribute("aria-hidden", "true");
+          grip.textContent = "↔";
+          const control = document.createElement("input");
+          control.type = "range";
+          control.min = "0";
+          control.max = "100";
+          control.value = String(position);
+          control.setAttribute("aria-label", "左右移动新旧版的分界线");
+          control.oninput = () => {
+            position = Number(control.value);
+            figure.style.setProperty("--pct", position + "%");
+            control.setAttribute(
+              "aria-valuetext",
+              "旧版 " + position + "%，新版 " + (100 - position) + "%",
+            );
+          };
+          control.oninput();
+          figure.append(grip, control);
+          return;
+        }
+
+        for (const version of mode === 2 ? [0, 1] : [mode]) {
+          const link = document.createElement("a"),
+            img = document.createElement("img"),
+            tag = document.createElement("span");
+          const source = (version ? "" : "prior-") + file + ".png";
+          link.href = source;
+          link.target = "_blank";
+          link.rel = "noopener";
+          tag.textContent = (version ? "新版" : "旧版") + " · " + name;
+          img.alt = tag.textContent;
+          img.src = source;
+          link.append(tag, img);
+          figure.append(link);
+          document.getElementById("full").href = source;
+        }
+      }
+      show();
+    </script>
+  </body>
+</html>

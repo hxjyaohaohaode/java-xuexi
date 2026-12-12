@@ -1,0 +1,20 @@
+{
+  "status": "COMPLETED",
+  "mode": "MODEL",
+  "requestedHintLevel": 3,
+  "sourceState": "CURRENT",
+  "evidence": 3,
+  "usage": {
+    "billingState": "SETTLED",
+    "reservedTokens": 0,
+    "usedTokens": 2786
+  },
+  "code": null,
+  "answerCharacters": 280,
+  "model": "Qwen3-0.6B-Q8_0",
+  "jarSha256": "a5bca8a7ebd5fbc4fae79c3f78577b6a6b7d13898d7841688627929a51d65483",
+  "question": "PECS 中为什么 List<? extends Number> 可以读出 Number，却不能安全写入 Integer？给一个编译反例。",
+  "scope": "Single synthetic learner, G12, Chromium in isolated container. Delivery, evidence and accounting only.",
+  "assessment": "INCORRECT_SUBTYPE_CLAIM",
+  "correctRule": "Integer 是 Number 的子类。上界通配符可能引用 Double 列表。"
+}

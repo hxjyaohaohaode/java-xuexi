@@ -1,6 +1,8 @@
 # Java 后端：启动、配置与接手
 
-Java 17、Spring Boot 3.5.16、Maven 3.9.x；版本 `0.6.0-SNAPSHOT`，`-Xlint:all -Werror`。当前 135 个公开操作均有实际路由实现，但运行时继续报告 `businessReady=false`，不把接口数量当作完整产品完成率。当前能力与剩余范围集中在[模块接手指南](../docs/02-modules.md)，操作字段见[契约索引](../contracts/README.md)，实际验证见[当前验收](../evidence/runtime-review.md)。
+Java 17、Spring Boot 4.1.3、Maven 3.9.x；版本 `0.6.0-SNAPSHOT`，`-Xlint:all -Werror`。当前 141 个公开操作均有实际路由实现，但运行时继续报告 `businessReady=false`，不把接口数量当作完整产品完成率。当前能力与剩余范围集中在[模块接手指南](../docs/02-modules.md)，操作字段见[契约索引](../contracts/README.md)，本次回归见[学习路线验证](../evidence/learning-route/README.md)。
+
+HTTP 接口保留 Jackson 2 映射，使用 2.21.9 版 BOM，避免改写已保存的课件、判分与证据指纹。Boot 4 的兼容模块已被上游标为弃用。切换主映射器之前需重做历史版本、未知字段、嵌套深度与引用摘要校验。演示升级验证可用 `python scripts/verify_demo_upgrade.py --before 旧包.jar --after 新包.jar`，只在专用的临时 H2 文件里创建合成数据。
 
 ## 1. 构建与本地运行
 
@@ -47,7 +49,8 @@ TYPEFORGE_EDITOR_USERS=editor-a,editor-b java -jar backend/target/typeforge-back
 | `TYPEFORGE_TUTOR_API_KEY` | 服务端凭据，不进仓库、不进前端、不作为启动命令明文参数 |
 | `TYPEFORGE_TUTOR_MODEL` | 供应商实际模型名，项目不默认猜测 |
 | `TYPEFORGE_TUTOR_TIMEOUT_MILLIS` | 单次 HTTP 期限，默认 120000 ms。允许 100–300000 ms，慢速本地模型可显式设置 180000 ms |
-| `TYPEFORGE_TUTOR_WORKFLOW_STRUCTURED_OUTPUTS` | 默认 true，为规划、专家与审阅请求服务端校验的 JSON Schema；仅支持 JSON Object 的供应端可显式设置为 false |
+| `TYPEFORGE_TUTOR_WORKFLOW_STRUCTURED_OUTPUTS` | 默认 true。聚焦本节的普通问答、规划、专家与审阅使用服务端校验的 JSON Schema。仅支持 JSON Object 的供应端可显式设置为 false |
+| `typeforge.tutor.native-tools` | 默认 false。课堂专项任务使用严格 JSON Schema。支持原生函数调用的 Chat Completions 端可设为 true，只开放本次指定的一个函数，禁用并行分派。不传课堂焦点的普通导师保持原有协议。详见[输入与复核](../docs/29-classroom-coach.md) |
 | `TYPEFORGE_TUTOR_MAX_OUTPUT_TOKENS` | 每个请求的全局输出上界，默认 8192，允许 64–16384。设为供应端实际支持的上界 |
 | `TYPEFORGE_TUTOR_CONTEXT_WINDOW_TOKENS` | 实际部署模型的总上下文窗，默认 32768，允许 2048–1048576。发送前为模板预留 256，并使用完整 UTF-8 请求字节的保守上界 |
 | `TYPEFORGE_TUTOR_HINT_OUTPUT_TOKENS` | 提问/线索（导师提示 0、1 级）默认 768 |
@@ -101,7 +104,7 @@ typeforge.compiler.worker-token=<至少32字符的服务端随机令牌>
 
 ## 6. MySQL 与运维
 
-设置 `TYPEFORGE_DB_URL` 为真实 MySQL JDBC URL、`TYPEFORGE_DB_USER` 与 `TYPEFORGE_DB_PASSWORD`，运行 `--spring.profiles.active=mysql`（演示验证可加 `,demo`）。连接信息仅放安全配置。MySQL Profile 执行 V001–V019 原始迁移，默认 H2 使用对应兼容迁移；当前有 94 张领域表。已应用迁移不回写，已有库必须沿完整升级链前进。
+设置 `TYPEFORGE_DB_URL` 为真实 MySQL JDBC URL、`TYPEFORGE_DB_USER` 与 `TYPEFORGE_DB_PASSWORD`，运行 `--spring.profiles.active=mysql`（演示验证可加 `,demo`）。连接信息仅放安全配置。MySQL Profile 执行 V001–V021 原始迁移，默认 H2 使用对应兼容迁移；当前有 95 张领域表。已应用迁移不回写，已有库必须沿完整升级链前进。
 
 共享短事务采用 READ_COMMITTED；学习写入锁序为 user → workspace → 具体资源。编辑事务以 content_workbench_lock 串行化编辑并锁定实际编辑账号，该锁内没有网络或 workspace 调用。模型 HTTP 和二进制渲染在数据库事务外执行，提交重新核对状态与来源。
 
@@ -137,10 +140,10 @@ python scripts/verify_mysql.py
 python -m unittest discover -s workers/compiler -p 'test_*.py'
 ```
 
-真实 MySQL HTTP 重启、隔离级别和浏览器检查使用专用配置及同一最终构建。模式验证覆盖 V001–V019 完整升级链；账户/素材使用 `scripts/verify_private_modules_mysql.py`，新增评测/导入/版本比较/TEXT/Notebook 使用 `scripts/verify_v06_modules_mysql.py` 在显式隔离连接上复跑，并输出实际 JDBC 引擎证据。MySQL 专用门禁需要 `MYSQL_TEST_CONNECTION`，只接受标明用途的回环测试库，不能指向个人或生产数据库。
+真实 MySQL HTTP 重启、隔离级别和浏览器检查使用专用配置及同一最终构建。模式验证覆盖 V001–V021 完整升级链；账户/素材使用 `scripts/verify_private_modules_mysql.py`，新增评测/导入/版本比较/TEXT/Notebook 使用 `scripts/verify_v06_modules_mysql.py` 在显式隔离连接上复跑，并输出实际 JDBC 引擎证据。MySQL 专用门禁需要 `MYSQL_TEST_CONNECTION`，只接受标明用途的回环测试库，不能指向个人或生产数据库。
 
 所有结果以验收记录和 CI 的实际执行为准。仍需完成的范围包括通用工具自治、外部模型教学与账单验收、生成式图像/TTS/视频、生产 Docker 宿主部署与容量验收、生产性能 SLO 及备份恢复；测试夹具、有限类型规则和配置入口不能代替这些实测。
 
 正式整包验收先运行 `python scripts/verify_frontend.py`，再运行 `python scripts/verify_java.py`。两者实际清理旧输出并执行完整检查与构建，保存受检源码、完整测试集合与最终字节的对应关系；之后 HTTP 和 DOM 必须使用这个未变更的 JAR。开发中的直接 Maven 命令仍可使用，但旧测试/JAR不能经汇总脚本直接变成新源码的验收证明。
 
-H2 文件库的连接 URL 必须保留 `DB_CLOSE_ON_EXIT=FALSE`，由 Spring Boot 管理后台任务、连接池和数据库的关闭顺序。自定义 `TYPEFORGE_DB_URL` 时也应保留此项；不要另加一个与容器竞争的 H2 JVM 退出钩子。该设置对应 [Spring Boot 3.5 的嵌入式数据库说明](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html)，真实停止/重启和无后台异常由两引擎 HTTP 门禁检查。
+H2 文件库的连接 URL 必须保留 `DB_CLOSE_ON_EXIT=FALSE`，由 Spring Boot 管理后台任务、连接池和数据库的关闭顺序。自定义 `TYPEFORGE_DB_URL` 时也应保留此项；不要另加一个与容器竞争的 H2 JVM 退出钩子。该设置对应 [Spring Boot 4.1 的嵌入式数据库说明](https://docs.spring.io/spring-boot/4.1/reference/data/sql.html)，真实停止/重启和无后台异常由两引擎 HTTP 门禁检查。

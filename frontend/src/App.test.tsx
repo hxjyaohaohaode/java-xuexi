@@ -105,9 +105,9 @@ it.each(['logout', 'expired session', 'initial session 401'])(
     await user.type(screen.getByLabelText('用户名', { exact: false }), second.username);
     await user.type(screen.getByLabelText('密码', { exact: true }), 'A-realistic-test-password');
     await user.click(screen.getByRole('button', { name: '进入工作台' }));
-    await screen.findByRole('heading', { name: '把好奇，变成真正的理解。' });
+    await screen.findByRole('heading', { name: '今天想学什么？' });
     await waitFor(() =>
-      expect(screen.getByLabelText('当前工作空间')).toHaveValue('second-workspace'),
+      expect(screen.getByLabelText('当前学习档案')).toHaveValue('second-workspace'),
     );
     expect(
       reads.filter(

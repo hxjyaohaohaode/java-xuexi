@@ -72,6 +72,8 @@ it('opens the recommended concept and exact exercise; independent deep links res
       <Learning />
     </TestWorkspace>,
   );
+  expect(screen.queryByRole('dialog')).toBeNull();
+  await user.click(await screen.findByRole('button', { name: '查看完整学习路径' }));
   await user.click(await screen.findByRole('button', { name: '复练这个概念' }));
   expect(value.openClassroom).toHaveBeenCalledWith(testConcept.id, 'practice', 'repair-2');
   view.rerender(
@@ -148,6 +150,7 @@ it('keeps tutor drafts per lesson and submits the explicitly attached attempt wi
   );
   expect(write).toHaveBeenCalledWith('/workspaces/workspace-1/context', 'POST', {
     attemptIds: ['attempt-2'],
+    artifactIds: [],
   });
   const pane = screen.getByRole('complementary', { name: '课堂导师' });
   await user.click(within(pane).getByRole('button', { name: '关闭课堂导师' }));

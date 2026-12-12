@@ -365,7 +365,18 @@ export interface Conversation {
   createdAt: string;
   updatedAt?: string;
 }
+export type TutorMode = 'EVIDENCE_ONLY' | 'MODEL';
+export type CodeIntent = 'WRITE_JAVA' | 'COMPLETE_JAVA' | 'REVIEW_JAVA';
+export type MentorIntent = 'GUIDE' | 'NEXT_STEP' | 'PROFILE';
+export type ClassroomProposal = {
+  conceptId: string;
+  intent: Exclude<MentorIntent, 'GUIDE'> | CodeIntent;
+  value: string;
+  basis: string;
+  origin: 'COURSE' | 'MODEL_FUNCTION' | 'MODEL_STRUCTURED';
+};
 export interface TutorRequest {
+  proposal?: ClassroomProposal | null;
   id: string;
   conversationId: string;
   workspaceId: string;

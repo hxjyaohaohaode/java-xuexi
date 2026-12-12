@@ -349,11 +349,6 @@ export function Agents({
                   </option>
                 </select>
               </Field>
-              <p className="muted small">
-                {draft.mode === 'MODEL'
-                  ? '规划者选择 1–3 个教学分工，再由另一轮请求审阅。模型意见与事实验证分开记录。'
-                  : '使用确定性步骤整理已有证据；此模式不会调用模型。'}
-              </p>
               <div className="study-output-choices" role="group" aria-label="希望得到的作品">
                 {outputs.map((output) => (
                   <label

@@ -1,3 +1,4 @@
+import { AfterAnswer } from './AfterAnswer';
 import { useId } from 'react';
 import { useResource, useSessionDraft } from '../hooks';
 import { Question } from '../pages/Practice';
@@ -108,6 +109,7 @@ export function InlinePractice({
               请导师讲解这次作答
             </button>
           )}
+          <AfterAnswer concept={concept} attempt={attempt} />
           <button type="button" disabled={updating} onClick={onUpdate}>
             {updating ? '正在更新课件…' : '依据这次反馈更新课件'}
           </button>

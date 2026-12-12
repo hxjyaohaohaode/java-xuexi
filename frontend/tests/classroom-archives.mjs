@@ -36,12 +36,11 @@ export async function verifyPublishedClassrooms(page, workspaceId) {
         .locator('.classroom-index button')
         .filter({ has: page.getByText(topic.code, { exact: true }) })
         .click();
-      await stage
-        .getByRole('heading', { name: topic.title, exact: true, level: 2 })
-        .first()
-        .waitFor();
+      // At phone widths the current lesson is the single visible title in the toolbar.
+      const title = page.getByRole('heading', { name: topic.title, exact: true, level: 1 });
+      await title.waitFor();
       await stage.getByRole('button', { name: '阅读原文', exact: true }).click();
-      const lesson = await stage.locator('.classroom-lesson h2').innerText();
+      const lesson = await title.innerText();
       assert.equal(lesson, topic.title);
       if (topic.code === 'G06') {
         await page.setViewportSize({ width: 1440, height: 1000 });

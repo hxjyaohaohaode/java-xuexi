@@ -76,6 +76,12 @@ public class PersonalCourseware implements RuntimeCapabilityProvider {
 
     @Transactional
     public Plan generate(UUID owner,UUID workspace,UUID concept,UUID selected,String approach,Brief requested,String key) {
+        return generate(owner, workspace, concept, selected, approach, requested, key, null);
+    }
+
+    @Transactional
+    public Plan generate(UUID owner,UUID workspace,UUID concept,UUID selected,String approach,Brief requested,String key,UUID continuation) {
+        if (selected != null && continuation != null) throw DomainException.invalid("Use a snapshot or a current plan");
         if (approach == null || !Set.of("AUTO","GUIDED","EXAMPLE_FIRST","CHALLENGE").contains(approach))
             throw DomainException.invalid("Unsupported teaching approach");
         WorkspaceService.requireKey(key);
@@ -84,24 +90,46 @@ public class PersonalCourseware implements RuntimeCapabilityProvider {
         var topic=course.concept(release,concept);
         var identity=new ArrayList<Object>(List.of(workspace,concept,selected == null ? "LATEST" : selected.toString(),approach));
         if (requested!=null) identity.add(requested);
+        if (continuation!=null) identity.add(continuation);
         String signature=json.hash(identity);
         UUID replay=workspaces.replay(owner,"personal.courseware",key,signature);
         if (replay != null) return get(owner,workspace,concept,replay);
 
         var previous=stored(workspace,concept,null);
+        List<UUID> carry = List.of();
+        if (continuation!=null) {
+            var latest=previous.orElseThrow(DomainException::missing);
+            if (!latest.id().equals(continuation)) throw DomainException.conflict("Lesson changed; reopen the current edition");
+            var source=validate(owner,workspace,concept,release,latest);
+            var admitted=workspaces.readContext(owner,workspace,source.snapshotId());
+            var selectedMaterials=new ArrayList<UUID>();
+            for (var ref:admitted.references()) if ("ARTIFACT".equals(ref.kind())) {
+                var revisions=jdbc.queryForList("""
+                    SELECT a.current_revision FROM private_learning_material m JOIN learning_artifact a ON a.id=m.artifact_id
+                    WHERE m.workspace_id=? AND a.workspace_id=m.workspace_id AND a.id=?
+                    """,Integer.class,workspace.toString(),ref.id().toString());
+                if (revisions.isEmpty()) continue;
+                if (revisions.get(0)!=ref.revision()) throw DomainException.conflict("Reselect edited materials");
+                selectedMaterials.add(ref.id());
+            }
+            carry=List.copyOf(selectedMaterials);
+        }
         WorkspaceService.Context snapshot=selected==null?null:workspaces.readContext(owner,workspace,selected);
         var instruction=briefs.resolve(owner,workspace,concept,requested,requested==null?snapshot:null);
         if(snapshot!=null && requested!=null) snapshot=workspaces.withLessonBrief(owner,workspace,snapshot,concept,instruction==null?null:instruction.reference());
         Brief brief=instruction==null?null:instruction.brief();
-        if (snapshot==null && previous.isPresent() && previous.get().automatic()) {
+        if (snapshot==null && continuation==null && previous.isPresent() && previous.get().automatic()) {
             var saved=json.read(previous.get().plan(),Plan.class);
             if (Objects.equals(saved.brief(),brief) && saved.contextSequence()==scope.eventSequence()) {
                 // Reuse the source, then recompute the outline: updated public guidance may need a new edition.
-                try { snapshot=workspaces.readContext(owner,workspace,saved.snapshotId()); }
+                try {
+                    var prior=workspaces.readContext(owner,workspace,saved.snapshotId());
+                    if (prior.references().stream().noneMatch(ref -> ref.kind().equals("ARTIFACT"))) snapshot=prior;
+                }
                 catch (DomainException changed) { if (changed.status()!=409 && changed.status()!=404) throw changed; }
             }
         }
-        if (snapshot==null) snapshot=createSnapshot(owner,workspace,release,concept,instruction==null?null:instruction.reference());
+        if (snapshot==null) snapshot=createSnapshot(owner,workspace,release,concept,instruction==null?null:instruction.reference(),carry);
         var checkpoint=journal.capture(owner,workspace,snapshot.id(),concept);
         var attempts=new ArrayList<PersonalLessonOutline.Attempt>();
         for (var fact:checkpoint.facts()) if (fact.kind().equals("ATTEMPT")) {
@@ -198,7 +226,7 @@ public class PersonalCourseware implements RuntimeCapabilityProvider {
         return body.withHash(hash);
     }
 
-    private WorkspaceService.Context createSnapshot(UUID owner,UUID workspace,UUID release,UUID concept,Reference lessonMemory) {
+    private WorkspaceService.Context createSnapshot(UUID owner,UUID workspace,UUID release,UUID concept,Reference lessonMemory,List<UUID> materials) {
         var attempts=jdbc.queryForList("""
             SELECT a.id FROM exercise_attempt a JOIN workspace_attempt wa ON wa.attempt_id=a.id
             JOIN exercise_concept ec ON ec.exercise_id=a.exercise_id AND ec.exercise_revision=a.exercise_revision
@@ -206,7 +234,7 @@ public class PersonalCourseware implements RuntimeCapabilityProvider {
             AND a.score IS NOT NULL AND a.maximum IS NOT NULL AND a.feedback IS NOT NULL
             ORDER BY a.created_at DESC,a.id DESC LIMIT 8
             """,String.class,workspace.toString(),owner.toString(),release.toString(),concept.toString());
-        return workspaces.createLessonContext(owner,workspace,attempts.isEmpty()?null:attempts.stream().map(UUID::fromString).toList(),lessonMemory);
+        return workspaces.createLessonContext(owner,workspace,attempts.isEmpty()?null:attempts.stream().map(UUID::fromString).toList(),lessonMemory,materials);
     }
     private Set<UUID> completedReading(UUID workspace,long sequence,ConceptView topic) {
         var relevant=new HashSet<>(topic.prerequisiteIds());relevant.add(topic.id());

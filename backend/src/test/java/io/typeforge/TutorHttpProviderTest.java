@@ -11,6 +11,7 @@ import io.typeforge.shared.DomainException;
 import io.typeforge.shared.JsonCodec;
 import io.typeforge.tutor.HttpTutorModelProvider;
 import io.typeforge.tutor.TutorService;
+import io.typeforge.tutor.ClassroomTools.*;
 import io.typeforge.tutor.TutorSettings;
 import io.typeforge.tutor.TutorWorker;
 import io.typeforge.workspace.WorkspaceService;
@@ -59,6 +60,8 @@ class TutorHttpProviderTest {
     @Autowired LocalKnowledgeSearch search;
     @Autowired LearningService learning;
     @Autowired TutorService defaultService;
+    @Autowired io.typeforge.tutor.TutorDocumentService documents;
+    @Autowired io.typeforge.artifacts.ArtifactService artifacts;
     private HttpServer server;
     private ExecutorService serverExecutor;
     private UUID owner;
@@ -179,6 +182,39 @@ class TutorHttpProviderTest {
             assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM message_citation c JOIN tutor_message m ON m.id=c.message_id WHERE m.request_id=?",Integer.class,queued.id().toString()));
         }
     }
+    @Test void numericContradictionDoesNotBecomeTheLessonOrTheSavedDocument() {
+        String question = "PECS 中为什么 List<? extends Number> 可以读出 Number，却不能安全写入 Integer？";
+        String contradictory = "Integer 是 Number 的子类。不能写入，因为 Integer 不是 Number 的子类。";
+        behavior.set(request -> {
+            String id = userContent(request).at("/publishedEvidence/0/chunkId").asText();
+            return new Reply(wire(json.write(Map.of("answer", contradictory, "citedChunkIds", List.of(id),
+                "limitations", "provider note")), "stop", true));
+        });
+        try (var harness = harness(5000, 1_000_000)) {
+            var service = harness.service();
+            var request = service.submit(owner, new TutorService.TutorInput(conversation, snapshot.id(),
+                TutorService.Mode.MODEL, question, 3, null), key());
+            var ticket = service.claimNext();
+            UUID concept = UUID.fromString("508edac0-1d84-5f4a-a554-6919bc0d47b2");
+            var prompt = service.prepare(ticket, search.search(ticket.releaseId(), question, concept, 1).items());
+            byte[] payload = harness.provider().body(prompt);
+            service.markDispatched(ticket);
+            service.accept(ticket, harness.provider().send(prompt, payload));
+            var corrected = service.get(owner, request.id());
+            assertTrue(corrected.answer().contains("Integer 是 Number 的子类"));
+            assertTrue(corrected.answer().contains("List<Double>"));
+            assertTrue(corrected.answer().contains("编译不通过"));
+            assertTrue(corrected.limitations().contains("已用课程反例替换"));
+            assertEquals(28L, corrected.usage().usedTokens().longValue());
+            assertEquals(contradictory, jdbc.queryForObject("SELECT answer FROM tutor_message WHERE request_id=?",
+                String.class, request.id().toString()));
+            var doc = documents.create(owner, request.id(), "上界通配符", key());
+            var content = artifacts.version(owner, doc.artifactId(), doc.revision()).content().toString();
+            assertTrue(content.contains("List<Double>"));
+            assertFalse(content.contains("Integer 不是 Number 的子类"));
+        }
+    }
+
     @Test void depthBudgetIsOnTheWireAndProviderCanReturnMoreThanOneThousandTokens() {
         var settings=new TutorSettings("http://127.0.0.1:"+server.getAddress().getPort()+"/chat/completions",KEY,
             "fixture-model",5000,8192,1_000_000,100,4,false);
@@ -345,6 +381,128 @@ class TutorHttpProviderTest {
             assertEquals("UNKNOWN",cancelled.usage().billingState());
             assertTrue(cancelled.usage().reservedTokens()>0);
             assertNull(harness.service().claimNext());
+        }
+    }
+
+    @ParameterizedTest @ValueSource(strings={"native","schema","extra","wrong","secret","multiple","malformed","invalidCitation","html","echo","metadata","outsideSet"})
+    void functionToolsAreScopedAndFailuresRetainKnownUsage(String variant) {
+        boolean nativeCall=!"schema".equals(variant);
+        behavior.set(request->{
+            var id=userContent(request).at("/publishedEvidence/0/chunkId").asText();
+            ObjectNode args=(ObjectNode)json.tree(json.write(Map.of("value","get(0)","answer","先预测返回值类型","citedChunkIds",
+                List.of(variant.equals("invalidCitation")?key():id))));
+            if(variant.equals("extra")) args.put("execute",true);
+            if(variant.equals("echo")) args.put("answer","{before: List<Integer>, citedChunkIds: "+id+"}");
+            if(variant.equals("metadata")) args.put("value","get(0) /* citedChunkIds: "+id+" */");
+            if(variant.equals("outsideSet")) args.put("value","x.get(0);");
+            if(variant.equals("secret")) args.put("value",KEY);
+            if(variant.equals("html")) args.put("value","<script>bad</script>");
+            if(!nativeCall) return new Reply(wire(json.write(args),"stop",true));
+            var call=Map.of("type","function","id","call_example","function",Map.of(
+                "name",variant.equals("wrong")?"draft_learning_preference":"complete_java_selection",
+                "arguments",variant.equals("malformed")?"{":json.write(args)));
+            var root=(ObjectNode)json.tree(wire("","tool_calls",true));
+            var msg=(ObjectNode)root.at("/choices/0/message");
+            msg.set("tool_calls",json.tree(json.write(variant.equals("multiple")?List.of(call,call):List.of(call))));
+            return new Reply(json.write(root));
+        });
+        try(var harness=harness(5000,1_000_000)) {
+            harness.provider().configureFunctions(nativeCall);
+            UUID concept=UUID.fromString(jdbc.queryForObject("SELECT id FROM concept WHERE code='G12'",String.class));
+            var focus=new Focus(concept,"lab",Intent.COMPLETE_JAVA,false,new Editor("List<Integer> x=List.of(1);x.","",";"));
+            var req=harness.service().submit(owner,new TutorService.TutorInput(conversation,snapshot.id(),TutorService.Mode.MODEL,"补全",2,null,focus),key());
+            assertTrue(harness.worker().runOne());
+            var done=harness.service().get(owner,req.id());
+            assertEquals(1,calls.get());
+            assertEquals(28L,done.usage().usedTokens());
+            var body=captured.get();
+            assertFalse(userContent(body).has("learnerContext"));
+            assertFalse(userContent(body).has("recentUserQuestions"));
+            assertTrue(userContent(body).at("/editor/before").asText().endsWith("x."));
+            assertEquals(nativeCall,body.has("tools"));
+            if(nativeCall) {
+                assertEquals(1,body.path("tools").size());
+                assertFalse(body.path("parallel_tool_calls").asBoolean(true));
+                assertEquals("complete_java_selection",body.at("/tool_choice/function/name").asText());
+            } else assertEquals("json_schema",body.at("/response_format/type").asText());
+            if(variant.equals("native") || variant.equals("schema") || variant.equals("echo")) {
+                assertEquals("COMPLETED",done.status(),done.errorCode());
+                assertEquals(nativeCall?Origin.MODEL_FUNCTION:Origin.MODEL_STRUCTURED,done.proposal().origin());
+                assertEquals("get(0)",done.proposal().value());
+                if(variant.equals("echo")) {
+                    assertTrue(done.answer().contains("模型说明未通过格式检查"));
+                    var saved=documents.create(owner,req.id(),"验证工具草稿",key());
+                    String draft=artifacts.version(owner,saved.artifactId(),saved.revision()).content().toString();
+                    assertFalse(draft.contains("citedChunkIds"));
+                    assertTrue(draft.contains("get(0)"));
+                }
+            } else {
+                assertEquals("FAILED",done.status());
+                assertNull(done.proposal());assertNull(done.answer());
+            }
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"reviewWrite","otherReceiver","missingImport","ownImports","focusedGuide","diagnosis"})
+    void classroomChecksTheVisibleCodeAndTheChosenHintLevel(String variant) {
+        boolean guide=variant.equals("focusedGuide") || variant.equals("diagnosis");
+        boolean program=variant.equals("missingImport") || variant.equals("ownImports");
+        String raw="class Main { public static void main(String[] args) { List<Integer> x=List.of(1); } }";
+        String solution=variant.equals("ownImports")?"import java.util.*;\n"+raw:raw;
+        behavior.set(request->{
+            var id=userContent(request).at("/publishedEvidence/0/chunkId").asText();
+            var args=new java.util.LinkedHashMap<String,Object>();
+            args.put("answer",program?raw:"先检查实际类型。");
+            args.put("citedChunkIds",List.of(id));
+            if(guide) args.put("limitations","检查范围为本节。");
+            else args.put("value",program?solution:"检查该行。");
+            return new Reply(wire(json.write(args),"stop",true));
+        });
+        try(var harness=harness(5000,1_000_000)) {
+            UUID concept=UUID.fromString(jdbc.queryForObject("SELECT id FROM concept WHERE code='G12'",String.class));
+            var intent=guide?Intent.GUIDE:program?Intent.WRITE_JAVA:Intent.REVIEW_JAVA;
+            var fragment=new Editor("void f(List<? extends Number> src, List<Integer> other){ ",
+                (variant.equals("otherReceiver")?"other":"src")+".add(1);"," }");
+            var focus=new Focus(concept,"lab",intent,false,guide||program?null:fragment);
+            int level=variant.equals("diagnosis")?0:2;
+            String q=guide?"List<? extends Number> 能写入 Integer 吗？":"检查本节的 Java 代码";
+            var req=harness.service().submit(owner,new TutorService.TutorInput(conversation,snapshot.id(),TutorService.Mode.MODEL,q,level,null,focus),key());
+            assertTrue(harness.worker().runOne());
+            var done=harness.service().get(owner,req.id());
+            assertEquals("COMPLETED",done.status(),done.errorCode());
+            assertEquals(1,calls.get());
+            assertEquals(28L,done.usage().usedTokens());
+            assertEquals("json_schema",captured.get().at("/response_format/type").asText());
+            if(guide) {
+                assertNull(done.proposal());
+                assertEquals(level>0,done.answer().contains("List<Double>"));
+                assertEquals("lesson_guidance",captured.get().at("/response_format/json_schema/name").asText());
+            } else if(program) {
+                assertEquals(variant.equals("ownImports")?solution:"import java.util.List;\n\n"+raw,done.proposal().value());
+                assertFalse(done.answer().contains("class Main"));
+                assertFalse(userContent(captured.get()).has("editor"));
+            } else if(variant.equals("reviewWrite")) {
+                assertEquals(Origin.COURSE,done.proposal().origin());
+                assertTrue(done.proposal().value().contains("List<Double>"));
+                assertTrue(done.proposal().value().contains("编译不通过"));
+                var saved=documents.create(owner,req.id(),"上界复查",key());
+                String text=artifacts.version(owner,saved.artifactId(),saved.revision()).content().toString();
+                assertTrue(text.contains("List<Double>"));
+                assertFalse(text.contains("检查该行。"));
+            } else {
+                assertEquals(Origin.MODEL_STRUCTURED,done.proposal().origin());
+                assertEquals("检查该行。",done.proposal().value());
+            }
+        }
+    }
+
+    @Test void localQuestionsNeverLeakIntoAProviderRequest() {
+        try(var harness=harness(5000,1_000_000)) {
+            harness.service().submit(owner,new TutorService.TutorInput(conversation,snapshot.id(),TutorService.Mode.EVIDENCE_ONLY,"PECS private-marker",1,null),key());
+            assertTrue(harness.worker().runOne());
+            submit(harness);assertTrue(harness.worker().runOne());
+            assertFalse(captured.get().toString().contains("private-marker"));
         }
     }
 

@@ -1,6 +1,6 @@
 # 架构、交互与一致性
 
-本章连接当前运行机制和完整目标。v0.6 已落地真实学习前端、SQL/HTTP、导师与受限专家工作流、独立编译 worker、私有素材、Office/PDF 导出及双人内容审核发布；通用自治、程序执行、媒体生成等扩展仍属后续设计。准确范围见 [模块接手指南](02-modules.md)、[后端说明](../backend/README.md)与[本轮记录](../evidence/runtime-review.md)。
+本章连接当前运行机制和完整目标。v0.6 已落地真实学习前端、SQL/HTTP、导师与受限专家工作流、独立编译 worker、私有素材、Office/PDF 导出及双人内容审核发布；代码运行仅在独立 Docker 服务启用后可用。通用自治与生成式媒体仍属后续设计。准确范围见 [模块接手指南](02-modules.md)、[后端说明](../backend/README.md)与[本轮记录](../evidence/runtime-review.md)。
 
 v0.6 新增有界 TXT/MD/DOCX 批量资料加工、知识/题目修订对比、独立审核的 TEXT 精确判分、六类可恢复错题交互、私有检索评测和管理员运行指标，并将概念前置关系接入学习页面。具体边界、容量和联动见[本轮实现](24-evaluation-import-and-notebook.md)。
 
@@ -9,7 +9,7 @@ v0.6 新增有界 TXT/MD/DOCX 批量资料加工、知识/题目修订对比、�
 | 层 | 选择 | 理由与边界 |
 |---|---|---|
 | 语言 | Java 17，`--release 17` | 统一教学和服务基线；不启用 preview；泛型案例用实际 javac 核对 |
-| 服务 | Spring Boot 3.5.16、Maven 3.9.x | 固定补丁版本并构建验证；Java 17 在官方兼容范围内 |
+| 服务 | Spring Boot 4.1.3、Maven 3.9.x | 固定补丁版本并构建验证；Java 17 在官方兼容范围内 |
 | 持久化 | Spring JDBC + Flyway；MySQL 8.4 目标，H2 本地默认 | 已采用显式 SQL 与短事务；H2 与 MySQL 分别配置迁移，二者验证结果分开记录 |
 | 前端 | React、TypeScript、Vite、原生 CSS | 已实现学习工作台并锁定 package-lock；参考交互逐项映射，研究台账不等于全部演示已运行 |
 | 检索 | 发布/概念过滤 + 本地词项 BM25 | 当前中文二元词、英文标识符分词，直接读取已发布 SQL 卡片；词典、持久索引和向量增强仍待实施 |
@@ -17,7 +17,7 @@ v0.6 新增有界 TXT/MD/DOCX 批量资料加工、知识/题目修订对比、�
 | 作业 | 数据库任务表 + 受控适配器 | 证据/学习 DAG、导师、编译与文件导出分别控制租约/终态；HTTP/渲染不占数据库长事务；媒体 worker 尚未接入 |
 | 通信 | REST；长任务轮询；Agent 后续可选 SSE | 首版先实现可恢复轮询，再添加流式显示；中途断开不等于成功 |
 
-Spring Boot 兼容性依据：[官方系统要求](https://docs.spring.io/spring-boot/3.5/system-requirements.html)。版本更新先做依赖漏洞检查与回归，不能盲追最新。
+Spring Boot 兼容性依据：[官方系统要求](https://docs.spring.io/spring-boot/4.1/system-requirements.html)。版本更新先做依赖漏洞检查与回归，不能盲追最新。
 
 ## 2. 架构图
 

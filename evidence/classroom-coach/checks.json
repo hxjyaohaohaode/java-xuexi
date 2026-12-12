@@ -1,0 +1,574 @@
+{
+  "jarSha256": "86a71e6a375b6efcfd479bdb8df0aa38503fad6ac8fecd2ec58df17b1dbf5736",
+  "browser": {
+    "result": "PASS",
+    "checks": [
+      "tab context preserved",
+      "preference preview, edit, save and revoke",
+      "grounded next activity",
+      "completion inserted at cursor and undone",
+      "stale code cannot apply",
+      "review and whole file preview, replace, undo",
+      "phone draft preserved and five viewport widths"
+    ],
+    "headers": [
+      [
+        260,
+        171,
+        658.640625,
+        36
+      ],
+      [
+        260,
+        215,
+        658.640625,
+        41
+      ],
+      [
+        964.640625,
+        171,
+        349.359375,
+        36
+      ],
+      [
+        964.640625,
+        215,
+        349.359375,
+        41.1875
+      ]
+    ],
+    "receipts": [
+      {
+        "status": "COMPLETED",
+        "mode": "EVIDENCE_ONLY",
+        "usage": {
+          "billingState": "NONE",
+          "reservedTokens": 0,
+          "usedTokens": null
+        },
+        "cleanText": true,
+        "intent": "PROFILE",
+        "origin": "COURSE",
+        "error": null,
+        "citations": 1
+      },
+      {
+        "status": "COMPLETED",
+        "mode": "EVIDENCE_ONLY",
+        "usage": {
+          "billingState": "NONE",
+          "reservedTokens": 0,
+          "usedTokens": null
+        },
+        "cleanText": true,
+        "intent": "NEXT_STEP",
+        "origin": "COURSE",
+        "error": null,
+        "citations": 1
+      },
+      {
+        "status": "COMPLETED",
+        "mode": "EVIDENCE_ONLY",
+        "usage": {
+          "billingState": "NONE",
+          "reservedTokens": 0,
+          "usedTokens": null
+        },
+        "cleanText": true,
+        "intent": "COMPLETE_JAVA",
+        "origin": "COURSE",
+        "error": null,
+        "citations": 1
+      },
+      {
+        "status": "COMPLETED",
+        "mode": "EVIDENCE_ONLY",
+        "usage": {
+          "billingState": "NONE",
+          "reservedTokens": 0,
+          "usedTokens": null
+        },
+        "cleanText": true,
+        "intent": "COMPLETE_JAVA",
+        "origin": "COURSE",
+        "error": null,
+        "citations": 1
+      },
+      {
+        "status": "COMPLETED",
+        "mode": "EVIDENCE_ONLY",
+        "usage": {
+          "billingState": "NONE",
+          "reservedTokens": 0,
+          "usedTokens": null
+        },
+        "cleanText": true,
+        "intent": "REVIEW_JAVA",
+        "origin": "COURSE",
+        "error": null,
+        "citations": 1
+      },
+      {
+        "status": "COMPLETED",
+        "mode": "EVIDENCE_ONLY",
+        "usage": {
+          "billingState": "NONE",
+          "reservedTokens": 0,
+          "usedTokens": null
+        },
+        "cleanText": true,
+        "intent": "WRITE_JAVA",
+        "origin": "COURSE",
+        "error": null,
+        "citations": 1
+      }
+    ],
+    "errors": [],
+    "model": false
+  },
+  "upgradeV019": {
+    "result": "PASS",
+    "beforeSHA256": "72b3e2c9eab204b373919acf624f9ba9b10109b29534a7623abfd1f63ab78329",
+    "afterSHA256": "86a71e6a375b6efcfd479bdb8df0aa38503fad6ac8fecd2ec58df17b1dbf5736",
+    "before": {
+      "chapters": 16,
+      "revision": 1
+    },
+    "after": {
+      "originalAccount": true,
+      "sameEdition": true,
+      "samePlan": true,
+      "routeRevision": 1
+    },
+    "restart": {
+      "originalPlan": true,
+      "exactBookmark": true
+    }
+  },
+  "upgradeV020": {
+    "result": "PASS",
+    "jarSha256": [
+      "cc0aec20c4a801489a7326a62597a96f1e9c2119f0c547cf31aadbdee9de80ae",
+      "86a71e6a375b6efcfd479bdb8df0aa38503fad6ac8fecd2ec58df17b1dbf5736"
+    ],
+    "before": {
+      "legacyAnswer": true,
+      "routeRevision": 1
+    },
+    "upgrade": {
+      "sameUser": true,
+      "sameAnswerAndSources": true,
+      "sameBookmark": true,
+      "newProposal": true
+    },
+    "restart": {
+      "messages": 2,
+      "sameProposal": true
+    }
+  },
+  "runtimeAudit": {
+    "checkedAt": "2026-12-12T04:51:05.685167+00:00",
+    "libraries": 80,
+    "result": "NO_MATCHES"
+  },
+  "npmAudit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 73,
+      "dev": 172,
+      "optional": 71,
+      "peer": 11,
+      "peerOptional": 0,
+      "total": 244
+    }
+  },
+  "mysqlBrowser": {
+    "result": "PASS",
+    "checks": [
+      "tab context preserved",
+      "preference preview, edit, save and revoke",
+      "grounded next activity",
+      "completion inserted at cursor and undone",
+      "stale code cannot apply",
+      "review and whole file preview, replace, undo",
+      "phone draft preserved and five viewport widths"
+    ],
+    "headers": [
+      [
+        260,
+        171,
+        658.640625,
+        36
+      ],
+      [
+        260,
+        215,
+        658.640625,
+        41
+      ],
+      [
+        964.640625,
+        171,
+        349.359375,
+        36
+      ],
+      [
+        964.640625,
+        215,
+        349.359375,
+        41.1875
+      ]
+    ],
+    "receipts": [
+      {
+        "status": "COMPLETED",
+        "mode": "EVIDENCE_ONLY",
+        "usage": {
+          "billingState": "NONE",
+          "reservedTokens": 0,
+          "usedTokens": null
+        },
+        "cleanText": true,
+        "intent": "PROFILE",
+        "origin": "COURSE",
+        "error": null,
+        "citations": 1
+      },
+      {
+        "status": "COMPLETED",
+        "mode": "EVIDENCE_ONLY",
+        "usage": {
+          "billingState": "NONE",
+          "reservedTokens": 0,
+          "usedTokens": null
+        },
+        "cleanText": true,
+        "intent": "NEXT_STEP",
+        "origin": "COURSE",
+        "error": null,
+        "citations": 1
+      },
+      {
+        "status": "COMPLETED",
+        "mode": "EVIDENCE_ONLY",
+        "usage": {
+          "billingState": "NONE",
+          "reservedTokens": 0,
+          "usedTokens": null
+        },
+        "cleanText": true,
+        "intent": "COMPLETE_JAVA",
+        "origin": "COURSE",
+        "error": null,
+        "citations": 1
+      },
+      {
+        "status": "COMPLETED",
+        "mode": "EVIDENCE_ONLY",
+        "usage": {
+          "billingState": "NONE",
+          "reservedTokens": 0,
+          "usedTokens": null
+        },
+        "cleanText": true,
+        "intent": "COMPLETE_JAVA",
+        "origin": "COURSE",
+        "error": null,
+        "citations": 1
+      },
+      {
+        "status": "COMPLETED",
+        "mode": "EVIDENCE_ONLY",
+        "usage": {
+          "billingState": "NONE",
+          "reservedTokens": 0,
+          "usedTokens": null
+        },
+        "cleanText": true,
+        "intent": "REVIEW_JAVA",
+        "origin": "COURSE",
+        "error": null,
+        "citations": 1
+      },
+      {
+        "status": "COMPLETED",
+        "mode": "EVIDENCE_ONLY",
+        "usage": {
+          "billingState": "NONE",
+          "reservedTokens": 0,
+          "usedTokens": null
+        },
+        "cleanText": true,
+        "intent": "WRITE_JAVA",
+        "origin": "COURSE",
+        "error": null,
+        "citations": 1
+      }
+    ],
+    "errors": [],
+    "model": false
+  },
+  "mysqlJourney": {
+    "result": "PASS",
+    "checks": [
+      "G12 then G14 from goal to editable outline, no automatic model or study task",
+      "Phone lesson, route and page picker",
+      "Diagnosis jumps to a specific exercise, server bookmark retains exact question",
+      "Second browser reopens exact practice without original storage",
+      "Incorrect answer to contextual tutor, no implicit file attachments",
+      "Different exercise from the same chapter opens",
+      "Tutor advice updates from one failed attempt to an independently solved variant without resending the answer",
+      "Independent correct variant opens the matching seven-step G12 project",
+      "Changing mode preserves ordered goals and bookmark",
+      "Two browsers reject a stale edit, preserve the draft and explicitly reconcile the latest revision"
+    ],
+    "advice": [
+      {
+        "basis": "本节已判分 1 次，独立答对 0 个题组。最近一次需要订正，换一个类型后可能沿用原判断。先解释错误条件。",
+        "activity": "practice"
+      },
+      {
+        "basis": "本节已判分 2 次，独立答对 1 个题组。已有独立答对的题组。换一个实参，检查能否把规则迁移到新代码。",
+        "activity": "lab"
+      }
+    ],
+    "errors": [],
+    "browser": "159.0.8154.6",
+    "browserOnline": false
+  },
+  "model": {
+    "name": "Qwen3-0.6B-Q8_0",
+    "scope": "Local CPU with network disabled",
+    "classroom": {
+      "result": "PASS",
+      "checks": [
+        "tab context preserved",
+        "preference preview, edit, save and revoke",
+        "grounded next activity",
+        "completion inserted at cursor and undone",
+        "phone draft preserved and five viewport widths"
+      ],
+      "headers": [
+        [
+          260,
+          171,
+          658.640625,
+          36
+        ],
+        [
+          260,
+          215,
+          658.640625,
+          41
+        ],
+        [
+          964.640625,
+          171,
+          349.359375,
+          36
+        ],
+        [
+          964.640625,
+          215,
+          349.359375,
+          41.1875
+        ]
+      ],
+      "receipts": [
+        {
+          "status": "COMPLETED",
+          "mode": "MODEL",
+          "usage": {
+            "billingState": "SETTLED",
+            "reservedTokens": 0,
+            "usedTokens": 552
+          },
+          "cleanText": true,
+          "intent": "PROFILE",
+          "origin": "MODEL_STRUCTURED",
+          "error": null,
+          "citations": 1
+        },
+        {
+          "status": "COMPLETED",
+          "mode": "MODEL",
+          "usage": {
+            "billingState": "SETTLED",
+            "reservedTokens": 0,
+            "usedTokens": 686
+          },
+          "cleanText": true,
+          "intent": "NEXT_STEP",
+          "origin": "MODEL_STRUCTURED",
+          "error": null,
+          "citations": 1
+        },
+        {
+          "status": "COMPLETED",
+          "mode": "MODEL",
+          "usage": {
+            "billingState": "SETTLED",
+            "reservedTokens": 0,
+            "usedTokens": 640
+          },
+          "cleanText": true,
+          "intent": "COMPLETE_JAVA",
+          "origin": "MODEL_STRUCTURED",
+          "error": null,
+          "citations": 1
+        }
+      ],
+      "codeSuggestion": "get(0)",
+      "errors": [],
+      "model": true
+    },
+    "guide": {
+      "result": "PASS",
+      "question": "PECS 中为什么 List<? extends Number> 可以读出 Number，却不能安全写入 Integer？给一个编译反例。",
+      "scope": "G12, one synthetic MODEL conversation. Checks the observed hierarchy error, sources, metering and saved text. Does not certify arbitrary claims.",
+      "status": "COMPLETED",
+      "errorCode": null,
+      "mode": "MODEL",
+      "sourceState": "CURRENT",
+      "usage": {
+        "billingState": "SETTLED",
+        "reservedTokens": 0,
+        "usedTokens": 1023
+      },
+      "evidence": 1,
+      "requestedHintLevel": 3,
+      "courseCorrection": true,
+      "savedAsDraft": true
+    },
+    "java": {
+      "result": "PASS",
+      "checks": [
+        "review catches the rejected upper bound write and gives a counterexample",
+        "whole program includes List import, replaces the draft only after confirmation and supports undo"
+      ],
+      "outcomes": [
+        {
+          "task": "REVIEW_JAVA",
+          "status": "COMPLETED",
+          "error": null,
+          "answer": "课程规则复核了上界列表的整数写入。请对照下方反例检查实际变量的声明。",
+          "proposal": "课程核对 · Integer 是 Number 的子类。这里需要区分元素的继承关系和列表所允许的写入类型。\n\nList<Double> data = new ArrayList<>();\ndata.add(1.0);\nList<? extends Number> source = data;\nNumber n = source.get(0);  // 可以读取\nsource.add(Integer.valueOf(\"1\"));  // 编译不通过\n\nsource 中的元素属于某个确定但未知的 Number 子类型。它可以是 Double。如果允许写入 Integer，原列表的类型约束就会被破坏。对这个可变的 ArrayList 仍可调用 source.clear()。",
+          "usage": {
+            "billingState": "SETTLED",
+            "reservedTokens": 0,
+            "usedTokens": 650
+          },
+          "evidence": 1,
+          "originalIntact": true
+        },
+        {
+          "task": "WRITE_JAVA",
+          "status": "COMPLETED",
+          "error": null,
+          "answer": "模型说明未通过格式检查。请先预测示例的输出，再决定是否载入。",
+          "proposal": "import java.util.List;\n\nclass Main {\n    public static void main(String[] args) {\n        List<Integer> scores = List.of(5, 8);\n        System.out.println(scores.get(0));\n    }\n}",
+          "usage": {
+            "billingState": "SETTLED",
+            "reservedTokens": 0,
+            "usedTokens": 680
+          },
+          "evidence": 1,
+          "originalIntact": true,
+          "undone": true
+        }
+      ],
+      "receipts": [
+        {
+          "status": "COMPLETED",
+          "mode": "MODEL",
+          "usage": {
+            "billingState": "SETTLED",
+            "reservedTokens": 0,
+            "usedTokens": 650
+          },
+          "cleanText": true,
+          "intent": "REVIEW_JAVA",
+          "origin": "COURSE",
+          "error": null,
+          "citations": 1
+        },
+        {
+          "status": "COMPLETED",
+          "mode": "MODEL",
+          "usage": {
+            "billingState": "SETTLED",
+            "reservedTokens": 0,
+            "usedTokens": 680
+          },
+          "cleanText": true,
+          "intent": "WRITE_JAVA",
+          "origin": "MODEL_STRUCTURED",
+          "error": null,
+          "citations": 1
+        }
+      ],
+      "errors": [],
+      "model": true
+    }
+  },
+  "compiler": {
+    "application": {
+      "result": "PASS",
+      "cases": [
+        {
+          "language": "JAVA",
+          "mode": "COMPILE_AND_RUN",
+          "toolchain": "javac 17.0.21.1",
+          "debriefPhase": "RUN",
+          "status": "SUCCEEDED"
+        },
+        {
+          "language": "JAVA",
+          "mode": "COMPILE_AND_RUN",
+          "toolchain": "javac 17.0.21.1",
+          "debriefPhase": "TYPE_WARNING",
+          "status": "SUCCEEDED"
+        },
+        {
+          "language": "PYTHON",
+          "mode": "COMPILE_AND_RUN",
+          "toolchain": "Python 3.10.12",
+          "debriefPhase": "RUN",
+          "status": "SUCCEEDED"
+        }
+      ],
+      "comparedRealJavaRuns": true,
+      "restoredDraftAndOutput": true,
+      "openedTutorDraftFromReceipt": true,
+      "interestPredictionExperiment": {
+        "first": "COMPILE_ERROR",
+        "corrected": "SUCCEEDED",
+        "retainedBothDrafts": true
+      }
+    },
+    "completedCourseCode": {
+      "mode": "COMPILE_AND_RUN",
+      "language": "JAVA",
+      "output": "5\n",
+      "phase": "SUCCEEDED"
+    },
+    "checks": [
+      "tab context preserved",
+      "preference preview, edit, save and revoke",
+      "grounded next activity",
+      "explicitly submitted completed code to isolated runner",
+      "completion inserted at cursor and undone",
+      "stale code cannot apply",
+      "review and whole file preview, replace, undo",
+      "phone draft preserved and five viewport widths"
+    ],
+    "errors": []
+  }
+}

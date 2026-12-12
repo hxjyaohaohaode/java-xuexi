@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { api } from '../api';
+import { readSaved, writeSaved } from '../state';
 import { useWorkspace } from '../context';
 import { useMutation, useResource } from '../hooks';
 import { AssetsPanel } from '../components/Assets';
@@ -41,7 +42,35 @@ const size = (value: number) =>
       ? `${(value / 1024).toFixed(1)} KB`
       : `${(value / 1048576).toFixed(1)} MB`;
 export function Library() {
-  const { workspace, tick, refresh, can, navigate, openClassroom } = useWorkspace();
+  const { workspace, session, tick, refresh, can, navigate, openClassroom } = useWorkspace();
+  const useMaterial = (item: Material) => {
+    const scope = [session.userId, workspace.id, workspace.releaseId].join('.');
+    const key = 'tf.home-intent.' + scope;
+    const intent = readSaved<{
+      text: string;
+      approach: string;
+      concept: string;
+      interest: string;
+      materialIds?: string[];
+    }>(key, { text: '', approach: 'AUTO', concept: '', interest: '' });
+    const selected = new Set(intent.materialIds || []);
+    selected.add(item.artifactId);
+    if (selected.size > 4) {
+      setNotice('学习首页已选 4 份资料，请先移除一份。');
+      return;
+    }
+    const names = 'tf.home-sources.' + scope;
+    writeSaved(names, {
+      ...readSaved<Record<string, string>>(names, {}),
+      [item.artifactId]: item.title,
+    });
+    writeSaved(key, { ...intent, materialIds: [...selected] });
+    if (!readSaved<{ materialIds?: string[] }>(key, {}).materialIds?.includes(item.artifactId)) {
+      setNotice('浏览器无法暂存选择。请在学习首页选择这份资料。');
+      return;
+    }
+    navigate('home');
+  };
   const [tab, setTab] = useState('文档资料');
   const [query, setQuery] = useState('');
   const [search, setSearch] = useState('');
@@ -249,6 +278,9 @@ export function Library() {
                     <h3>{item.title}</h3>
                     <p>{item.excerpt}</p>
                   </button>
+                  <button className="text-button material-study" onClick={() => useMaterial(item)}>
+                    用这份资料学习 <ArrowRight size={14} />
+                  </button>
                   <div className="material-meta">
                     <span>{size(item.byteSize)}</span>
                     <span>{item.folder || '未分组'}</span>
@@ -433,6 +465,20 @@ export function Library() {
                 void write.run(
                   () => api.request(`/assets/${revoking.assetId}`, 'DELETE'),
                   () => {
+                    const scope = [session.userId, workspace.id, workspace.releaseId].join('.');
+                    const key = 'tf.home-intent.' + scope;
+                    const current = readSaved<{ materialIds?: string[] }>(key, {});
+                    if (current.materialIds?.includes(revoking.artifactId))
+                      writeSaved(key, {
+                        ...current,
+                        materialIds: current.materialIds.filter((id) => id !== revoking.artifactId),
+                      });
+                    const titles = readSaved<Record<string, string>>(
+                      'tf.home-sources.' + scope,
+                      {},
+                    );
+                    delete titles[revoking.artifactId];
+                    writeSaved('tf.home-sources.' + scope, titles);
                     setRevoking(null);
                     setNotice('资料已撤回，相关引用会按来源状态重新核对。');
                     reload();

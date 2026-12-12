@@ -51,6 +51,49 @@ function textBox(
   };
 }
 
+// Keep transcript offsets reversible. Prefer a paragraph or a complete Java statement
+// over a break in a type argument. A long unbroken token still has a finite fallback.
+export function lessonPages(value: string) {
+  const chars = Array.from(value);
+  const pages: string[] = [];
+  let start = 0;
+  while (start < chars.length) {
+    let line = 1,
+      width = 0,
+      end = start,
+      paragraph = -1,
+      sentence = -1,
+      word = -1;
+    for (; end < chars.length && end - start < 250; end++) {
+      const ch = chars[end];
+      const units = ch.charCodeAt(0) < 128 ? 1 : 2;
+      if (ch === '\n' || width + units > 72) {
+        if (line === 9) break;
+        line++;
+        width = 0;
+      }
+      if (ch !== '\n') width += units;
+      if (ch === '\n') paragraph = end + 1;
+      else if (/[。！？；;]/.test(ch)) sentence = end + 1;
+      else if (/\s/.test(ch)) word = end + 1;
+    }
+    if (end < chars.length) {
+      const threshold = start + (end - start) * 0.4;
+      end = [paragraph, sentence, word].find((n) => n >= threshold) ?? end;
+    }
+    if (end < chars.length) {
+      const header = chars
+        .slice(start, end)
+        .join('')
+        .match(/(?:本例声明|待判断的一行)\s*$/u);
+      if (header && header[0].length < end - start) end -= header[0].length;
+    }
+    pages.push(chars.slice(start, end).join(''));
+    start = end;
+  }
+  return pages.length ? pages : [''];
+}
+
 export function buildMaicLesson(concept: Concept, now = Date.now(), personal?: PersonalCourseware) {
   if (
     personal &&
@@ -91,19 +134,19 @@ export function buildMaicLesson(concept: Concept, now = Date.now(), personal?: P
       viewportSize: 1000,
       viewportRatio: 0.5625,
       theme: {
-        backgroundColor: '#fcfbff',
-        themeColors: ['#7365d8'],
-        fontColor: '#29283e',
+        backgroundColor: '#f0f6f4',
+        themeColors: ['#007568'],
+        fontColor: '#1e3438',
         fontName: 'sans-serif',
       },
-      background: { type: 'solid', color: '#fcfbff' },
+      background: { type: 'solid', color: '#f0f6f4' },
       elements: [
-        textBox('eyebrow', escapeHtml(concept.code + ' / JAVA · TYPEFORGE'), 20, 28, 12, '#898298'),
-        textBox('title', escapeHtml(title), 57, 64, 31, '#332e4f'),
+        textBox('eyebrow', escapeHtml(concept.code + ' / JAVA · TYPEFORGE'), 20, 28, 15, '#007568'),
+        textBox('title', escapeHtml(title), 57, 64, 31, '#113e3b'),
         typeof body === 'string'
-          ? textBox('body', escapeHtml(body).replace(/\n/g, '<br>'), 142, 328, 23, '#454157')
+          ? textBox('body', escapeHtml(body).replace(/\n/g, '<br>'), 142, 328, 23, '#233f42')
           : body,
-        textBox('source', footer, 508, 40, 12, '#82798c'),
+        textBox('source', footer, 508, 40, 14, '#4f6968'),
       ],
       script: notes,
     };
@@ -173,7 +216,7 @@ export function buildMaicLesson(concept: Concept, now = Date.now(), personal?: P
       if (activity.kind === 'EXAMPLE' && example) {
         codeSlides(activity.title, activity.body.split(/\r?\n/), footer, notes, activity);
       } else {
-        const chars = Array.from(
+        const pages = lessonPages(
           activity.kind === 'READ'
             ? lessonText({ releaseId: concept.releaseId, excerpt: activity.body }).body
             : activity.body,
@@ -181,11 +224,11 @@ export function buildMaicLesson(concept: Concept, now = Date.now(), personal?: P
         const discussion = ['PREDICT', 'REFLECT'].includes(activity.kind)
           ? activity.body || activity.prompt || undefined
           : undefined;
-        for (let offset = 0; offset < Math.max(1, chars.length); offset += 250) {
-          const last = offset + 250 >= chars.length;
+        for (const [offset, page] of pages.entries()) {
+          const last = offset + 1 === pages.length;
           add(
             activity.title + (offset ? '（续）' : ''),
-            chars.slice(offset, offset + 250).join(''),
+            page,
             footer,
             notes,
             last ? discussion : undefined,
@@ -200,11 +243,10 @@ export function buildMaicLesson(concept: Concept, now = Date.now(), personal?: P
       const footer = archiveUrl(source.title, source.url) + ' · ' + escapeHtml(source.section);
       // Keep all published text; a long evidence card continues on additional slides.
       const { body, sourceStatus } = lessonText(item);
-      const parts = Array.from(body);
-      for (let from = 0; from < Math.max(1, parts.length); from += 250) {
+      for (const [from, page] of lessonPages(body).entries()) {
         add(
           item.title + (from ? '（续）' : ''),
-          parts.slice(from, from + 250).join(''),
+          page,
           footer,
           [source.title, source.edition, source.section, source.url, source.sha256, sourceStatus]
             .filter(Boolean)

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api, isAbort } from './api';
+import { api, canTryApi, isAbort } from './api';
 import { mergeEvents, readSaved, ScopeFence, writeSaved } from './state';
 import type { WorkspaceEvent } from './types';
 
@@ -79,7 +79,7 @@ export function useWorkspaceEvents(workspaceId: string, onChange: () => void) {
   const [events, setEvents] = useState<WorkspaceEvent[]>([]);
   const [cursor, setCursor] = useState(0);
   const [error, setError] = useState<unknown>(null);
-  const [online, setOnline] = useState(navigator.onLine);
+  const [online, setOnline] = useState(canTryApi());
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
   useEffect(() => {
     let live = true;
@@ -97,7 +97,7 @@ export function useWorkspaceEvents(workspaceId: string, onChange: () => void) {
       inFlight = true;
       let delay = 2500;
       try {
-        if (!document.hidden && navigator.onLine) {
+        if (!document.hidden && canTryApi()) {
           const batch = await api.get<WorkspaceEvent[]>(
             `/workspaces/${workspaceId}/events?after=${after}&limit=100`,
             control.signal,
@@ -128,8 +128,8 @@ export function useWorkspaceEvents(workspaceId: string, onChange: () => void) {
       }
     };
     const connection = () => {
-      setOnline(navigator.onLine);
-      if (navigator.onLine && !document.hidden && !inFlight) {
+      setOnline(canTryApi());
+      if (canTryApi() && !document.hidden && !inFlight) {
         clearTimeout(timer);
         void poll();
       }
@@ -194,12 +194,12 @@ export function usePolling(
     }
     let timer: ReturnType<typeof setTimeout> | undefined;
     const advance = () => {
-      if (!loading && !document.hidden && navigator.onLine) {
+      if (!loading && !document.hidden && canTryApi()) {
         action.current();
         setCycle((value) => value + 1);
       }
     };
-    if (!loading && !document.hidden && navigator.onLine) {
+    if (!loading && !document.hidden && canTryApi()) {
       failures.current = failed ? failures.current + 1 : 0;
       timer = setTimeout(advance, Math.min(30000, interval * 2 ** Math.min(failures.current, 4)));
     }

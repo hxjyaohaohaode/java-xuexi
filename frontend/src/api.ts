@@ -1,3 +1,13 @@
+// A device without a network interface can still run the complete local classroom.
+// The browser connectivity hint does not describe the loopback adapter.
+export function canTryApi(hostname = globalThis.location?.hostname) {
+  return (
+    typeof navigator === 'undefined' ||
+    navigator.onLine !== false ||
+    ['localhost', '127.0.0.1', '[::1]'].includes(hostname)
+  );
+}
+
 export class ApiError extends Error {
   constructor(
     public readonly status: number,
@@ -79,7 +89,7 @@ export class ApiClient {
     options: RequestOptions = {},
   ): Promise<T> {
     const mutation = !['GET', 'HEAD'].includes(method);
-    if (mutation && typeof navigator !== 'undefined' && !navigator.onLine)
+    if (mutation && !canTryApi())
       throw new ApiError(
         0,
         'OFFLINE',

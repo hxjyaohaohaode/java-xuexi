@@ -79,7 +79,7 @@
 .maic-reading-copy {
   display: none;
 }
-@container lesson-sheet (max-width: 520px) {
+@container lesson-sheet (max-width: 680px) {
   .personal-sheet > .maic-canvas {
     display: none;
   }

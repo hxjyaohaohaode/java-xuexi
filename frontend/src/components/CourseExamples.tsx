@@ -1,3 +1,4 @@
+import { CodeBlock } from './Code';
 import { useState } from 'react';
 import type { Concept, CourseCompanion } from '../types';
 import { CompilePanel } from './Compiler';
@@ -33,9 +34,11 @@ function Companion({ course, conceptCode }: { course: CourseCompanion; conceptCo
           ) : (
             <h4>{example.title}</h4>
           )}
-          <pre className="course-source" tabIndex={0} aria-label="课程 Java 源码">
-            <code>{example.code.trimEnd()}</code>
-          </pre>
+          <CodeBlock
+            className="course-source"
+            label="课程 Java 源码"
+            source={example.code.trimEnd()}
+          />
           <div className="row wrap course-example-actions">
             <button type="button" aria-expanded={editing} onClick={() => setEditing(!editing)}>
               {editing ? '收起编辑器' : '动手改这段代码'}

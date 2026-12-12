@@ -1,3 +1,4 @@
+import { SlidersHorizontal } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef, useState, useMemo } from 'react';
 import { api, ApiError, isAbort } from '../api';
 import { useWorkspace } from '../context';
@@ -35,6 +36,7 @@ export function PersonalLesson({
   onAttempt,
   courseEvidence,
   refreshAfterAttempt,
+  onRefreshed,
 }: {
   concept: Concept;
   scope: string;
@@ -46,6 +48,7 @@ export function PersonalLesson({
   onAttempt: (attempt: Attempt) => void;
   courseEvidence: Evidence[];
   refreshAfterAttempt?: string;
+  onRefreshed?: () => void;
 }) {
   const { workspace, tick, can } = useWorkspace();
   const endpoint = '/workspaces/' + workspace.id + '/courseware/' + concept.id;
@@ -122,12 +125,18 @@ export function PersonalLesson({
           : await api.request<PersonalCourseware>(
               endpoint,
               'POST',
-              { approach: latest?.requestedApproach || 'AUTO' },
+              {
+                approach: latest?.requestedApproach || 'AUTO',
+                ...(latest ? { continuePlanId: latest.id } : {}),
+              },
               { idempotent: true, signal: control.signal },
             );
       if (ticket !== requestVersion.current || control.signal.aborted) return;
       const checked = validate(saved);
-      if (update) refreshedAttempt.current = refreshAfterAttempt!;
+      if (update) {
+        refreshedAttempt.current = refreshAfterAttempt!;
+        onRefreshed?.();
+      }
       setPlan(checked);
       setError(null);
     }
@@ -151,7 +160,11 @@ export function PersonalLesson({
             await api.request<PersonalCourseware>(
               endpoint,
               'POST',
-              brief ? { approach, brief } : { approach },
+              {
+                approach,
+                ...(brief ? { brief } : {}),
+                ...(plan ? { continuePlanId: plan.id } : {}),
+              },
               { idempotent: true },
             ),
           ),
@@ -184,31 +197,17 @@ export function PersonalLesson({
       {(plan || (error instanceof ApiError && error.status === 409)) && (
         <div className="lesson-settings">
           <div className="lesson-settings-bar">
-            <div>
-              {plan && (
-                <strong>
-                  {strategies[plan.strategy]} · {paces[plan.pace]}
-                </strong>
-              )}
-              {plan?.brief && (
-                <span className="brief-summary">
-                  {plan.brief.interest
-                    ? '本节兴趣 · ' + plan.brief.interest
-                    : '本节要求 · ' + plan.brief.requirements}
-                </span>
-              )}
-              <small className="muted" role="status">
-                {plan ? '个人版本 ' + plan.revision : '本节课件待更新'}
-              </small>
-            </div>
             <button
               ref={briefButton}
+              aria-label={editor ? '收起设置' : '调整兴趣与要求'}
+              title="调整兴趣与要求"
               type="button"
               aria-expanded={editor}
               aria-controls="lesson-brief-editor"
               onClick={() => (editor ? closeEditor() : setEditor(true))}
             >
-              {editor ? '收起设置' : '调整兴趣与要求'}
+              <SlidersHorizontal size={16} />
+              <span>课件设置</span>
             </button>
           </div>
           {editor && (
@@ -237,7 +236,7 @@ export function PersonalLesson({
                 />
               </label>
               <small id="lesson-interest-help" className="muted">
-                用你熟悉的事物来讲这个知识点。{interestLength} / 160
+                {interestLength > 120 && interestLength + ' / 160'}
               </small>
               <label>
                 本节学习要求
@@ -252,7 +251,7 @@ export function PersonalLesson({
                 />
               </label>
               <small id="lesson-requirements-help" className="muted">
-                仅用于这节个人课件。{requirementLength} / 600
+                {requirementLength > 510 && requirementLength + ' / 600'}
               </small>
               <label>
                 教学方式
@@ -306,6 +305,23 @@ export function PersonalLesson({
               updating={generation.busy}
             />
           </Suspense>
+          <div className="lesson-edition">
+            {plan && (
+              <strong>
+                {strategies[plan.strategy]} · {paces[plan.pace]}
+              </strong>
+            )}
+            {plan?.brief && (
+              <span className="brief-summary">
+                {plan.brief.interest
+                  ? '本节兴趣 · ' + plan.brief.interest
+                  : '本节要求 · ' + plan.brief.requirements}
+              </span>
+            )}
+            <small className="muted" role="status">
+              {plan ? '个人版本 ' + plan.revision : '本节课件待更新'}
+            </small>
+          </div>
           <div className="lesson-plan-footer">
             <details className="personal-reasons">
               <summary>为什么这样安排</summary>

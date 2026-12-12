@@ -1,3 +1,6 @@
+import { Landscape } from '../components/Landscape';
+import { BrandMark } from '../components/Interaction';
+import { Syntax } from '../components/Code';
 import { useState } from 'react';
 import { ArrowRight, Braces, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { api } from '../api';
@@ -49,8 +52,10 @@ export function Auth({
   return (
     <div className="auth-layout">
       <section className="auth-story">
+        <Landscape />
         <div className="brand">
-          <span className="brand-mark">{'<T>'}</span>TypeForge
+          <BrandMark />
+          TypeForge
         </div>
         <div>
           <p className="eyebrow">Java · 泛型与类型安全</p>
@@ -71,11 +76,11 @@ export function Auth({
             </div>
             <pre>
               <code>
-                <span className="code-keyword">List</span>
-                {'<? extends Number> source;\n'}
-                <span className="code-keyword">List</span>
-                {'<? super Integer> target;\n\n'}
-                <span className="code-comment">{'// 你能读出什么？又能写入什么？'}</span>
+                <Syntax
+                  source={
+                    'List<? extends Number> source;\nList<? super Integer> target;\n\n// 你能读出什么？又能写入什么？'
+                  }
+                />
               </code>
             </pre>
             <span className="code-foot">先预测，再追溯规则。</span>

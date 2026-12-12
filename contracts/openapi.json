@@ -16000,7 +16000,7 @@
           "M06"
         ],
         "x-status": "implemented",
-        "description": "结合固定发布、当前学习空间内阅读和作答、错题及目标，生成可解释的下一步。只读，不写入掌握度。",
+        "description": "基于实际课程、用户选定的目标及模式、前置关系、待复习时间和本空间判分推荐学习分支。新题判定与账号级独立样本规则一致。",
         "parameters": [
           {
             "name": "id",
@@ -16110,6 +16110,148 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "saveWorkspaceLearningRoute",
+        "summary": "保存个人学习路线与续学位置",
+        "tags": [
+          "M06"
+        ],
+        "x-status": "implemented",
+        "description": "按工作空间归属和固定发布核验所选概念及练习。提交上次读到的 revision。相同内容重试不会递增修订，其他过期写入返回 409。空目标恢复按当前目标自动推荐。",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已执行的真实结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningRouteSettings"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "受控失败，保留用户输入；429返回Retry-After。",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "受控失败，保留用户输入；429返回Retry-After。",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "受控失败，保留用户输入；429返回Retry-After。",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "受控失败，保留用户输入；429返回Retry-After。",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "受控失败，保留用户输入；429返回Retry-After。",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "受控失败，保留用户输入；429返回Retry-After。",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "受控失败，保留用户输入；429返回Retry-After。",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控失败，保留用户输入；429返回Retry-After。",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "受控失败，保留用户输入；429返回Retry-After。",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LearningRouteSettings"
               }
             }
           }
@@ -19105,6 +19247,9 @@
           "attemptId": {
             "type": "string",
             "format": "uuid"
+          },
+          "focus": {
+            "$ref": "#/components/schemas/ClassroomFocus"
           }
         },
         "required": [
@@ -19233,6 +19378,16 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "proposal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClassroomProposal"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -25736,7 +25891,7 @@
           }
         },
         "required": [],
-        "description": "Explicit graded attempts replace the default latest-eight selection. Every reference is derived server-side from an attempt owned by the current user, in this workspace and its fixed release. Caller order is preserved. Omit the request body to retain the latest-eight behavior.",
+        "description": "Explicit graded attempts replace the default latest-eight selection. Every reference is derived server-side from an attempt owned by the current user, in this workspace and its fixed release. Caller order is preserved. Omit the request body to retain the latest-eight behavior. A private uploaded material is included only when its artifactId is explicitly selected.",
         "minProperties": 1
       },
       "EvaluationCaseInput": {
@@ -28065,6 +28220,44 @@
                 "independentCorrectFamilies": {
                   "type": "integer",
                   "minimum": 0
+                },
+                "freshExercise": {
+                  "type": "boolean"
+                },
+                "focus": {
+                  "type": "string",
+                  "enum": [
+                    "TARGET",
+                    "FOUNDATION",
+                    "OTHER"
+                  ]
+                },
+                "missingPrerequisiteIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "reviewDueAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "due": {
+                  "type": "boolean"
+                },
+                "destination": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "practice",
+                    "review",
+                    "lab",
+                    "workshop"
+                  ]
                 }
               },
               "required": [
@@ -28077,20 +28270,30 @@
                 "exerciseId",
                 "readCompleted",
                 "gradedAttempts",
-                "independentCorrectFamilies"
+                "independentCorrectFamilies",
+                "freshExercise",
+                "focus",
+                "missingPrerequisiteIds",
+                "reviewDueAt",
+                "due",
+                "destination"
               ],
               "additionalProperties": false
             }
           },
           "strategyVersion": {
             "type": "string"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/LearningRouteSettings"
           }
         },
         "required": [
           "workspaceId",
           "releaseId",
           "steps",
-          "strategyVersion"
+          "strategyVersion",
+          "settings"
         ],
         "additionalProperties": false
       },
@@ -28243,7 +28446,18 @@
           "brief": {
             "$ref": "#/components/schemas/LessonBrief",
             "description": "Private revocable lesson brief. With snapshotId, creates a new immutable context preserving the selected source revisions; the original snapshot is not changed. Two empty strings withdraw the concept brief."
+          },
+          "continuePlanId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Revalidate the current lesson and retain only its explicitly linked private materials while refreshing graded work. Conflicts on stale lessons or changed material revisions."
           }
+        },
+        "not": {
+          "required": [
+            "snapshotId",
+            "continuePlanId"
+          ]
         }
       },
       "CoursewareStudyInput": {
@@ -28915,6 +29129,185 @@
         },
         "required": [
           "file"
+        ]
+      },
+      "LearningRouteSettings": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "GUIDED",
+              "DIAGNOSE",
+              "APPLY",
+              "REVIEW"
+            ]
+          },
+          "targetIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "bookmark": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "conceptId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "scene": {
+                "type": "string",
+                "enum": [
+                  "read",
+                  "practice",
+                  "map",
+                  "review",
+                  "workshop",
+                  "lab"
+                ]
+              },
+              "exerciseId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "conceptId",
+              "scene",
+              "exerciseId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "revision",
+          "mode",
+          "targetIds",
+          "bookmark"
+        ],
+        "additionalProperties": false
+      },
+      "ClassroomFocus": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "conceptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "scene": {
+            "type": "string",
+            "enum": [
+              "read",
+              "practice",
+              "lab",
+              "workshop",
+              "map",
+              "review"
+            ]
+          },
+          "intent": {
+            "type": "string",
+            "enum": [
+              "GUIDE",
+              "NEXT_STEP",
+              "PROFILE",
+              "WRITE_JAVA",
+              "COMPLETE_JAVA",
+              "REVIEW_JAVA"
+            ]
+          },
+          "includeHistory": {
+            "type": "boolean"
+          },
+          "editor": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "before": {
+                "type": "string",
+                "maxLength": 1600
+              },
+              "selection": {
+                "type": "string",
+                "maxLength": 1200
+              },
+              "after": {
+                "type": "string",
+                "maxLength": 800
+              }
+            },
+            "required": [
+              "before",
+              "selection",
+              "after"
+            ]
+          }
+        },
+        "required": [
+          "conceptId",
+          "scene",
+          "intent",
+          "includeHistory"
+        ]
+      },
+      "ClassroomProposal": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "conceptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "intent": {
+            "type": "string",
+            "enum": [
+              "NEXT_STEP",
+              "PROFILE",
+              "WRITE_JAVA",
+              "COMPLETE_JAVA",
+              "REVIEW_JAVA"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 8000,
+            "minLength": 1
+          },
+          "basis": {
+            "type": "string",
+            "maxLength": 850
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "COURSE",
+              "MODEL_FUNCTION",
+              "MODEL_STRUCTURED"
+            ]
+          }
+        },
+        "required": [
+          "conceptId",
+          "intent",
+          "value",
+          "basis",
+          "origin"
         ]
       }
     }

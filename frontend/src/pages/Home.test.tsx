@@ -1,9 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { api } from '../api';
 import { Home } from './Home';
-import { TestWorkspace, testConcept, testWorkspace } from '../test/workspace';
+import { TestWorkspace, testConcept, testWorkspace, deferred } from '../test/workspace';
 import type { PersonalCourseware } from '../types';
 
 it('freezes selected private material versions and previews the outline before any model work can start', async () => {
@@ -68,6 +68,40 @@ it('freezes selected private material versions and previews the outline before a
     { idempotent: true },
   );
   expect(post).toHaveBeenCalledTimes(2);
-  await user.click(screen.getByRole('button', { name: '进入课堂' }));
+  await user.click(
+    within(screen.getByRole('dialog', { name: '确认学习大纲' })).getByRole('button', {
+      name: '进入课堂',
+    }),
+  );
+  expect(context.openClassroom).toHaveBeenCalledWith(testConcept.id, 'read', undefined);
+});
+
+it('keeps the focused classroom control when the personalized recommendation arrives late', async () => {
+  const route = deferred<{
+    steps: { conceptId: string; title: string; code: string; destination: string }[];
+  }>();
+  const context = { ...testWorkspace(), openClassroom: vi.fn() };
+  vi.spyOn(api, 'get').mockImplementation(async (path) => {
+    if (path.startsWith('/concepts?')) return { items: [testConcept] };
+    if (path.endsWith('/learning-path')) return route.promise;
+    return [];
+  });
+  render(
+    <TestWorkspace value={context}>
+      <Home />
+    </TestWorkspace>,
+  );
+  const section = within(screen.getByRole('region', { name: '继续学习' }));
+  const entry = section.getByRole('button', { name: '进入课堂' });
+  expect(entry).toBeDisabled();
+  route.resolve({
+    steps: [
+      { conceptId: testConcept.id, title: testConcept.title, code: 'G12', destination: 'read' },
+    ],
+  });
+  await section.findByText(/G12 ·/);
+  expect(section.getByRole('button', { name: '进入课堂' })).toBe(entry);
+  expect(entry).toBeEnabled();
+  await userEvent.setup().click(entry);
   expect(context.openClassroom).toHaveBeenCalledWith(testConcept.id, 'read', undefined);
 });

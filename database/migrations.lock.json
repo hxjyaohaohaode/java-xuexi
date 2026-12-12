@@ -17,5 +17,7 @@
   "V016__personal_courseware.sql": "88c65a3d3e7510f3d5508b6920d66f10e460691eb1c2ea06a56f04f2d55d9dfd",
   "V017__courseware_study_runs.sql": "7a9c7fd7efd284a7d49ed1a3f5bc38f97e99a497068e20112f6dde76d49b1288",
   "V018__teaching_review_edits.sql": "7f1288e163fc78869ae389a4daa8dea538e0d943f0dc4f512d565646d9852421",
-  "V019__private_learning_materials.sql": "f2004d60b653856bfc93ddfaeb0b9d421c0b8ef45c461988ed93e87c06011cdd"
+  "V019__private_learning_materials.sql": "f2004d60b653856bfc93ddfaeb0b9d421c0b8ef45c461988ed93e87c06011cdd",
+  "V020__learning_route.sql": "59a93a1d40aab91b5a45a862093829aad163245303c7f49f2d588da32dc934d0",
+  "V021__classroom_assistance.sql": "b925ff40cb52afd039891f08b9ead851a966ad8467c9dde239cec055539edba3"
 }

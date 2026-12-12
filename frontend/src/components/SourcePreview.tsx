@@ -1,3 +1,4 @@
+import { Syntax } from './Code';
 import { useState } from 'react';
 import { Badge, Empty } from './ui';
 import type { ArtifactContent, TextBlock } from '../types';
@@ -10,7 +11,9 @@ function Block({ block }: { block: TextBlock }) {
     case 'CODE':
       return (
         <pre>
-          <code>{block.text}</code>
+          <code>
+            <Syntax source={block.text} />
+          </code>
         </pre>
       );
     case 'QUOTE':
@@ -68,7 +71,9 @@ export function SourcePreview({ content }: { content: ArtifactContent }) {
                 >
                   {element.kind === 'CODE' ? (
                     <pre>
-                      <code>{element.text}</code>
+                      <code>
+                        <Syntax source={element.text} />
+                      </code>
                     </pre>
                   ) : element.kind === 'IMAGE' && element.assetId ? (
                     <PrivateImage
@@ -92,7 +97,9 @@ export function SourcePreview({ content }: { content: ArtifactContent }) {
                 .map((element) =>
                   element.kind === 'CODE' ? (
                     <pre key={element.id}>
-                      <code>{element.text}</code>
+                      <code>
+                        <Syntax source={element.text} />
+                      </code>
                     </pre>
                   ) : (
                     <p className="preserve-text" key={element.id}>
@@ -119,7 +126,9 @@ export function SourcePreview({ content }: { content: ArtifactContent }) {
           {content.nodes.map((node) => (
             <div key={node.id}>
               <strong>{node.label}</strong>
-              <code>{node.typeExpression}</code>
+              <code>
+                <Syntax source={node.typeExpression} />
+              </code>
             </div>
           ))}
         </div>
@@ -159,7 +168,9 @@ export function SourcePreview({ content }: { content: ArtifactContent }) {
           )}
           {typeof block.config.originalSource === 'string' && block.config.originalSource && (
             <pre>
-              <code>{block.config.originalSource}</code>
+              <code>
+                <Syntax source={block.config.originalSource} />
+              </code>
             </pre>
           )}
           <p className="muted small">

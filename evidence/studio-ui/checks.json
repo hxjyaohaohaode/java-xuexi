@@ -1,0 +1,396 @@
+{
+  "jarSha256": "f206b4961dba08045a71ee1a14f4f1069bbc3fabf9d16d4f1bf65624dc9808d7",
+  "frontendInputs": "ab63d1735ba1e2282c5fd81d3834b7177899db0d41033ba4d2760d5634aa7da1",
+  "frontend": {
+    "numTotalTestSuites": 33,
+    "numPassedTestSuites": 33,
+    "numFailedTestSuites": 0,
+    "numTotalTests": 107,
+    "numPassedTests": 107,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "success": true
+  },
+  "java": {
+    "tests": 538,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "count": 25,
+    "reportSha256": "4a34276978bf789c90ff8e755610b8126c93b50768d81fe99433aab315c4c97e"
+  },
+  "dom": {
+    "count": 24,
+    "reportSha256": "57685ce9ef6f7bac8392394201d47730869ac88ce8065d428c626b74394fbf87"
+  },
+  "h2": {
+    "checks": 162,
+    "requests": 263,
+    "engine": "H2 persistent file (not MySQL)"
+  },
+  "mysql": {
+    "checks": 177,
+    "requests": 264,
+    "engine": "MySQL 8.4.13",
+    "mysql-route-guard2": [
+      "G12 then G14 from goal to editable outline, no automatic model or study task",
+      "Phone lesson, route and page picker",
+      "Diagnosis jumps to a specific exercise, server bookmark retains exact question",
+      "Second browser reopens exact practice without original storage",
+      "Incorrect answer to contextual tutor, no implicit file attachments",
+      "Different exercise from the same chapter opens",
+      "Tutor advice updates from one failed attempt to an independently solved variant without resending the answer",
+      "Independent correct variant opens the matching seven-step G12 project",
+      "Changing mode preserves ordered goals and bookmark",
+      "Two browsers reject a stale edit, preserve the draft and explicitly reconcile the latest revision"
+    ],
+    "advice": [
+      {
+        "basis": "本节已判分 1 次，独立答对 0 个题组。最近一次需要订正，换一个类型后可能沿用原判断。先解释错误条件。",
+        "activity": "practice"
+      },
+      {
+        "basis": "本节已判分 2 次，独立答对 1 个题组。已有独立答对的题组。换一个实参，检查能否把规则迁移到新代码。",
+        "activity": "lab"
+      }
+    ],
+    "mysql-coach2": [
+      "tab context preserved",
+      "preference preview, edit, save and revoke",
+      "grounded next activity",
+      "Completion token contrast in both light and dark themes",
+      "completion inserted at cursor and undone",
+      "stale code cannot apply",
+      "review and whole file preview, replace, undo",
+      "phone draft preserved and five viewport widths"
+    ],
+    "completionContrast": {
+      "light": 6.61,
+      "dark": 6.61
+    },
+    "independentSessions": [
+      {
+        "run": 1,
+        "reportSha256": "0b72ff750a582c761b51546780e4d1f4c4345f24b248fa74375f873b5734dd95",
+        "checks": 10,
+        "viewports": 11
+      },
+      {
+        "run": 2,
+        "reportSha256": "0b72ff750a582c761b51546780e4d1f4c4345f24b248fa74375f873b5734dd95",
+        "checks": 10,
+        "viewports": 11
+      },
+      {
+        "run": 3,
+        "reportSha256": "0b72ff750a582c761b51546780e4d1f4c4345f24b248fa74375f873b5734dd95",
+        "checks": 10,
+        "viewports": 11
+      }
+    ],
+    "routeTestSha256": "f9f69b3c523756c8297b41dd4f10320accbabcf8d9c44a6d49d5dcc828a0db91",
+    "nativeSuites": {
+      "mysql-account-assets-verification.json": {
+        "tests": 22,
+        "result": "PASS"
+      },
+      "mysql-content-verification.json": {
+        "tests": 15,
+        "result": "PASS"
+      },
+      "mysql-isolation-verification.json": {
+        "tests": 2,
+        "result": "PASS"
+      },
+      "mysql-v06-modules-verification.json": {
+        "tests": 84,
+        "result": "PASS"
+      }
+    }
+  },
+  "tutorUpgrade": {
+    "result": "PASS",
+    "jarSha256": [
+      "cc0aec20c4a801489a7326a62597a96f1e9c2119f0c547cf31aadbdee9de80ae",
+      "f206b4961dba08045a71ee1a14f4f1069bbc3fabf9d16d4f1bf65624dc9808d7"
+    ],
+    "before": {
+      "legacyAnswer": true,
+      "routeRevision": 1
+    },
+    "upgrade": {
+      "sameUser": true,
+      "sameAnswerAndSources": true,
+      "sameBookmark": true,
+      "newProposal": true
+    },
+    "restart": {
+      "messages": 2,
+      "sameProposal": true
+    }
+  },
+  "courseUpgrade": {
+    "result": "PASS",
+    "beforeSHA256": "72b3e2c9eab204b373919acf624f9ba9b10109b29534a7623abfd1f63ab78329",
+    "afterSHA256": "f206b4961dba08045a71ee1a14f4f1069bbc3fabf9d16d4f1bf65624dc9808d7",
+    "before": {
+      "chapters": 16,
+      "revision": 1
+    },
+    "after": {
+      "originalAccount": true,
+      "sameEdition": true,
+      "samePlan": true,
+      "routeRevision": 1
+    },
+    "restart": {
+      "originalPlan": true,
+      "exactBookmark": true
+    }
+  },
+  "walkthrough": {
+    "durationSeconds": 30.36,
+    "width": 1440,
+    "height": 940,
+    "mode": "EVIDENCE_ONLY",
+    "frames": 759,
+    "webmSha256": "320aaad307f154e9c6e72567ca9f22258b414571dcbf74f76d208bdbfd47a2d5",
+    "mp4Sha256": "c28cf8c48215e85b63b16857958164b851f8b77140716c17501073623f19b3c4"
+  },
+  "programRuntime": {
+    "result": "PASS",
+    "cases": [
+      {
+        "language": "JAVA",
+        "mode": "COMPILE_AND_RUN",
+        "toolchain": "javac 17.0.21.1",
+        "debriefPhase": "RUN",
+        "status": "SUCCEEDED"
+      },
+      {
+        "language": "JAVA",
+        "mode": "COMPILE_AND_RUN",
+        "toolchain": "javac 17.0.21.1",
+        "debriefPhase": "TYPE_WARNING",
+        "status": "SUCCEEDED"
+      },
+      {
+        "language": "PYTHON",
+        "mode": "COMPILE_AND_RUN",
+        "toolchain": "Python 3.10.12",
+        "debriefPhase": "RUN",
+        "status": "SUCCEEDED"
+      }
+    ],
+    "comparedRealJavaRuns": true,
+    "restoredDraftAndOutput": true,
+    "openedTutorDraftFromReceipt": true,
+    "interestPredictionExperiment": {
+      "first": "COMPILE_ERROR",
+      "corrected": "SUCCEEDED",
+      "retainedBothDrafts": true
+    }
+  },
+  "studio": {
+    "result": "PASS",
+    "checks": [
+      "Desktop to 320px with 25 consecutive frame measurements",
+      "Home and gallery, search, keyboard focus vs activation, theme, saved view and reduced motion",
+      "Goal keyboard submission, lesson outline, reading, page controls and responsive layout",
+      "Real PECS reply, exact clipboard, source wrapping, follow-up without submitting or losing draft",
+      "Editor font metrics, both scroll axes, composition events, forced colours and Tab exit",
+      "Fixed Java diagnostic selects the failing line and cannot target a modified draft"
+    ],
+    "errors": [],
+    "maxDuringResize": 320
+  },
+  "classroomProgram": {
+    "mode": "COMPILE_AND_RUN",
+    "language": "JAVA",
+    "output": "5\n",
+    "phase": "SUCCEEDED"
+  },
+  "model": {
+    "name": "Qwen3-0.6B-Q8_0",
+    "finalAI": {
+      "checks": [
+        "tab context preserved",
+        "preference preview, edit, save and revoke",
+        "grounded next activity",
+        "Completion token contrast in both light and dark themes",
+        "completion inserted at cursor and undone",
+        "phone draft preserved and five viewport widths"
+      ],
+      "suggestion": "get(0)",
+      "receipts": [
+        {
+          "status": "COMPLETED",
+          "mode": "MODEL",
+          "usage": {
+            "billingState": "SETTLED",
+            "reservedTokens": 0,
+            "usedTokens": 552
+          },
+          "cleanText": true,
+          "intent": "PROFILE",
+          "origin": "MODEL_STRUCTURED",
+          "error": null,
+          "citations": 1
+        },
+        {
+          "status": "COMPLETED",
+          "mode": "MODEL",
+          "usage": {
+            "billingState": "SETTLED",
+            "reservedTokens": 0,
+            "usedTokens": 686
+          },
+          "cleanText": true,
+          "intent": "NEXT_STEP",
+          "origin": "MODEL_STRUCTURED",
+          "error": null,
+          "citations": 1
+        },
+        {
+          "status": "COMPLETED",
+          "mode": "MODEL",
+          "usage": {
+            "billingState": "SETTLED",
+            "reservedTokens": 0,
+            "usedTokens": 640
+          },
+          "cleanText": true,
+          "intent": "COMPLETE_JAVA",
+          "origin": "MODEL_STRUCTURED",
+          "error": null,
+          "citations": 1
+        }
+      ]
+    },
+    "authoring": {
+      "checks": [
+        "review catches the rejected upper bound write and gives a counterexample",
+        "whole program includes List import, replaces the draft only after confirmation and supports undo"
+      ],
+      "suggestion": null,
+      "receipts": [
+        {
+          "status": "COMPLETED",
+          "mode": "MODEL",
+          "usage": {
+            "billingState": "SETTLED",
+            "reservedTokens": 0,
+            "usedTokens": 650
+          },
+          "cleanText": true,
+          "intent": "REVIEW_JAVA",
+          "origin": "COURSE",
+          "error": null,
+          "citations": 1
+        },
+        {
+          "status": "COMPLETED",
+          "mode": "MODEL",
+          "usage": {
+            "billingState": "SETTLED",
+            "reservedTokens": 0,
+            "usedTokens": 680
+          },
+          "cleanText": true,
+          "intent": "WRITE_JAVA",
+          "origin": "MODEL_STRUCTURED",
+          "error": null,
+          "citations": 1
+        }
+      ],
+      "outcomes": [
+        {
+          "task": "REVIEW_JAVA",
+          "answer": "课程规则复核了上界列表的整数写入。请对照下方反例检查实际变量的声明。",
+          "status": "COMPLETED",
+          "originalIntact": true
+        },
+        {
+          "task": "WRITE_JAVA",
+          "answer": "模型说明未通过格式检查。请先预测示例的输出，再决定是否载入。",
+          "status": "COMPLETED",
+          "originalIntact": true,
+          "undone": true
+        }
+      ]
+    },
+    "completionContrast": {
+      "light": 6.61,
+      "dark": 6.61
+    },
+    "courseReview": {
+      "status": "COMPLETED",
+      "sourceState": "CURRENT",
+      "mode": "MODEL",
+      "evidence": 1,
+      "courseCorrection": true,
+      "savedAsDraft": true
+    }
+  },
+  "combinedPreview": {
+    "diagnosticLine": 3,
+    "selectionAndGutterAgree": true,
+    "modelEnabled": true,
+    "fixedProgramOutput": 42,
+    "hostBinding": "127.0.0.1",
+    "hostPort": 18780,
+    "cleanShutdown": true
+  },
+  "initialProgramCheck": {
+    "result": "FAIL",
+    "stage": "classroom code completion run",
+    "error": "COMPILER_HTTP_ERROR",
+    "separateRepeat": "PASS",
+    "runtimeReportSha256": "dc3bab5532ae00da89e1c3f07c566bbbdb1a6b73af47fe6287461cbdbb8c8889"
+  },
+  "previousPackage": "86a71e6a375b6efcfd479bdb8df0aa38503fad6ac8fecd2ec58df17b1dbf5736",
+  "npmAudit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 73,
+      "dev": 172,
+      "optional": 71,
+      "peer": 11,
+      "peerOptional": 0,
+      "total": 244
+    }
+  },
+  "screenshots": {
+    "answer.png": "fd70fabf6cd283fed1f148ba187988aa2eb1d298fca1d308950d8db84fe74677",
+    "auth.png": "cc6c8995dd8b4f457a8b4d2c475e063e146ebc8665f1f9726a14c9a457e5cab7",
+    "code-review.png": "aaafc8d79aa4d5d6a31fdd43bf0da97d6de3dd53ca3ebf68423e1c73f7972a4d",
+    "code.png": "2a133652497e5e060cf3f90a633de9cb3865489a0136a67cf9dbe045469f734e",
+    "diagnostic.png": "9ac084083f4a742067052c8eaa25d0f58e118f43fdb21009ac1156c1773897d3",
+    "gallery.png": "a82bb3627a961ee9c015dbd92881404f01b7d2722f961d654cd70de14df8c52d",
+    "home.png": "1aef1c27bd8774133ae4e9ece45e79a498828a903c1af8d594dc4a9af8adaf16",
+    "lesson.png": "662e91f60548810d579895e156f9e1e76fc1ced0508654a658940b84f136a6f8",
+    "model-code.png": "fbc8a040afee5de766d4addc37482cb6b85553dff2a4c0ef92568532121536a7",
+    "model-next.png": "78ef6f65c7f4ed309920933124d0c57ff6d6a64b8d8316b274e416fdabba47fe",
+    "model-review.png": "b95a44db4aa02e19c6361261812abd1f1e68fc568b9826e8f86381c0344601f2",
+    "model-write.png": "80a8256841d6a2956ff2689aa707acee75c6733dc1d5edf2fda51b6346803a6b",
+    "night.png": "6cf5b26cdb0494c10282966d8999a0ba5bd4e677212539dd83d417c45b8e97ea",
+    "phone-home.png": "d161c587c39a7c69c929e0b4c01d476b34d381b1b2facf1cb908986b48148165",
+    "phone.png": "bfe9485e948c0cb81f43ae5e4b7b351185f69d0487a2eeb0059201042ef31327",
+    "prior-answer.png": "a0df81aee1db783916c4ac4c2f23383d5ce788e96d9012f4f0ee15fb47d55b5d",
+    "prior-auth.png": "2114eaf99863b57aca5861a02e48212bc9434666c871b265905650fa9656a359",
+    "prior-code.png": "ac0d282a098d03cafd34a37549bf6124d2e0166b86c43bb63024b9117dcd159e",
+    "prior-home.png": "07e325a2157491b0595d6157865ff33200bb9122d2b7b5209b8618dac3dee086",
+    "prior-lesson.png": "32274cf420a7d8b873c1a492509f6c2cb48c34bfa2389d6e4a41821c9f5c67c4",
+    "prior-phone-home.png": "49eb888d61c8c530ee0a7782c73fc982cc9f8854d07540315b85c291baa7ee65",
+    "prior-phone.png": "2d0fd49e2fd3a8880d4892827baa4556853d492841d66754357f1581e126e6bf"
+  }
+}

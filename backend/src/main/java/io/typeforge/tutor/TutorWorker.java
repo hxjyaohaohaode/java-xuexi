@@ -49,7 +49,8 @@ public final class TutorWorker {
             TutorAnswerProvider.Prompt prompt;
             if(saved!=null) prompt=saved.prompt();
             else {
-                var evidence=search.search(ticket.releaseId(),turn.searchText(),service.teachingConcept(turn),4).items();
+                var scope=service.retrieval(ticket,turn);
+                var evidence=search.search(ticket.releaseId(),scope.query(),scope.concept(),4).items();
                 prompt=service.prepare(ticket,evidence,turn);
                 if(turn.runId()!=null) saved=service.recovered(ticket);
             }

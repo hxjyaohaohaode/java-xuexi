@@ -1,0 +1,9 @@
+{
+  "result": "FAIL",
+  "question": "PECS 中为什么 List<? extends Number> 可以读出 Number，却不能安全写入 Integer？给一个编译反例。",
+  "scope": "G12, one synthetic MODEL conversation. Checks the observed hierarchy error, sources, metering and saved text. Does not certify arbitrary claims.",
+  "jarSha256": "cc0aec20c4a801489a7326a62597a96f1e9c2119f0c547cf31aadbdee9de80ae",
+  "reportedStatus": "FAILED",
+  "concurrentMysqlRoute": "Test did not finish within 180 seconds",
+  "mysqlHttpSmoke": "PASS"
+}

@@ -171,7 +171,7 @@ public class WorkspaceService implements WorkspaceAccess, WorkspaceContextStore 
     public Context createLessonContext(UUID owner,UUID workspace,List<UUID> attemptIds,Reference lessonMemory) {
         return createLessonContext(owner,workspace,attemptIds,lessonMemory,null);
     }
-    private Context createLessonContext(UUID owner,UUID workspace,List<UUID> attemptIds,Reference lessonMemory,List<UUID> artifactIds) {
+    public Context createLessonContext(UUID owner,UUID workspace,List<UUID> attemptIds,Reference lessonMemory,List<UUID> artifactIds) {
         if(artifactIds!=null && (artifactIds.size()>8 || artifactIds.stream().anyMatch(java.util.Objects::isNull)
             || new HashSet<>(artifactIds).size()!=artifactIds.size())) throw DomainException.invalid("Select at most eight distinct source documents");
         if (lessonMemory!=null && !lessonMemory.kind().equals("MEMORY")) throw DomainException.invalid("Invalid lesson memory");
@@ -181,17 +181,23 @@ public class WorkspaceService implements WorkspaceAccess, WorkspaceContextStore 
         return tx.execute(status -> {
             var current=lockOwned(owner,workspace);
             var refs=new ArrayList<Reference>();
-            jdbc.query("SELECT id,revision,goal_text,acceptance,status FROM learning_goal WHERE workspace_id=? AND origin_kind='LEARNER' AND status='ACTIVE' ORDER BY created_at,id LIMIT 20",rs -> {
+            jdbc.query("SELECT * FROM (SELECT id,revision,goal_text,acceptance,status,created_at FROM learning_goal WHERE workspace_id=? AND origin_kind='LEARNER' AND status='ACTIVE' ORDER BY created_at DESC,id DESC LIMIT 20) recent_goals ORDER BY created_at,id",rs -> {
                 refs.add(new Reference("GOAL",UUID.fromString(rs.getString("id")),rs.getInt("revision"),json.hash(Map.of("text",rs.getString("goal_text"),"acceptance",json.tree(rs.getString("acceptance"))))));
             },workspace.toString());
-            jdbc.query("SELECT id,revision,content_json FROM learner_memory WHERE workspace_id=? AND status='ACTIVE' AND kind NOT LIKE 'LESSON:%' AND (expires_at IS NULL OR expires_at>?) ORDER BY created_at,id LIMIT ?",rs -> {
+            jdbc.query("SELECT * FROM (SELECT id,revision,content_json,created_at FROM learner_memory WHERE workspace_id=? AND status='ACTIVE' AND kind NOT LIKE 'LESSON:%' AND (expires_at IS NULL OR expires_at>?) ORDER BY created_at DESC,id DESC LIMIT ?) recent_memories ORDER BY created_at,id",rs -> {
                 refs.add(new Reference("MEMORY",UUID.fromString(rs.getString("id")),rs.getInt("revision"),json.hash(json.tree(rs.getString("content_json")))));
             },workspace.toString(),Timestamp.from(clock.instant()),lessonMemory==null?20:19);
             if (lessonMemory!=null) {
                 validateReferences(owner,workspace,List.of(lessonMemory));
                 refs.add(lessonMemory);
             }
-            if(artifactIds==null) jdbc.query("SELECT a.id,r.revision,r.content_hash FROM learning_artifact a JOIN artifact_revision r ON r.artifact_id=a.id AND r.revision=a.current_revision WHERE a.workspace_id=? AND r.review_status<>'STALE' ORDER BY a.created_at DESC,a.id LIMIT 16",rs -> {
+            // A private upload is never implicitly selected by a generic context or a tutor turn.
+            if(artifactIds==null) jdbc.query("""
+                SELECT a.id,r.revision,r.content_hash FROM learning_artifact a JOIN artifact_revision r
+                ON r.artifact_id=a.id AND r.revision=a.current_revision WHERE a.workspace_id=? AND r.review_status<>'STALE'
+                AND NOT EXISTS (SELECT 1 FROM private_learning_material m WHERE m.artifact_id=a.id)
+                ORDER BY a.created_at DESC,a.id LIMIT 16
+                """,rs -> {
                 refs.add(new Reference("ARTIFACT",UUID.fromString(rs.getString("id")),rs.getInt("revision"),rs.getString("content_hash")));
             },workspace.toString());
             else for(UUID artifact:artifactIds) {
@@ -466,7 +472,7 @@ public class WorkspaceService implements WorkspaceAccess, WorkspaceContextStore 
     }
     public List<Memory> memories(UUID owner,UUID workspace) {
         requireOwned(owner,workspace);
-        return jdbc.query("SELECT * FROM learner_memory WHERE workspace_id=? ORDER BY created_at,id LIMIT 100",(rs,n)->memoryRow(rs,workspace),workspace.toString());
+        return jdbc.query("SELECT * FROM (SELECT * FROM learner_memory WHERE workspace_id=? ORDER BY created_at DESC,id DESC LIMIT 100) recent ORDER BY created_at,id",(rs,n)->memoryRow(rs,workspace),workspace.toString());
     }
     private Memory memory(UUID owner,UUID workspace,UUID id) {
         requireOwned(owner,workspace);

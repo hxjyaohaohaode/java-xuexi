@@ -1,0 +1,86 @@
+{
+  "result": "PASS",
+  "checks": [
+    "G12 then G14 from goal to editable outline, no automatic model or study task",
+    "Phone lesson, route and page picker",
+    "Diagnosis jumps to a specific exercise, server bookmark retains exact question",
+    "Second browser reopens exact practice without original storage",
+    "Incorrect answer to contextual tutor, no implicit file attachments",
+    "Different exercise from the same chapter opens",
+    "Independent correct variant opens the matching seven-step G12 project",
+    "Changing mode preserves ordered goals and bookmark",
+    "Two browsers reject a stale edit, preserve the draft and explicitly reconcile the latest revision"
+  ],
+  "errors": [],
+  "viewports": [
+    {
+      "scene": "home",
+      "width": 320,
+      "height": 900,
+      "extra": 0
+    },
+    {
+      "scene": "home",
+      "width": 390,
+      "height": 900,
+      "extra": 0
+    },
+    {
+      "scene": "home",
+      "width": 768,
+      "height": 900,
+      "extra": -15
+    },
+    {
+      "scene": "home",
+      "width": 1366,
+      "height": 900,
+      "extra": -15
+    },
+    {
+      "scene": "classroom",
+      "width": 320,
+      "height": 880,
+      "extra": 0
+    },
+    {
+      "scene": "classroom",
+      "width": 390,
+      "height": 880,
+      "extra": 0
+    },
+    {
+      "scene": "classroom",
+      "width": 768,
+      "height": 880,
+      "extra": -15
+    },
+    {
+      "scene": "classroom",
+      "width": 1366,
+      "height": 880,
+      "extra": -15
+    },
+    {
+      "scene": "answered",
+      "width": 320,
+      "height": 800,
+      "extra": 0
+    },
+    {
+      "scene": "answered",
+      "width": 1366,
+      "height": 900,
+      "extra": -15
+    },
+    {
+      "scene": "home-dark-preference",
+      "width": 390,
+      "height": 844,
+      "extra": 0
+    }
+  ],
+  "browser": "159.0.8154.6",
+  "browserOnline": true,
+  "jarSha256": "cc0aec20c4a801489a7326a62597a96f1e9c2119f0c547cf31aadbdee9de80ae"
+}

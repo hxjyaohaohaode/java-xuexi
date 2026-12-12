@@ -1,0 +1,751 @@
+/* Keep the primary task and the next decision in the same viewport. */
+.sidebar {
+  padding: 16px 12px;
+}
+.sidebar .brand {
+  margin-bottom: 16px;
+}
+.sidebar-quick-actions {
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.sidebar-quick-actions :is(a, button),
+.sidebar nav a,
+.sidebar-bottom > a {
+  min-height: 36px;
+  padding: 7px 12px;
+}
+.sidebar .nav-advanced a {
+  min-height: 34px !important;
+}
+@media (min-width: 761px) {
+  .topbar {
+    height: 49px;
+    padding-inline: 24px;
+  }
+  .page {
+    padding: 20px 24px 36px;
+  }
+  .route-learn .page {
+    padding: 12px 20px 32px;
+  }
+}
+.learning-home {
+  max-width: 1104px;
+}
+.learning-home .home-hero {
+  max-width: 920px;
+  text-align: left;
+  margin: 4px auto 24px;
+  padding: 0;
+}
+.study-title,
+.next-action,
+.route-tools,
+.last-route,
+.route-trail,
+.lesson-forward,
+.mentor-actions,
+.link-route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.study-title {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.home-hero .study-title h1 {
+  font-size: 21px;
+  letter-spacing: 0;
+  line-height: 1.45;
+  margin: 0;
+  font-weight: 600;
+}
+.study-title > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.learning-home .goal-composer {
+  padding: 12px 16px 8px;
+  border: 1px solid var(--input-border);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px #161b4106;
+}
+.learning-home .goal-composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.learning-home .goal-composer textarea {
+  min-height: 56px;
+  width: 100%;
+  max-width: 100%;
+  max-height: 35dvh;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: vertical;
+  margin: 0;
+  padding: 4px;
+}
+.goal-composer textarea::placeholder {
+  color: var(--muted);
+}
+.goal-composer .composer-context {
+  margin: 4px 0;
+  align-items: center;
+  gap: 4px;
+}
+.goal-composer .context-chip {
+  max-width: 100%;
+  padding: 4px 8px;
+  min-height: 28px;
+  border: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.composer-context button.context-chip:hover,
+.route-trail button:hover,
+.mentor-actions button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.goal-composer .topic-switch {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.auto-note {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 6px 0;
+}
+.goal-composer .composer-toolbar small {
+  font-size: 12px;
+}
+.prompt-suggestions {
+  margin-top: 8px;
+  justify-content: start;
+  gap: 4px;
+}
+.prompt-suggestions button {
+  border: none;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.learning-home .section-heading {
+  align-items: center;
+  margin: 0 0 10px;
+  gap: 8px;
+}
+.learning-home .section-heading :is(h1, h2) {
+  font-size: 17px;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.learning-home .section-heading p {
+  margin-top: 4px;
+}
+.home-continuation {
+  max-width: 920px;
+  margin: 0 auto 24px;
+}
+.route-tools button,
+.route-settings,
+.route-pin,
+.lesson-forward button,
+.mentor-actions button,
+.receipt-followup button {
+  font-size: 12px;
+  min-height: 34px;
+  padding: 6px 9px;
+  box-shadow: none;
+  border-radius: 7px;
+  white-space: normal;
+  line-height: 1.5;
+}
+.route-tools .route-settings,
+.route-tools .route-pin {
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+}
+.route-tools .route-settings:hover,
+.route-tools .route-pin:hover {
+  background: var(--accent-soft);
+}
+.route-notice {
+  font-size: 12px;
+  color: var(--muted);
+}
+.next-action {
+  border-inline-start: 3px solid var(--accent);
+  background: var(--surface);
+  padding: 12px 16px;
+  justify-content: space-between;
+  border-radius: 2px 10px 10px 2px;
+}
+.next-action div {
+  min-width: 0;
+  flex: 1 1 220px;
+  overflow-wrap: anywhere;
+}
+.next-action small,
+.next-action p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.next-action small {
+  color: var(--accent);
+  margin-right: 12px;
+}
+.next-action h3 {
+  display: inline;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+.next-action p {
+  margin: 4px 0 0;
+  line-height: 1.6;
+}
+.next-action .primary {
+  font-size: 13px;
+  padding: 8px 14px;
+  min-height: 36px;
+  border-radius: 8px;
+}
+.last-route,
+.route-trail {
+  margin-top: 6px;
+  gap: 4px 10px;
+}
+.last-route button,
+.route-trail button {
+  font-size: 12px;
+  min-height: 32px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  padding: 4px 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  max-width: 100%;
+}
+.route-trail button span {
+  font:
+    12px Consolas,
+    monospace;
+  color: var(--muted);
+}
+.route-trail button:last-child {
+  margin-left: auto;
+  color: var(--accent);
+}
+.course-catalog .catalog-filters {
+  margin-bottom: 12px;
+  gap: 6px;
+}
+.catalog-filters button {
+  font-size: 12px;
+}
+.link-route {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 8px 0 12px;
+}
+.route-editor {
+  display: grid;
+  gap: 12px;
+}
+.route-editor fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.route-editor legend {
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0;
+  margin: 0 0 8px;
+}
+.route-editor p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.route-editor :is(.route-modes, .route-topics) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.route-editor .route-modes button,
+.route-editor .route-topics button {
+  justify-content: start;
+  min-height: 36px;
+  padding: 8px 12px;
+  text-align: left;
+  line-height: 1.5;
+  font-size: 13px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.route-editor .route-modes button {
+  display: grid;
+  gap: 4px;
+}
+.route-editor .route-modes small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.route-editor .route-topics span {
+  min-width: 24px;
+  text-align: center;
+  font:
+    12px Consolas,
+    monospace;
+}
+.route-editor button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.route-editor .text-button {
+  margin-top: 4px;
+  font-size: 12px;
+}
+/* The open lesson, not a duplicate course banner, gets the full width. */
+.classroom-header {
+  margin-bottom: 8px;
+  gap: 10px;
+}
+.classroom-header .classroom-kicker {
+  display: none;
+}
+.classroom-header h1 {
+  font-size: 16px;
+  letter-spacing: 0;
+  margin: 0;
+}
+.classroom-header .classroom-tools button,
+.classroom-next .classroom-tools button {
+  padding: 5px 8px;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  min-height: 32px;
+}
+.classroom-next {
+  gap: 8px;
+  margin: 0 0 12px;
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 12px;
+  background: var(--accent-soft);
+}
+.classroom-next > div:first-child {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-width: 0;
+}
+.classroom-next .classroom-kicker,
+.classroom-next p {
+  margin: 0;
+  font-size: 12px;
+}
+.classroom-next strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.classroom-next .classroom-tools {
+  flex-shrink: 0;
+  gap: 4px;
+}
+.classroom-route em {
+  font-size: 11px;
+  font-style: normal;
+  color: var(--accent);
+  margin-left: 8px;
+}
+#classroom-route {
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-radius: 10px;
+}
+.close-route {
+  float: right;
+  font-size: 12px;
+}
+.classroom-tools .mobile-route {
+  display: none;
+}
+.classroom-stage,
+.classroom-helper {
+  border: none;
+  border-radius: 10px;
+  box-shadow: none;
+  padding: 16px;
+}
+.classroom-helper {
+  top: 60px;
+  max-height: calc(100dvh - 76px);
+}
+.classroom .classroom-lesson,
+.classroom .classroom-helper-head {
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.classroom-lesson > div:first-child,
+.classroom-helper-head > div:first-child {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.classroom-lesson .classroom-kicker,
+.classroom-helper-head p {
+  font-size: 12px;
+  margin: 0;
+}
+.classroom .classroom-lesson h2,
+.classroom .classroom-helper-head h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.classroom-lesson .classroom-tools button,
+.classroom-helper-head .icon-button {
+  min-height: 32px;
+  font-size: 12px;
+  padding: 5px;
+}
+.classroom .classroom-scenes,
+.classroom .classroom-tool-tabs,
+.classroom .classroom-reading-modes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 0;
+  max-width: 100%;
+}
+.classroom .classroom-scenes button,
+.classroom .classroom-reading-modes button,
+.classroom .classroom-tool-tabs button {
+  flex: 0 0 auto;
+  font-size: 13px;
+  padding: 7px 10px;
+  gap: 5px;
+  min-height: 36px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--muted);
+}
+.classroom .classroom-scenes button[aria-current],
+.classroom .classroom-reading-modes button[aria-pressed='true'],
+.classroom .classroom-tool-tabs button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.classroom .classroom-reading-modes {
+  border: 0;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.classroom .classroom-reading-modes button {
+  font-size: 12px;
+  min-height: 30px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 0;
+}
+.classroom .classroom-reading-modes button[aria-pressed='true'] {
+  background: var(--accent-soft);
+}
+.classroom .lesson-settings {
+  margin: 0 0 12px;
+}
+.lesson-settings-bar > div {
+  display: flex;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  flex: 1;
+  min-width: 0;
+}
+.lesson-settings-bar .brief-summary {
+  font-size: 12px;
+  line-height: 1.65;
+  max-width: 100%;
+  color: var(--muted);
+}
+.lesson-settings-bar button {
+  border: 0;
+  color: var(--accent);
+  background: none;
+  padding: 4px 6px;
+  min-height: 32px;
+  font-size: 12px;
+}
+.classroom .maic-lesson {
+  gap: 10px;
+}
+.classroom .maic-controls select,
+.classroom .maic-controls .maic-counter {
+  font-size: 12px;
+}
+.classroom .maic-sheet {
+  border-radius: 8px;
+}
+.maic-page-list button {
+  min-height: 56px;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+}
+.maic-page-list button[aria-current='page'] {
+  box-shadow: none;
+}
+.maic-page-list small {
+  font-size: 11px;
+}
+.maic-page-list strong {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+.maic-thumbnail-art {
+  display: none;
+}
+.classroom .classroom-tool-tabs button {
+  flex: 1;
+  min-width: 0;
+}
+.lesson-conversation .conversation-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+.lesson-conversation .conversation-toolbar .field {
+  flex: 1 1 105px;
+  min-width: 0;
+}
+.lesson-conversation .conversation-toolbar select {
+  font-size: 12px;
+  min-height: 36px;
+  width: 100%;
+  padding: 6px 4px;
+}
+.mentor-actions,
+.lesson-forward,
+.receipt-followup {
+  margin: 10px 0;
+  gap: 4px;
+  justify-content: start;
+}
+.mentor-actions button,
+.lesson-forward button {
+  padding: 6px 8px;
+  border: 0;
+  color: var(--accent);
+  background: var(--soft);
+}
+.mentor-sources {
+  max-height: 170px;
+  overflow: auto;
+}
+.mentor-sources label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.lesson-conversation .empty {
+  padding: 12px 0;
+}
+.lesson-conversation .empty h3 {
+  font-size: 15px;
+}
+.lesson-conversation .empty p {
+  font-size: 13px;
+}
+.lesson-conversation .empty svg {
+  display: none;
+}
+.lesson-conversation .composer textarea {
+  min-height: 84px;
+  font-size: 14px;
+}
+@container (max-width:710px) {
+  .classroom .maic-lesson {
+    display: block;
+  }
+  .classroom .maic-lesson .maic-page-list {
+    display: none;
+  }
+  .classroom .maic-lesson[data-pages-open='true'] .maic-page-list {
+    display: flex;
+    margin-bottom: 8px;
+    max-height: 144px;
+  }
+  .classroom .maic-lesson .maic-page-list button {
+    flex: 0 0 128px;
+  }
+  .classroom .maic-controls .maic-page-toggle {
+    display: inline-flex;
+  }
+  .classroom .maic-lesson > * {
+    margin-bottom: 10px;
+  }
+  .classroom .classroom-scenes button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .learning-home .home-hero {
+    margin: 0 0 16px;
+  }
+  .home-hero .study-title h1 {
+    font-size: 19px;
+  }
+  .learning-home .goal-composer {
+    padding: 10px;
+  }
+  .goal-composer .composer-context {
+    gap: 4px;
+  }
+  .goal-composer .context-chip {
+    min-height: 34px;
+    font-size: 12px;
+  }
+  .home-continuation {
+    margin-bottom: 20px;
+  }
+  .next-action {
+    padding: 10px 12px;
+    align-items: center;
+  }
+  .next-action div {
+    flex-basis: 150px;
+  }
+  .next-action .primary {
+    padding: 8px 10px;
+  }
+  .route-trail button,
+  .last-route button {
+    min-height: 36px;
+  }
+  .route-trail button:last-child {
+    margin-left: 0;
+  }
+  .classroom-stage {
+    padding: 4px 0 12px;
+  }
+  .classroom .classroom-tools .mobile-route {
+    display: inline-flex;
+  }
+  .classroom .classroom-lesson .classroom-tools {
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+  .classroom .classroom-lesson .classroom-tools button {
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .classroom .classroom-scenes {
+    justify-content: space-between;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .classroom .classroom-scenes button {
+    font-size: 12px;
+    padding: 7px 3px;
+    min-height: 38px;
+  }
+  .classroom .classroom-scenes svg {
+    display: none;
+  }
+  .classroom .classroom-reading-modes button {
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .classroom .lesson-settings-bar {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .classroom .lesson-settings-bar strong,
+  .classroom .lesson-settings-bar small {
+    font-size: 11px;
+  }
+  .classroom .lesson-settings-bar button {
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .classroom .maic-controls .icon-button {
+    min-height: 36px;
+    min-width: 32px;
+    padding: 4px;
+  }
+  .classroom .maic-controls .maic-counter {
+    font-size: 11px;
+  }
+  .classroom .maic-controls select {
+    min-width: 0;
+    font-size: 12px;
+  }
+  .classroom .maic-reading-copy {
+    padding: 16px;
+  }
+  .classroom-helper {
+    max-height: none;
+    top: auto;
+  }
+  .route-editor .route-topics button {
+    padding: 6px;
+    gap: 4px;
+    min-height: 42px;
+  }
+}
+@media (max-width: 420px) {
+  .route-editor .route-topics,
+  .route-editor .route-modes {
+    grid-template-columns: 1fr;
+  }
+  .classroom .classroom-lesson .classroom-tools svg {
+    display: none;
+  }
+  .learning-home .prompt-suggestions {
+    overflow: visible;
+    flex-wrap: wrap;
+  }
+  .prompt-suggestions button {
+    padding: 4px;
+    font-size: 11px;
+  }
+}

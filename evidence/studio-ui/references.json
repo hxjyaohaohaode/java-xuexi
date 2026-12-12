@@ -1,0 +1,568 @@
+{
+  "archives": [
+    {
+      "repo": "bilalgursen/liquid-glass",
+      "sha": "7780238992b64e7938f45a8273a42c84c7e68f1c",
+      "filteredFiles": 210
+    },
+    {
+      "repo": "DavidHDev/react-bits",
+      "sha": "c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3",
+      "filteredFiles": 2794
+    },
+    {
+      "repo": "uiverse-io/galaxy",
+      "sha": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+      "filteredFiles": 3803
+    }
+  ],
+  "liquidGlass": [
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/tabs",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-tabs.tsx",
+      "sha256": "0f891be29507b71eca623f0801c62496c867de42ec7b0fb34f330655a97b714a"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/button",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-button.tsx",
+      "sha256": "0d54e0b64d1592c38bad8e8f00254e37d3df82fb99ec846149068fcff24d31ad"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/action-button",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-action-button.tsx",
+      "sha256": "0102d59b4496aa6b6057c416925239fb8d671f9becc4e7285b401ef701fb9031"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/badge",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-badge.tsx",
+      "sha256": "6ddc49e9e538bce5379dd4251117eb9ebaf9294e4c4df7a2149ba1e76350553f"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/slide-to-confirm",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-slide-to-confirm.tsx",
+      "sha256": "2df8cde0ca4f612da9d3335eaee646ed53b3f469426d769024f6f42f9c0705b1"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/card",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-card.tsx",
+      "sha256": "83cd1eb12d5e887bcd04331e3adc87a2d1ad0526c87276af31f4fa17269a3259"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/slider",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/controls/RangeSlider.tsx",
+      "sha256": "669b9fcdc2b75c26f467dfa8559fa88aa3c377089e77270ae6e58eeefdc4d496"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/switch",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/controls/Switch.tsx",
+      "sha256": "68242fa544831deb1a6b0469a8b35d9588f4d8c0077181864bf5946b9d77a7eb"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/checkbox",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/controls/Checkbox.tsx",
+      "sha256": "3e81f40eddb35b868473ef1c316ae33ec906f7c5dc17280822b3e2ae1e600a97"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/select",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-select.tsx",
+      "sha256": "c8980ad251e0508c926aeef0f64af637309c491575e7dfa01da1f5a48f27a81f"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/button-group",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-button-group.tsx",
+      "sha256": "f99e019b723401232abedbfe4b38e68a14d97535a3dc7847fbda38ec632bab40"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/dropdown-menu",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-dropdown-menu.tsx",
+      "sha256": "3677db296c51e34f1adecdd79999e08080cc4292e0af9508627b41c673ccfbdd"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/popover",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-popover.tsx",
+      "sha256": "24996955c33077faf5d89ebd3b4f23b3194a5b3ac46574d871c97ed4dd17bcd4"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/menu",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-menu.tsx",
+      "sha256": "9e8d9e2726cb4c61b051b1067da73673c0fa055139bca3e8ea345af5901dea4f"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/search",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-search.tsx",
+      "sha256": "e430146734e680e55fa38eaae2b621b3d5ee2ba9b16271a0050f97d75c334c3d"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/input",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-input.tsx",
+      "sha256": "0916056573e6857833f7a98a24b94fec05415ce051176f62d8fb8ba129c0e561"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/dialog",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-dialog.tsx",
+      "sha256": "3db42b3fd6df4f6538f165bcb7c0f1af31a883702b4125c1f21d63ba5a8c4512"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/accordion",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-accordion.tsx",
+      "sha256": "02fe8684de1df4c76468433c6d549294a7346fd9f185860d5911e8686dacc7fc"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/toast",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-toast.tsx",
+      "sha256": "6e5bf343be7a9d6f1c199596bba4b336f6b32bcfba27f12fd8f59ccc370d79b3"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/date-reel",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-date-reel.tsx",
+      "sha256": "0a626cf3ae9335b9de131e343a258ecf6995d970562b737e7952bdf0a86ba464"
+    },
+    {
+      "page": "https://liquidglass.onemorethink.dev/docs/sweep",
+      "source": "https://github.com/bilalgursen/liquid-glass/blob/7780238992b64e7938f45a8273a42c84c7e68f1c/src/components/liquid-glass/glass-sweep.ts",
+      "sha256": "f093276ab12676b8aea4507eb65b6b5bcb73a074addd921e1a72afcb089ed839"
+    }
+  ],
+  "reactBits": [
+    {
+      "page": "https://reactbits.dev/components/stack",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/Stack/Stack.tsx",
+      "sha256": "eaf18f5c097dd60eddf838b0094b4b270129b3eeb1da7754169ca65bcccb0e12"
+    },
+    {
+      "page": "https://reactbits.dev/components/dock",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/Dock/Dock.tsx",
+      "sha256": "c22727d1dbf6f08f0c2f8ec2e296c98b3ce7027a426c69a714a2f2466ac4f9c5"
+    },
+    {
+      "page": "https://reactbits.dev/components/spotlight-card",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/SpotlightCard/SpotlightCard.tsx",
+      "sha256": "581d8859b8b780a61f3710b5d39b9e37a365742626cf30858a5fdbfbfb4d8807"
+    },
+    {
+      "page": "https://reactbits.dev/components/border-glow",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/BorderGlow/BorderGlow.tsx",
+      "sha256": "c82d57303c9f082c838fdfb17dfc2cfa5162c664bb89d794dda5409d169c9043"
+    },
+    {
+      "page": "https://reactbits.dev/components/elastic-slider",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/ElasticSlider/ElasticSlider.tsx",
+      "sha256": "1488a72d85b292fc9c20152351c3e7a9065370586b5afa1006c6a744dc175acc"
+    },
+    {
+      "page": "https://reactbits.dev/components/decay-card",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/DecayCard/DecayCard.tsx",
+      "sha256": "968544ad712714dfe9855871189cd0140cd43e2a3b11adbdf0b928596826d0b7"
+    },
+    {
+      "page": "https://reactbits.dev/components/bounce-cards",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/BounceCards/BounceCards.tsx",
+      "sha256": "35935d025ba3afece07ae15f3f59f50846bcca02ebcd3372b2cd7aec2e5f76bb"
+    },
+    {
+      "page": "https://reactbits.dev/components/pixel-card",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/PixelCard/PixelCard.tsx",
+      "sha256": "c59730049e3bfd5f2a14914fe53eb6566447a441d3641eb0434b8f761996e19b"
+    },
+    {
+      "page": "https://reactbits.dev/components/tilted-card",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/TiltedCard/TiltedCard.tsx",
+      "sha256": "b822562e5612910886909d64ac06d8279283224fa279b5c32d6d7294f892488f"
+    },
+    {
+      "page": "https://reactbits.dev/components/infinite-spiral",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/InfiniteSpiral/InfiniteSpiral.tsx",
+      "sha256": "b7cd0df6b6c0ed1fbd563b1de43b7a58823ef87712109bc5051f844727329357"
+    },
+    {
+      "page": "https://reactbits.dev/components/infinite-menu",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/InfiniteMenu/InfiniteMenu.tsx",
+      "sha256": "8c547032196388fba32d232e7898ec766a7643c4a391ad0d2d1959004ead7635"
+    },
+    {
+      "page": "https://reactbits.dev/components/flying-posters",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/FlyingPosters/FlyingPosters.tsx",
+      "sha256": "09885c98bf201b8d2c23fa49777e2b0018018bbe265c2b355f390e19247eab20"
+    },
+    {
+      "page": "https://reactbits.dev/components/flowing-menu",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/FlowingMenu/FlowingMenu.tsx",
+      "sha256": "b77090132bf4f8128b740735928082165a7261db83a589a1727e77cf3d0e039e"
+    },
+    {
+      "page": "https://reactbits.dev/components/depth-carousel",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/DepthCarousel/DepthCarousel.tsx",
+      "sha256": "3487d7bd4d4c0a7ab2841c0ed9f8cfeac70584bb2999ede8d33abd2bf01c1c06"
+    },
+    {
+      "page": "https://reactbits.dev/components/circular-carousel",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/CircularCarousel/CircularCarousel.tsx",
+      "sha256": "8ee9ceb2701851f4ef44ef64d56adcfcd9cd051edb4de080b3b35f5d5444c3e7"
+    },
+    {
+      "page": "https://reactbits.dev/components/flex-carousel",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/FlexCarousel/FlexCarousel.tsx",
+      "sha256": "138164fa8821217286757caac6cf555dd3de83a677e357145b1936f6a00f5a15"
+    },
+    {
+      "page": "https://reactbits.dev/components/accordion-gallery",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/AccordionGallery/AccordionGallery.tsx",
+      "sha256": "d442842589731f27ae1b2b429d8eda8b185cd8d0d2809c32de9eebd6007def3d"
+    },
+    {
+      "page": "https://reactbits.dev/components/morph-slider",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/MorphSlider/MorphSlider.tsx",
+      "sha256": "888adae9dd8a329c9a1a2bae03491c53c1f7f0d6d12b6d4cd3b872fcad9a3746"
+    },
+    {
+      "page": "https://reactbits.dev/components/drift-wall",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/DriftWall/DriftWall.tsx",
+      "sha256": "386712556aff4e2c0a77b5183a866720a51fbccbc4617f55cb58fc44234a8dfc"
+    },
+    {
+      "page": "https://reactbits.dev/components/circular-gallery",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/CircularGallery/CircularGallery.tsx",
+      "sha256": "778b1ab47b98335c5a37ec05d9e5454814cadcb4b13baa76afd95d1b181008a0"
+    },
+    {
+      "page": "https://reactbits.dev/components/stepper",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/Stepper/Stepper.tsx",
+      "sha256": "d61797e7565611157ba912d9dda26d43937698f2fe2701d2271aa2380a00a2f0"
+    },
+    {
+      "page": "https://reactbits.dev/components/carousel",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/Carousel/Carousel.tsx",
+      "sha256": "eed239e9fffc36b6b261cf3deb551054306b49313595a4941ad429e082ffecc3"
+    },
+    {
+      "page": "https://reactbits.dev/components/counter",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/Counter/Counter.tsx",
+      "sha256": "26576e940720dde4069c8283fcb634449d4765505889af2edbda32f2e1bd2809"
+    },
+    {
+      "page": "https://reactbits.dev/components/lanyard",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/Lanyard/Lanyard.tsx",
+      "sha256": "46b9e370fa0c8f1154fc8f85f9420cdcffd7fa0ce9b32c2c11efc0e67e91aea6"
+    },
+    {
+      "page": "https://reactbits.dev/components/holo-card",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/HoloCard/HoloCard.tsx",
+      "sha256": "bb3924ad821fda2f84789dfdbc07c530de973818de786a9e46a8434b5d1587d5"
+    },
+    {
+      "page": "https://reactbits.dev/components/glass-icons",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/GlassIcons/GlassIcons.tsx",
+      "sha256": "a762319f5f78c4dc9348aaea6ba8bf957faf97a65ff5dda5466aa6e2a6b89176"
+    },
+    {
+      "page": "https://reactbits.dev/components/animated-list",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/AnimatedList/AnimatedList.tsx",
+      "sha256": "dcd33973cb71bb13485a2aa3ef76cb7372d0dd783c94d748709560e939152691"
+    },
+    {
+      "page": "https://reactbits.dev/components/folder",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/Folder/Folder.tsx",
+      "sha256": "6a70c34634ba8be2fa4a5c6abdda10072a4f67ed05d5d13733c07614eec19fa0"
+    },
+    {
+      "page": "https://reactbits.dev/components/gooey-nav",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/GooeyNav/GooeyNav.tsx",
+      "sha256": "f6df02c0ce74474ee2577cb86e23cc01f6570eceef28c7e406584c2397715250"
+    },
+    {
+      "page": "https://reactbits.dev/components/chroma-grid",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/ChromaGrid/ChromaGrid.tsx",
+      "sha256": "f61fc9c3b32de200594ccc1a1bc2f66c2a9e21960a00700d39b9c9c698ee42b9"
+    },
+    {
+      "page": "https://reactbits.dev/components/profile-card",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/ProfileCard/ProfileCard.tsx",
+      "sha256": "0ee8fcc68ff64cbff5aa99aa5af7706af074767316f942cfc7cc9f923bba54a6"
+    },
+    {
+      "page": "https://reactbits.dev/components/card-swap",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/CardSwap/CardSwap.tsx",
+      "sha256": "a478e5d82478bcaf0df8e5f420cc070d034663249282c18c816054cd8964984e"
+    },
+    {
+      "page": "https://reactbits.dev/components/model-viewer",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/ModelViewer/ModelViewer.tsx",
+      "sha256": "b0c0fed6b0f6cca1f0f74983e9a0ccbb702d2e23688537caf99f6a4a23796f41"
+    },
+    {
+      "page": "https://reactbits.dev/components/fluid-glass",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/FluidGlass/FluidGlass.tsx",
+      "sha256": "e3b214b325868bb62658e7c949706f67fd24f65a6e67e84cb941d9da9ebea7d9"
+    },
+    {
+      "page": "https://reactbits.dev/components/masonry",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/Masonry/Masonry.tsx",
+      "sha256": "0594ce4b993109aa35750ca388c220d44a450450106450fda46635356081b6fd"
+    },
+    {
+      "page": "https://reactbits.dev/components/magic-bento",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/MagicBento/MagicBento.tsx",
+      "sha256": "e0b422ca17c1494b905fb8483413823a3215d5ee65d7cfc9c71c4116fd3c69f4"
+    },
+    {
+      "page": "https://reactbits.dev/components/scroll-stack",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/ScrollStack/ScrollStack.tsx",
+      "sha256": "3af19aa6e4bd84aa183cf37c9e1c3c1a0e6808f4d65f17fa3367030852d03236"
+    },
+    {
+      "page": "https://reactbits.dev/components/glass-surface",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/GlassSurface/GlassSurface.tsx",
+      "sha256": "a19581f68c8144c192d4a163d493f841e05d6eee0eed06e7e7566f712d9363eb"
+    },
+    {
+      "page": "https://reactbits.dev/components/pill-nav",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/PillNav/PillNav.tsx",
+      "sha256": "e7c6094b0f8cf376726ff95b784dfa6e836ede843145cc7c5abc803a49120b20"
+    },
+    {
+      "page": "https://reactbits.dev/components/card-nav",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/CardNav/CardNav.tsx",
+      "sha256": "ac427f66146d78e9f6038335d3975684db1c85aca27627adb3e4847776a869b7"
+    },
+    {
+      "page": "https://reactbits.dev/components/bubble-menu",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/BubbleMenu/BubbleMenu.tsx",
+      "sha256": "11f97394ee085f7cba51233209044b8cca2db7f4e957335538fee8f59bded8c6"
+    },
+    {
+      "page": "https://reactbits.dev/components/dome-gallery",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/DomeGallery/DomeGallery.tsx",
+      "sha256": "2f7eed9b98e96403c86becbd36faf854390159bbc2c697d1c5478bf7435c050e"
+    },
+    {
+      "page": "https://reactbits.dev/components/staggered-menu",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/StaggeredMenu/StaggeredMenu.tsx",
+      "sha256": "be9a613b39ab134538bb795e118f692084163a14eaa80b70532719d52f35554f"
+    },
+    {
+      "page": "https://reactbits.dev/components/reflective-card",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/ReflectiveCard/ReflectiveCard.tsx",
+      "sha256": "e76f6765c9e10ff6286ffbdae5cb6ee71f32d8dbf98e5277d71df2d2c4752549"
+    },
+    {
+      "page": "https://reactbits.dev/components/line-sidebar",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/LineSidebar/LineSidebar.tsx",
+      "sha256": "ca5182a5a0b25f04b1a8172ee2d679111de5836fef5c37c4fa709d6dd7e63f94"
+    },
+    {
+      "page": "https://reactbits.dev/components/curved-input",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/CurvedInput/CurvedInput.tsx",
+      "sha256": "8430e26df6594947406216d625b0ae17e0fec4e7b5c03e55438b464aff6c2c85"
+    },
+    {
+      "page": "https://reactbits.dev/components/option-wheel",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/OptionWheel/OptionWheel.tsx",
+      "sha256": "95c016252bd3e8bfe48735436c51d50b870fab8ede3242cf509fdc3145b417e1"
+    },
+    {
+      "page": "https://reactbits.dev/components/specular-button",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/SpecularButton/SpecularButton.tsx",
+      "sha256": "3493613006a4ff41d09ea7754599af0fabe25ab39db531677a700b29639b899c"
+    }
+  ],
+  "uiverse": {
+    "Inputs": {
+      "directory": "https://github.com/uiverse-io/galaxy/tree/adbd2adde0a299a3956ea288fb444ec01891ca41/Inputs",
+      "total": 226,
+      "sample": [
+        "marcelodolza_grumpy-eel-20.html",
+        "MijailVillegas_shaggy-husky-62.html",
+        "SelfMadeSystem_ancient-goat-9.html",
+        "WhiteNervosa_bad-mole-33.html",
+        "adamgiebl_hot-cat-14.html",
+        "Admin12121_afraid-rattlesnake-2.html",
+        "Allyhere_slippery-fly-8.html",
+        "Galahhad_nasty-robin-22.html",
+        "LeonKohli_silly-dragonfly-82.html",
+        "OnlyCodeChannel_ugly-penguin-43.html",
+        "roroland_stale-bobcat-33.html",
+        "satyamchaudharydev_plastic-bobcat-37.html"
+      ]
+    },
+    "Buttons": {
+      "directory": "https://github.com/uiverse-io/galaxy/tree/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons",
+      "total": 1231,
+      "sample": [
+        "Siyu1017_wise-yak-7.html",
+        "cssbuttons-io_evil-monkey-41.html",
+        "elijahgummer_breezy-liger-35.html",
+        "elijahgummer_fluffy-gecko-12.html",
+        "JkHuger_fat-bat-0.html",
+        "Mohammad-Rahme-576_spicy-grasshopper-17.html",
+        "MuhammadHasann_mean-bird-62.html",
+        "PriyanshuGupta28_brave-mole-100.html",
+        "Uncannypotato69_cuddly-cougar-90.html",
+        "Yaya12085_wonderful-lion-100.html",
+        "1osm_rude-panda-79.html",
+        "adamgiebl_pink-chicken-70.html"
+      ]
+    },
+    "Radio-buttons": {
+      "directory": "https://github.com/uiverse-io/galaxy/tree/adbd2adde0a299a3956ea288fb444ec01891ca41/Radio-buttons",
+      "total": 102,
+      "sample": [
+        "Pradeepsaranbishnoi_wise-snake-15.html",
+        "3bdel3ziz-T_tough-deer-65.html",
+        "adamgiebl_hard-vampirebat-36.html",
+        "Admin12121_cold-bobcat-20.html",
+        "LilaRest_giant-jellyfish-3.html",
+        "LilaRest_soft-baboon-75.html",
+        "Pradeepsaranbishnoi_black-husky-57.html",
+        "Subaashbala_silly-sheep-7.html",
+        "3bdel3ziz-T_lucky-bullfrog-15.html",
+        "cbolson_ugly-yak-75.html",
+        "Na3ar-17_fast-turtle-85.html",
+        "Pradeepsaranbishnoi_cuddly-sheep-92.html"
+      ]
+    },
+    "Cards": {
+      "directory": "https://github.com/uiverse-io/galaxy/tree/adbd2adde0a299a3956ea288fb444ec01891ca41/Cards",
+      "total": 726,
+      "sample": [
+        "zanina-yassine_dangerous-pug-69.html",
+        "elijahgummer_tasty-dodo-72.html",
+        "ElSombrero2_tricky-robin-67.html",
+        "MuhammadHasann_hot-liger-0.html",
+        "Pradeepsaranbishnoi_strong-treefrog-90.html",
+        "ProgramaConPid_dangerous-shrimp-68.html",
+        "roroland_heavy-horse-27.html",
+        "SelfMadeSystem_smooth-vampirebat-98.html",
+        "0xnihilism_cold-tiger-22.html",
+        "0xnihilism_moody-moth-91.html",
+        "alexruix_bright-grasshopper-50.html",
+        "alexruix_new-newt-64.html"
+      ]
+    },
+    "loaders": {
+      "directory": "https://github.com/uiverse-io/galaxy/tree/adbd2adde0a299a3956ea288fb444ec01891ca41/loaders",
+      "total": 718,
+      "sample": [
+        "fanishah_fat-dodo-89.html",
+        "fanishah_terrible-snake-34.html",
+        "Subaashbala_polite-newt-9.html",
+        "vikramsinghnegi_dangerous-fireant-25.html",
+        "0xnihilism_brown-puma-30.html",
+        "adilsarfraz02_tough-seahorse-89.html",
+        "Admin12121_black-sheep-17.html",
+        "Bethel-nz_honest-elephant-63.html",
+        "bociKond_breezy-sloth-97.html",
+        "ChaudaryHammad_white-rat-90.html",
+        "DSB2004_ugly-yak-77.html",
+        "elijahgummer_hungry-moth-59.html"
+      ]
+    },
+    "Toggle-switches": {
+      "directory": "https://github.com/uiverse-io/galaxy/tree/adbd2adde0a299a3956ea288fb444ec01891ca41/Toggle-switches",
+      "total": 260,
+      "sample": [
+        "csemszepp_curly-parrot-90.html",
+        "Admin12121_strong-penguin-65.html",
+        "njesenberger_brave-firefox-90.html",
+        "cbolson_slippery-treefrog-30.html",
+        "Nawsome_silent-owl-45.html",
+        "Adir-SL_warm-falcon-58.html",
+        "csemszepp_empty-chipmunk-58.html",
+        "csemszepp_witty-fly-56.html",
+        "ilkhoeri_blue-zebra-2.html",
+        "KshitijAdhikaree_spotty-insect-89.html",
+        "MuhammadHasann_nasty-moth-15.html",
+        "3bdel3ziz-T_honest-deer-30.html"
+      ]
+    },
+    "Tooltips": {
+      "directory": "https://github.com/uiverse-io/galaxy/tree/adbd2adde0a299a3956ea288fb444ec01891ca41/Tooltips",
+      "total": 62,
+      "sample": [
+        "Mohammad-Rahme-576_hard-starfish-64.html",
+        "neerajbaniwal_sweet-sloth-99.html",
+        "andrew-demchenk0_bad-sloth-57.html",
+        "elijahgummer_slimy-bobcat-84.html",
+        "gharsh11032000_spotty-zebra-83.html",
+        "iammar99_angry-dragonfly-22.html",
+        "Javierrocadev_rude-seahorse-6.html",
+        "JhaveLang_strange-wasp-98.html",
+        "kyle1dev_quiet-cougar-91.html",
+        "Lakshay-art_sour-dragon-56.html",
+        "neerajbaniwal_gentle-turkey-54.html",
+        "Siyu1017_giant-catfish-51.html"
+      ]
+    },
+    "Forms": {
+      "directory": "https://github.com/uiverse-io/galaxy/tree/adbd2adde0a299a3956ea288fb444ec01891ca41/Forms",
+      "total": 180,
+      "sample": [
+        "roroland_brave-kangaroo-30.html",
+        "andrew-demchenk0_afraid-cougar-9.html",
+        "KhelVers_honest-lionfish-67.html",
+        "3bdel3ziz-T_helpless-wasp-32.html",
+        "KhelVers_spicy-impala-38.html",
+        "krlozCJ_average-snake-9.html",
+        "SelfMadeSystem_pretty-snake-70.html",
+        "SyedShahzaib7_brave-dog-61.html",
+        "VitorBaraoDias_splendid-catfish-27.html",
+        "zanina-yassine_angry-shrimp-34.html",
+        "zanina-yassine_bad-cat-10.html",
+        "zanina-yassine_light-dragonfly-12.html"
+      ]
+    },
+    "Notifications": {
+      "directory": "https://github.com/uiverse-io/galaxy/tree/adbd2adde0a299a3956ea288fb444ec01891ca41/Notifications",
+      "total": 23,
+      "sample": [
+        "Gianluks90_funny-impala-78.html",
+        "JkHuger_tasty-ape-73.html",
+        "StealthWorm_weak-rattlesnake-4.html",
+        "John-CFO_quiet-puma-22.html",
+        "MijailVillegas_swift-fireant-79.html",
+        "WittyHydra_nervous-zebra-0.html",
+        "yaroslavas2001_stupid-shrimp-89.html",
+        "Yaya12085_smooth-seahorse-63.html",
+        "ActiveIceDigital_fuzzy-fly-47.html",
+        "ahmed150up_terrible-shrimp-45.html",
+        "alexruix_gentle-octopus-87.html",
+        "andrew-demchenk0_quiet-liger-31.html"
+      ]
+    },
+    "Checkboxes": {
+      "directory": "https://github.com/uiverse-io/galaxy/tree/adbd2adde0a299a3956ea288fb444ec01891ca41/Checkboxes",
+      "total": 171,
+      "sample": [
+        "guilhermeyohan_chatty-lion-35.html",
+        "JulanDeAlb_tall-swan-6.html",
+        "Shoh2008_perfect-mouse-3.html",
+        "talhaabu1_odd-cobra-97.html",
+        "Uncannypotato69_tidy-vampirebat-71.html",
+        "ahmedyasserdev_spicy-jellyfish-41.html",
+        "AIVIIID_hungry-robin-21.html",
+        "cbolson_calm-wasp-75.html",
+        "csemszepp_unlucky-mole-23.html",
+        "Galahhad_mighty-warthog-42.html",
+        "Galahhad_old-falcon-43.html",
+        "Galahhad_sweet-ape-100.html"
+      ]
+    },
+    "Patterns": {
+      "directory": "https://github.com/uiverse-io/galaxy/tree/adbd2adde0a299a3956ea288fb444ec01891ca41/Patterns",
+      "total": 103,
+      "sample": [
+        "aadium_hard-swan-77.html",
+        "aadium_soft-panda-93.html",
+        "adamgiebl_curvy-earwig-79.html",
+        "alexruix_blue-kangaroo-55.html",
+        "ayman-ashine_wicked-tiger-22.html",
+        "csemszepp_brown-bulldog-93.html",
+        "csemszepp_fresh-bobcat-35.html",
+        "csemszepp_fuzzy-eel-41.html",
+        "csemszepp_old-hound-37.html",
+        "csemszepp_silent-cow-55.html",
+        "csemszepp_sour-crab-65.html",
+        "csemszepp_ugly-bear-28.html"
+      ]
+    }
+  }
+}

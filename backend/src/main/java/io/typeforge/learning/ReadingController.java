@@ -14,7 +14,14 @@ public class ReadingController {
     private final ReadingService readings;
     private final IdentityService users;
     private final PersonalLearningPath path;
-    public ReadingController(ReadingService readings,IdentityService users,PersonalLearningPath path) {this.readings=readings;this.users=users;this.path=path;}
+    private final LearningRoute route;
+    public ReadingController(ReadingService readings,IdentityService users,PersonalLearningPath path, LearningRoute route) {
+        this.readings=readings; this.users=users; this.path=path; this.route=route;
+    }
+    @PutMapping("/workspaces/{id}/learning-path")
+    public LearningRoute.Settings savePath(Principal principal, @PathVariable UUID id, @RequestBody JsonNode input) {
+        return route.save(users.session(principal.getName()).userId(), id, input);
+    }
     @GetMapping("/workspaces/{id}/learning-path")
     public PersonalLearningPath.Path path(Principal principal,@PathVariable UUID id) {return path.get(users.session(principal.getName()).userId(),id);}
     @PostMapping("/learning-events") @ResponseStatus(HttpStatus.CREATED)

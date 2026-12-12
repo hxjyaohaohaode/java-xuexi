@@ -1,3 +1,4 @@
+import { CodeEditor } from '../components/Code';
 import { useEffect, useState } from 'react';
 import { ArrowRight, BookMarked, CheckCircle2 } from 'lucide-react';
 import { api } from '../api';
@@ -5,10 +6,43 @@ import { useWorkspace } from '../context';
 import { useMutation, usePolling, useResource, useSessionDraft } from '../hooks';
 import { starterSource } from '../components/Compiler';
 import { readSaved, writeSaved } from '../state';
-import { Badge, Empty, ErrorNotice, Field, Loading, SectionTitle, Status } from '../components/ui';
+import { Badge, Empty, ErrorNotice, Field, Loading, Status } from '../components/ui';
 import type { Artifact, Attempt, Concept, Exercise, Page } from '../types';
 import { exerciseAnswerKind, validTextAnswer } from '../answers';
 import { TextAnswer } from '../components/TextAnswer';
+
+const reviewFocus: Record<string, string> = {
+  GENERIC_CHECK_STAGE: '编译期与运行期',
+  STATIC_TYPE_PARAMETER: '静态成员与类类型参数',
+  INTERFACE_SUBSTITUTION: '接口类型参数替换',
+  METHOD_TYPE_SCOPE: '方法类型参数的作用域',
+  INFERENCE_CONSTRAINT: '类型推断的约束条件',
+  GENERIC_INVARIANCE: '泛型不变性',
+  BOUND_MEMBERS: '上界允许访问的成员',
+  INTERSECTION_ORDER: '类与接口的边界顺序',
+  WILDCARD_MUTABILITY: '未知类型与可变性',
+  EXTENDS_WRITE: '上界通配符的写入限制',
+  SUPER_READ_WRITE: '下界通配符的读写条件',
+  PECS_DIRECTION: '复制时源与目标的方向',
+  WILDCARD_CAPTURE: '捕获未知类型',
+  ERASURE_BRIDGE: '擦除与桥接方法',
+  REIFIABLE_ARRAY: '可具体化类型与数组',
+  RAW_HEAP_POLLUTION: '原始类型与堆污染',
+  GENERIC_RUNTIME_CHECKS: '运行时可用的类型信息',
+  PARAMETERIZED_CLASS_IDENTITY: '参数化类型与运行时类',
+  RECURSIVE_BOUND: '递归上界',
+  WILDCARD_NULL: '未知元素类型与 null',
+  PECS_ARGUMENT: '写入目标可接受的实参',
+  SUPER_READ: '下界通配符的读取类型',
+  BOUND_ORDER: '多重边界的声明顺序',
+  CAPTURE_RELATION: '通配符捕获与类型关联',
+  ERASURE_BOUND: '擦除时的左边界',
+  SAFEVARARGS_NOT_PROOF: '可变参数的安全条件',
+  GENERIC_METHOD_DECLARATION: '泛型方法声明',
+  GENERIC_INTERFACE_CONTRACT: '泛型接口的实现约束',
+  INFERENCE_BOUND: '类型推断与上界',
+  INSTANCEOF_VERSION_BOUNDARY: 'Java 17 的 instanceof 规则',
+};
 
 export function Practice() {
   const { workspace, selection, tick, events, session, navigate } = useWorkspace();
@@ -61,13 +95,21 @@ export function Practice() {
     });
   return (
     <>
-      <SectionTitle
-        eyebrow="预测 · 作答 · 回看证据"
-        title="练习与反馈"
-        description="先提交自己的判断，再阅读判分依据。同一题目家族的重复作答不会增加独立掌握样本。"
-      />
+      <h1 className="practice-heading">练习与反馈</h1>
       <div className="practice-layout">
         <aside className="practice-list">
+          {selected && (
+            <label className="question-switch">
+              <span>切换题目</span>
+              <select value={selected.id} onChange={(e) => setExerciseId(e.target.value)}>
+                {exercises.data?.items.map((ex, i) => (
+                  <option key={ex.id} value={ex.id}>
+                    {i + 1} / {exercises.data?.items.length} · {ex.prompt.slice(0, 58)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <Field label="按概念筛选">
             <select
               value={conceptId}
@@ -91,6 +133,7 @@ export function Practice() {
           ) : (
             exercises.data?.items.map((exercise, i) => (
               <button
+                title={exercise.prompt}
                 className={`exercise-nav ${exercise.id === selected?.id ? 'selected' : ''}`}
                 aria-current={exercise.id === selected?.id ? 'true' : undefined}
                 key={exercise.id}
@@ -100,9 +143,6 @@ export function Practice() {
                 <div>
                   {exercise.prompt.slice(0, 84)}
                   {exercise.prompt.length > 84 ? '…' : ''}
-                  <small>
-                    难度 {exercise.difficulty} · 版本 {exercise.revision}
-                  </small>
                 </div>
               </button>
             ))
@@ -122,10 +162,16 @@ export function Practice() {
           )}
         </section>
       </div>
-      <section className="recent-attempts">
+      <section
+        className="recent-attempts"
+        aria-label="作答记录"
+        aria-busy={persistedAttempts.loading}
+      >
         <div className="row spread">
-          <h2>这个工作空间的近期作答</h2>
-          <span className="muted">从真实事件恢复</span>
+          {attemptIds.length > 0 && <h2>最近作答</h2>}
+          <button className="text-button" onClick={() => navigate('progress')}>
+            复习安排 <ArrowRight size={15} />
+          </button>
         </div>
         <ErrorNotice error={persistedAttempts.error} retry={persistedAttempts.reload} />
         {attemptIds.length ? (
@@ -145,12 +191,7 @@ export function Practice() {
                 />
               ))}
           </div>
-        ) : (
-          <p className="muted">尚未收到作答记录。完成一题后，反馈与错题集入口会出现在这里。</p>
-        )}
-        <button className="text-button" onClick={() => navigate('progress')}>
-          查看独立证据与复习安排 <ArrowRight size={15} />
-        </button>
+        ) : null}
       </section>
     </>
   );
@@ -255,20 +296,20 @@ export function Question({
       <div className="row spread">
         <Badge>
           {answerKind === 'TEXT'
-            ? '文本题 · 按已审核规则核验'
+            ? '文本题'
             : answerKind === 'CODE'
-              ? '代码题 · 按题目规则验证'
+              ? '代码题'
               : exercise.kind === 'SINGLE'
-                ? '单选题 · 请选择一项'
-                : '客观选择题 · 按题意选择'}
+                ? '单选题'
+                : '选择题'}
         </Badge>
-        <small className="muted">题目版本 {exercise.revision}</small>
+        <small className="muted">难度 {exercise.difficulty}</small>
       </div>
       <h2 className="question-prompt">{exercise.prompt}</h2>
       {can('EXERCISE_HINTS') && (
         <section className="exercise-hints" aria-label="分级提示">
           <div className="row spread wrap">
-            <span className="muted small">需要一点引导？查看提示后，本题会按受助练习记录。</span>
+            <span className="muted small">查看后记为受助练习</span>
             <button
               className="text-button"
               disabled={hints.busy || mutation.busy || pending || hintLevel >= 3}
@@ -342,7 +383,6 @@ export function Question({
             />
             <ErrorNotice error={mutation.error} />
             <div className="row spread wrap">
-              <p className="muted small">原文只在服务端提交后进入作答记录。</p>
               <button
                 className="primary"
                 disabled={
@@ -390,7 +430,6 @@ export function Question({
           </fieldset>
           <ErrorNotice error={mutation.error} />
           <div className="row spread">
-            <p className="muted small">答案只由服务端判分。</p>
             <button className="primary" disabled={mutation.busy || pending || options.length === 0}>
               {mutation.busy ? '正在提交…' : '提交作答'}
               <ArrowRight size={16} />
@@ -404,9 +443,9 @@ export function Question({
               label="代码作答 · Main.java"
               hint="按题目要求提交完整源码。编译通过后仍需满足题目专属正反例检查。"
             >
-              <textarea
+              <CodeEditor
                 rows={17}
-                className="code-editor"
+
                 spellCheck={false}
                 required
                 maxLength={32768}
@@ -458,24 +497,36 @@ export function Question({
             </p>
           )}
           <p className="preserve-text">{attempt.feedback}</p>
-          {attempt.misconceptionCodes.length > 0 && (
-            <div className="row wrap">
-              {attempt.misconceptionCodes.map((m) => (
-                <Badge key={m} tone="warn">
-                  {m}
-                </Badge>
-              ))}
-            </div>
-          )}
           {attempt.status === 'GRADED' && (
-            <p className="muted small">
-              {attempt.hintLevel > 0
-                ? '这次使用过提示或已有作答反馈，属于受助或复练记录，不会新增独立样本。'
-                : '首次独立作答已进入学习证据。'}{' '}
-              判分版本：{attempt.graderVersion}
-            </p>
+            <>
+              {attempt.misconceptionCodes.some((code) => Object.hasOwn(reviewFocus, code)) && (
+                <div className="row wrap">
+                  {attempt.misconceptionCodes
+                    .filter((code) => Object.hasOwn(reviewFocus, code))
+                    .map((code) => (
+                      <Badge key={code} tone="warn">
+                        回看 · {reviewFocus[code]}
+                      </Badge>
+                    ))}
+                </div>
+              )}
+              <p className="muted small">
+                {attempt.hintLevel > 0
+                  ? '这次使用过提示或已有作答反馈，属于受助或复练记录，不会新增独立样本。'
+                  : '已记录这次独立作答。'}
+              </p>
+            </>
           )}
           {attempt.status === 'GRADED' && feedbackActions?.(attempt)}
+          {attempt.status === 'GRADED' && (
+            <details className="muted small">
+              <summary>查看判分信息</summary>
+              <p>判分版本 {attempt.graderVersion}</p>
+              {!!attempt.misconceptionCodes.length && (
+                <p>关联考点 {attempt.misconceptionCodes.join('、')}</p>
+              )}
+            </details>
+          )}
           {pending && <Loading label="作答已保存，正在排队核验；离开页面不会取消此任务。" />}
           {attempt.status === 'FAILED' && (
             <p className="notice warning">

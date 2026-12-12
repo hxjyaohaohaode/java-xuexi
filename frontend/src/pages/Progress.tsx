@@ -3,12 +3,22 @@ import { api } from '../api';
 import { useWorkspace } from '../context';
 import { useMutation, usePolling, useResource } from '../hooks';
 import { Badge, Empty, ErrorNotice, Loading, SectionTitle } from '../components/ui';
+import type { LearningPath } from '../learningRoute';
 import { LearningAnalytics } from '../components/LearningAnalytics';
 import type { Concept, Progress, Review } from '../types';
 
 export function ProgressPage({ lesson }: { lesson?: Concept } = {}) {
-  const { workspace, tick, refresh, navigate, can } = useWorkspace();
+  const { workspace, tick, refresh, navigate, can, openClassroom, learningPath } = useWorkspace();
   const [projectionTick, setProjectionTick] = useState(0);
+  const route = useResource<LearningPath>(
+    can('LEARNING_PATH') && !learningPath ? `/workspaces/${workspace.id}/learning-path` : null,
+    tick + projectionTick,
+  );
+  const revisit = (id: string) => {
+    const step = (learningPath || route.data)?.steps.find((s) => s.conceptId === id);
+    if (!step || !openClassroom) return navigate('practice', id);
+    openClassroom(id, step.exerciseId ? 'practice' : 'read', step.exerciseId || undefined);
+  };
   const allProgress = useResource<Progress>('/me/progress', tick + projectionTick);
   const progress =
     lesson && allProgress.data
@@ -118,10 +128,7 @@ export function ProgressPage({ lesson }: { lesson?: Concept } = {}) {
                             </Badge>
                           </td>
                           <td>
-                            <button
-                              className="text-button"
-                              onClick={() => navigate('practice', p.conceptId)}
-                            >
+                            <button className="text-button" onClick={() => revisit(p.conceptId)}>
                               继续练习
                             </button>
                           </td>
@@ -174,14 +181,22 @@ export function ProgressPage({ lesson }: { lesson?: Concept } = {}) {
                     {(
                       {
                         DISMISSED: '已移除',
-                        PENDING: '待复习',
+                        PENDING:
+                          new Date(review.dueAt).getTime() <= Date.now()
+                            ? '已到复习时间'
+                            : '待复习',
+                        DONE: '已完成',
                         DUE: '可以复习',
                         COMPLETED: '已完成',
                       } as Record<string, string>
-                    )[review.status] || review.status}
+                    )[review.status] || '状态待核对'}
                   </Badge>
-                  <button onClick={() => navigate('practice', review.conceptId)}>去复习</button>
-                  {review.status !== 'DISMISSED' && (
+                  {concepts.data?.items.some((c) => c.id === review.conceptId) ? (
+                    <button onClick={() => revisit(review.conceptId)}>去复习</button>
+                  ) : (
+                    concepts.data && <small>请切换到包含此章节的工作空间</small>
+                  )}
+                  {['PENDING', 'DUE'].includes(review.status) && (
                     <button
                       className="text-button"
                       disabled={mutation.busy}

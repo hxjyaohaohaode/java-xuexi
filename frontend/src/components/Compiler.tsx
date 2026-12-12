@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { CodeEditor, CodeBlock } from './Code';
+import { useEffect, useState, useRef } from 'react';
 import { Braces, Play, Square } from 'lucide-react';
 import { api } from '../api';
 import { useWorkspace } from '../context';
 import { useMutation, usePolling, useResource, useSessionDraft, useUnsavedChanges } from '../hooks';
+import { CodeCoach } from './CodeCoach';
 import { RunDebrief } from './RunDebrief';
 import { Badge, Dialog, Empty, ErrorNotice, Field, Loading, Status } from './ui';
 import type { CompileJob, LabResult } from '../types';
@@ -46,7 +48,9 @@ export function CompilePanel({
   initialLessonExample?: LessonExample;
   onDiscuss?: (text: string) => void;
 } = {}) {
-  const { workspace, session, tick, can, refresh } = useWorkspace();
+  const { workspace, session, tick, can, refresh, selection } = useWorkspace();
+  const editor = useRef<HTMLTextAreaElement>(null);
+  const [filePreview, setFilePreview] = useState(false);
   const courseScope = `${session.userId}.${workspace.id}${initialConceptCode ? '.' + initialConceptCode : ''}`;
   const draftScope = initialLessonExample
     ? courseScope + '.exercise.' + initialLessonExample.id
@@ -140,9 +144,7 @@ export function CompilePanel({
           {can('UNTRUSTED_CODE_EXECUTION') ? '隔离运行 · Java / Python' : 'Java / Python'}
         </Badge>
       </div>
-      {initialLessonExample && (
-        <p className="muted">{initialLessonExample.title} · 本题草稿单独保存，可以修改后再运行。</p>
-      )}
+      {initialLessonExample && <p className="muted">{initialLessonExample.title}</p>}
       {lessonExample && (
         <div className="row spread wrap">
           <span>{lessonExample.title}</span>
@@ -157,7 +159,7 @@ export function CompilePanel({
       )}
       {examples.data?.length ? (
         <details className="lab-examples">
-          <summary>从六组类型实验开始</summary>
+          <summary>类型实验示例</summary>
           <Field label="实验主题">
             <select
               value={example?.id || ''}
@@ -189,9 +191,7 @@ export function CompilePanel({
                   预期编译拒绝
                 </button>
               </div>
-              <pre className="lab-example-source">
-                <code>{exampleSource}</code>
-              </pre>
+              <CodeBlock className="lab-example-source" source={exampleSource!} />
               <p className="muted small">{example.observation}</p>
               <div className="row spread wrap">
                 <a
@@ -216,29 +216,21 @@ export function CompilePanel({
                   填入编辑器
                 </button>
               </div>
-              <p className="muted small">
-                预期结果来自固定教学样例。填入后不会自动提交，实际结果以独立编译服务返回为准。
-              </p>
             </>
           )}
         </details>
       ) : (
         <ErrorNotice error={examples.error} retry={examples.reload} />
       )}
-      {!canSubmit && (
-        <Empty title={isRun ? '隔离运行服务尚未启用' : '独立编译服务尚未配置'}>
-          代码可以在这里编辑和保存草稿。
-          {isRun && can('COMPILE_ONLY')
-            ? '当前可选择 Java 编译检查。'
-            : '连接课程的专用 Docker worker 后即可提交。'}
-        </Empty>
-      )}
+
       <div className="compiler-layout">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             if (
               !canSubmit ||
+              filePreview ||
+              mutation.busy ||
               waiting ||
               sourceBytes > 32768 ||
               !source.trim() ||
@@ -322,31 +314,61 @@ export function CompilePanel({
               </Field>
             )}
           </div>
-          <Field
-            label={isPython ? 'main.py' : 'Main.java'}
-            hint={
-              isPython
-                ? '可使用 Python 标准库。'
-                : isRun
-                  ? '入口为 Main 或课程示例中的 Demo。'
-                  : 'Java 17 · 严格类型检查。'
-            }
-          >
-            <textarea
-              className="code-editor"
-              spellCheck={false}
-              rows={16}
-              value={source}
-              maxLength={32768}
-              required
-              disabled={mutation.busy}
-              onChange={(e) => setSource(e.target.value)}
-            />
-          </Field>
+          <div className="ide-surface">
+            <span className="ide-file">
+              <Braces size={15} />
+              {isPython ? 'main.py' : 'Main.java'}
+            </span>
+            <Field label={isPython ? 'main.py' : 'Main.java'}>
+              <CodeEditor
+                ref={editor}
+                language={isPython ? 'python' : 'java'}
+                aria-keyshortcuts="Control+Enter Meta+Enter"
+                onKeyDown={(e) => {
+                  if (
+                    e.key === 'Enter' &&
+                    (e.ctrlKey || e.metaKey) &&
+                    !e.altKey &&
+                    !e.shiftKey &&
+                    !e.nativeEvent.isComposing &&
+                    !e.repeat
+                  ) {
+                    e.preventDefault();
+                    if (canSubmit && !waiting && !mutation.busy)
+                      e.currentTarget.form?.requestSubmit();
+                  }
+                }}
+                spellCheck={false}
+                rows={16}
+                value={source}
+                maxLength={32768}
+                required
+                disabled={mutation.busy || filePreview}
+                onChange={(e) => setSource(e.target.value)}
+              />
+            </Field>
+            {!isPython && initialConceptCode && selection && can('TUTOR_EVIDENCE_ONLY') && (
+              <CodeCoach
+                key={draftScope}
+                editor={editor}
+                conceptId={selection}
+                scope={draftScope}
+                source={javaSource}
+                onFilePreview={setFilePreview}
+                busy={mutation.busy || waiting}
+                change={(code) => {
+                  setJavaSource(code);
+                  setPrediction('UNKNOWN');
+                }}
+                onDiscuss={onDiscuss}
+              />
+            )}
+          </div>
           {isRun && (
-            <Field label="标准输入" hint="按行填写程序读取的数据，最多 8 KiB。">
+            <Field label="标准输入">
               <textarea
                 rows={2}
+                placeholder="标准输入（可选）"
                 value={stdin}
                 spellCheck={false}
                 maxLength={8192}
@@ -357,11 +379,21 @@ export function CompilePanel({
           )}
           {isRun && stdinBytes > 8192 && <p className="field-error">标准输入超过 8 KiB。</p>}
           <div className="row spread wrap">
-            <span className="muted small">{sourceBytes.toLocaleString()} / 32,768 字节</span>
+            <span className="runtime-state" role="status">
+              {!canSubmit
+                ? isRun
+                  ? '运行服务未连接'
+                  : '编译服务未连接'
+                : sourceBytes > 30000
+                  ? sourceBytes.toLocaleString() + ' / 32,768 字节'
+                  : ''}
+            </span>
             <button
               className="primary"
+              title="Ctrl / ⌘ + Enter"
               disabled={
                 !canSubmit ||
+                filePreview ||
                 (isRun && stdinBytes > 8192) ||
                 mutation.busy ||
                 waiting ||
@@ -382,7 +414,11 @@ export function CompilePanel({
           {sourceBytes > 32768 && <p className="field-error">源码超过 32 KiB，请缩短后提交。</p>}
           <ErrorNotice error={mutation.error} />
         </form>
-        <section className="compile-result" aria-live="polite">
+        <section
+          className="compile-result"
+          aria-live="polite"
+          hidden={!job.loading && !job.data && !job.error && !experiment.error}
+        >
           <div className="row spread">
             <h3>运行结果与诊断</h3>
             {job.data && <Status value={job.data.status} />}
@@ -405,7 +441,40 @@ export function CompilePanel({
                     下面是上次提交的结果。请重新提交以验证当前代码和输入。
                   </p>
                 )}
-              <CompileDiagnostics job={job.data} />
+              <CompileDiagnostics
+                job={job.data}
+                locate={
+                  submittedSource &&
+                  source === submittedSource &&
+                  (!isRun || stdin === submittedInput) &&
+                  (job.data.language || 'JAVA') === (isPython ? 'PYTHON' : 'JAVA') &&
+                  (job.data.mode === 'COMPILE_AND_RUN') === isRun
+                    ? (line) => {
+                        const current = editor.current;
+                        if (
+                          !current ||
+                          current.value !== source ||
+                          !Number.isSafeInteger(line) ||
+                          line < 1
+                        )
+                          return;
+                        const lines = current.value.split('\n');
+                        if (line > lines.length) return;
+                        const start = lines
+                          .slice(0, line - 1)
+                          .reduce((total, s) => total + s.length + 1, 0);
+                        current.focus({ preventScroll: true });
+                        current.setSelectionRange(start, start + lines[line - 1].length);
+                        current.scrollTop = Math.max(
+                          0,
+                          (line - 3) * parseFloat(getComputedStyle(current).lineHeight),
+                        );
+                        current.scrollLeft = 0;
+                        current.scrollIntoView({ block: 'center' });
+                      }
+                    : undefined
+                }
+              />
               {job.data.finishedAt && (
                 <RunDebrief
                   key={job.data.id}
@@ -448,9 +517,7 @@ export function CompilePanel({
                 </button>
               )}
             </>
-          ) : (
-            <Empty title="等待提交">运行后可查看程序输出或编译器诊断。</Empty>
-          )}
+          ) : null}
         </section>
       </div>
       {replacement && (
@@ -474,7 +541,7 @@ export function CompilePanel({
         </Dialog>
       )}
       <details className="compile-history">
-        <summary>这个工作空间的近期代码任务</summary>
+        <summary>运行记录</summary>
         <ErrorNotice error={history.error} retry={history.reload} />
         {!history.data?.length ? (
           <p className="muted small">还没有编译任务。</p>
@@ -508,7 +575,13 @@ export function CompilePanel({
   );
 }
 
-export function CompileDiagnostics({ job }: { job: CompileJob }) {
+export function CompileDiagnostics({
+  job,
+  locate,
+}: {
+  job: CompileJob;
+  locate?: (line: number) => void;
+}) {
   return (
     <>
       {jobPending(job.status) && (
@@ -530,12 +603,23 @@ export function CompileDiagnostics({ job }: { job: CompileJob }) {
             <li key={`${item.code}:${index}`}>
               <div className="row wrap">
                 <Badge tone={item.severity === 'ERROR' ? 'bad' : 'warn'}>{item.severity}</Badge>
-                {item.line != null && item.line > 0 && (
-                  <span className="small">
-                    第 {item.line} 行
-                    {item.column != null && item.column > 0 ? `，第 ${item.column} 列` : ''}
-                  </span>
-                )}
+                {item.line != null &&
+                  item.line > 0 &&
+                  (locate ? (
+                    <button
+                      type="button"
+                      className="text-button"
+                      onClick={() => locate(item.line!)}
+                    >
+                      定位第 {item.line} 行
+                      {item.column != null && item.column > 0 ? '，第 ' + item.column + ' 列' : ''}
+                    </button>
+                  ) : (
+                    <span className="small">
+                      第 {item.line} 行
+                      {item.column != null && item.column > 0 ? `，第 ${item.column} 列` : ''}
+                    </span>
+                  ))}
               </div>
               <p className="preserve-text">{item.message}</p>
               <code>{item.code}</code>

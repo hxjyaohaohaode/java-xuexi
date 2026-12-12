@@ -1,0 +1,39 @@
+{
+  "before": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 2,
+      "moderate": 1,
+      "high": 0,
+      "critical": 0,
+      "total": 3
+    },
+    "dependencies": {
+      "prod": 73,
+      "dev": 172,
+      "optional": 71,
+      "peer": 11,
+      "peerOptional": 0,
+      "total": 244
+    }
+  },
+  "after": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 73,
+      "dev": 172,
+      "optional": 71,
+      "peer": 11,
+      "peerOptional": 0,
+      "total": 244
+    }
+  },
+  "lockfileSha256": "e03d218f63f138e95a9a056a9d56cce4ccc5bc4017cfc5793e02a6ee102ca149"
+}

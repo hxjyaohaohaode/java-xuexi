@@ -26,7 +26,7 @@ public class CoursewareController {
             @RequestBody JsonNode input, @RequestHeader("Idempotency-Key") String key) {
         if (!input.isObject() || input.size() > 3) throw DomainException.invalid("Invalid courseware settings");
         input.fieldNames().forEachRemaining(name -> {
-            if (!Set.of("snapshotId", "approach", "brief").contains(name) || (!name.equals("brief") && !input.get(name).isTextual()))
+            if (!Set.of("snapshotId", "continuePlanId", "approach", "brief").contains(name) || (!name.equals("brief") && !input.get(name).isTextual()))
                 throw DomainException.invalid("Invalid courseware setting");
         });
         PersonalCourseware.Brief brief=null;
@@ -36,11 +36,14 @@ public class CoursewareController {
                 throw DomainException.invalid("The lesson brief needs interest and requirements");
             brief=new PersonalCourseware.Brief(settings.get("interest").textValue(),settings.get("requirements").textValue());
         }
-        UUID snapshot;
-        try { snapshot = input.has("snapshotId") ? UUID.fromString(input.get("snapshotId").asText()) : null; }
+        UUID snapshot, continuation;
+        try {
+            snapshot = input.has("snapshotId") ? UUID.fromString(input.get("snapshotId").asText()) : null;
+            continuation = input.has("continuePlanId") ? UUID.fromString(input.get("continuePlanId").asText()) : null;
+        }
         catch (IllegalArgumentException failure) { throw DomainException.invalid("Invalid snapshot identifier"); }
         return lessons.generate(users.session(principal.getName()).userId(), id, conceptId, snapshot,
-            input.path("approach").asText("AUTO"), brief, key);
+            input.path("approach").asText("AUTO"), brief, key, continuation);
     }
 
     @PostMapping("/arrange") @ResponseStatus(HttpStatus.CREATED)

@@ -1,5 +1,7 @@
 # Agent 与导师能力边界
 
+M09 的[课堂工具与上下文规则](../docs/29-classroom-coach.md)适用于本节指导、下一步建议、学习偏好草稿及 Java 编写、补全与审阅。它们复用本人导师请求，独立于 M13 作品编排。
+
 当前有三条可运行路径：
 
 - `EvidenceWorkflow` 使用持久 DAG 和两个已注册 `AgentTool<I,O>`：retrieveContext、searchEvidence，确定性执行，不调用模型。

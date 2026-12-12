@@ -31,7 +31,7 @@ export async function verifyOpenmaicExperience(browser, base, monitor, screensho
     await page.getByRole('button', { name: '注册并进入', exact: true }).click();
     await page.getByLabel('工作空间名称', { exact: true }).fill('资料与大纲联动验收');
     await page.getByRole('button', { name: '创建工作空间', exact: true }).click();
-    await page.getByRole('heading', { name: '把好奇，变成真正的理解。', exact: true }).waitFor();
+    await page.getByRole('heading', { name: '今天想学什么？', exact: true }).waitFor();
     const workspace = await page.locator('#workspace-select').inputValue();
     await page
       .getByRole('region', { name: '课程章节', exact: true })

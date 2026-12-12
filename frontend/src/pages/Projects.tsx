@@ -10,6 +10,7 @@ import {
   Play,
   Sparkles,
 } from 'lucide-react';
+import type { LearningPath } from '../learningRoute';
 import { api } from '../api';
 import { useWorkspace } from '../context';
 import { useMutation, useResource, useSessionDraft } from '../hooks';
@@ -57,6 +58,11 @@ export function Projects() {
   const project = projects.find((item) => item.id === selection);
   const concepts = useResource<{ items: Concept[] }>(`/concepts?releaseId=${workspace.releaseId}`);
   const concept = concepts.data?.items.find((item) => item.code === project?.concept);
+  const path = useResource<LearningPath>(
+    project && can('LEARNING_PATH') ? `/workspaces/${workspace.id}/learning-path` : null,
+    tick,
+  );
+  const recommendation = path.data?.steps.find((s) => s.conceptId === concept?.id);
   const [step, setStep] = useSessionDraft(
     `tf.project-step.${session.userId}.${workspace.id}.${project?.id || 'index'}`,
     0,
@@ -245,14 +251,51 @@ export function Projects() {
                 <button
                   className="text-button"
                   onClick={() =>
-                    context.openClassroom?.(concept.id, 'practice', concept.relatedExerciseIds[0])
+                    context.openClassroom?.(
+                      concept.id,
+                      'practice',
+                      recommendation?.exerciseId || concept.relatedExerciseIds[0],
+                    )
                   }
                 >
-                  独立练习 <ArrowRight size={14} />
+                  {recommendation && !recommendation.freshExercise ? '巩固练习' : '独立练习'}{' '}
+                  <ArrowRight size={14} />
                 </button>
               )}
             </div>
           </section>
+          {concept && (
+            <div className="lesson-forward">
+              <button type="button" onClick={() => context.openClassroom?.(concept.id, 'read')}>
+                回到讲义 · {concept.title}
+              </button>
+              <button type="button" onClick={() => context.openClassroom?.(concept.id, 'review')}>
+                复盘本节作答
+              </button>
+              {can('TUTOR_EVIDENCE_ONLY') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHelper(true);
+                    setDiscussion({
+                      lessonId: concept.id,
+                      id: crypto.randomUUID(),
+                      text:
+                        '我在做「' +
+                        project.title +
+                        '」，当前是「' +
+                        steps[step] +
+                        '」。请围绕' +
+                        project.goal +
+                        '给我一个能自己验证的提示，保留实现步骤让我完成。',
+                    });
+                  }}
+                >
+                  请导师指导这一步
+                </button>
+              )}
+            </div>
+          )}
           <CompilePanel
             key={project.id}
             initialConceptCode={project.concept}

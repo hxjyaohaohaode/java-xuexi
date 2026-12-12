@@ -140,6 +140,14 @@ def verify(harness):
     w1,w2,g1,g2,c1,c2,r1,r2,e1=[uid(x) for x in ['workspace-1','workspace-2','goal-1','goal-2','context-1','context-2','run-1','run-2','workspace-event-1']]
     for w,g,c in [(w1,g1,c1),(w2,g2,c2)]:
         sql(f"INSERT INTO learning_workspace(id,owner_id,release_id,title) VALUES ('{w}','{author}','{rel}','test'); INSERT INTO learning_goal(id,workspace_id,goal_text,acceptance) VALUES ('{g}','{w}','PECS',JSON_ARRAY('correct')); INSERT INTO context_snapshot(id,workspace_id,workspace_revision,event_sequence,references_json,content_hash) VALUES ('{c}','{w}',1,0,JSON_ARRAY(),REPEAT('a',64));",label='workspace context fixture '+w[-4:])
+    route_insert="INSERT INTO learning_route(workspace_id,revision,mode,target_ids) VALUES "
+    sql(route_insert+f"('{w1}',1,'DIAGNOSE','[]');",label="route belongs to one actual workspace")
+    sql(route_insert+f"('{w1}',2,'APPLY','[]');",False,"duplicate workspace route rejected")
+    sql(route_insert+f"('{uid('no-workspace')}',1,'REVIEW','[]');",False,"orphan learning route rejected")
+    sql(route_insert+f"('{w2}',0,'GUIDED','[]');",False,"route revision must be positive")
+    sql(route_insert+f"('{w2}',1,'UNRECOGNIZED','[]');",False,"unknown route mode rejected")
+    sql(f"UPDATE learning_route SET bookmark_scene='read',bookmark_exercise='{uid('unrelated-question')}' WHERE workspace_id='{w1}';",False,"question cannot be pinned to a reading")
+    sql(f"UPDATE learning_route SET bookmark_scene='lab',bookmark_concept='{uid('unpublished-topic')}' WHERE workspace_id='{w1}';",False,"bookmark cannot use a nonexistent concept")
     sql(f"INSERT INTO workspace_event(id,workspace_id,sequence_no,event_type,origin,payload) VALUES ('{e1}','{w1}',1,'HELP_REQUESTED','CLIENT',JSON_OBJECT());",label='semantic event fixture')
     e2=uid('workspace-event-2')
     sql(f"INSERT INTO workspace_event(id,workspace_id,sequence_no,event_type,origin,payload) VALUES ('{e2}','{w2}',1,'HELP_REQUESTED','CLIENT',JSON_OBJECT());",label='second workspace event fixture')

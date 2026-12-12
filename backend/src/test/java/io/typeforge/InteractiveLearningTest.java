@@ -28,7 +28,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.DefaultApplicationArguments;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
@@ -117,6 +117,128 @@ class InteractiveLearningTest {
         var endpoint=mvc.perform(get("/api/v1/workspaces/"+room.id()+"/learning-path").session(HttpSessionFixture.login(mvc,json,account.username(),"fixture-password-strong-123"))).andReturn().getResponse();
         assertEquals(200,endpoint.getStatus());
         schemas.validate("PersonalLearningPath",json.tree(endpoint.getContentAsString(java.nio.charset.StandardCharsets.UTF_8)));
+    }
+    @Autowired io.typeforge.learning.LearningRoute route;
+
+    @Test void routeModesBookmarkRetriesAndForeignReferencesRespectThePublishedWorkspace() throws Exception {
+        var student=account();UUID owner=student.userId();
+        UUID room=workspaces.create(owner,DemoContentInitializer.CLASSROOM_RELEASE_ID,"我的路线","ON_DEMAND",key()).id();
+        var first=learningPath.get(owner,room);
+        var pecs=first.steps().stream().filter(s->s.code().equals("G12")).findFirst().orElseThrow();
+        var other=first.steps().stream().filter(s->s.code().equals("G02")).findFirst().orElseThrow();
+        assertEquals(2,pecs.missingPrerequisiteIds().size());
+        assertTrue(pecs.freshExercise());
+        var request=tree(Map.of("mode","DIAGNOSE","targetIds",List.of(pecs.conceptId(),other.conceptId()),
+            "revision",0,"bookmark",Map.of("conceptId",pecs.conceptId(),"scene","practice","exerciseId",pecs.exerciseId())));
+        String path="/api/v1/workspaces/"+room+"/learning-path";
+        var session=HttpSessionFixture.login(mvc,json,student.username(),"fixture-password-strong-123");
+        assertEquals(403,mvc.perform(put(path).session(session).contentType("application/json").content(request.toString())).andReturn().getResponse().getStatus());
+        var saved=mvc.perform(put(path).session(session).with(csrf()).contentType("application/json").content(request.toString())).andReturn().getResponse();
+        assertEquals(200,saved.getStatus());
+        var settings=route.save(owner,room,request);
+        assertEquals(1,settings.revision());
+        assertEquals(pecs.exerciseId(),settings.bookmark().exerciseId());
+        var diagnostic=learningPath.get(owner,room);
+        schemas.validate("PersonalLearningPath",diagnostic);
+        assertEquals(settings,diagnostic.settings());
+        assertEquals("PRACTICE",diagnostic.steps().get(0).action());
+        assertEquals(pecs.conceptId(),diagnostic.steps().get(0).conceptId());
+        assertEquals(404,assertThrows(DomainException.class,()->route.save(account().userId(),room,request)).status());
+        var edit=(com.fasterxml.jackson.databind.node.ObjectNode)request;
+        edit.put("mode","APPLY");
+        assertEquals(409,assertThrows(DomainException.class,()->route.save(owner,room,edit)).status());
+        edit.put("revision",1);
+        edit.withObject("/bookmark").put("exerciseId",other.exerciseId().toString());
+        assertEquals(404,assertThrows(DomainException.class,()->route.save(owner,room,edit)).status());
+        edit.putNull("bookmark");
+        route.save(owner,room,edit);
+        assertEquals("lab",learningPath.get(owner,room).steps().get(0).destination());
+        edit.put("revision",2).put("mode","GUIDED");
+        edit.set("targetIds",tree(List.of(pecs.conceptId())));
+        route.save(owner,room,edit);
+        var guided=learningPath.get(owner,room);
+        assertEquals("G01",guided.steps().get(0).code());
+        assertEquals("FOUNDATION",guided.steps().get(0).focus());
+        assertEquals(6,guided.steps().stream().filter(s->s.focus().equals("FOUNDATION")).count());
+        edit.put("revision",3).put("score",100);
+        assertEquals(400,assertThrows(DomainException.class,()->route.save(owner,room,edit)).status());
+        edit.remove("score");
+        edit.set("targetIds",tree(List.of(UUID.randomUUID())));
+        assertEquals(404,assertThrows(DomainException.class,()->route.save(owner,room,edit)).status());
+        edit.put("mode","APPLY");
+        edit.set("targetIds",tree(List.of()));
+        route.save(owner,room,edit);
+        assertEquals("lab",learningPath.get(owner,room).steps().get(0).destination());
+        assertEquals(0,learningPath.get(owner,workspace(owner).id()).settings().revision());
+        assertTrue(learning.progress(owner).items().isEmpty());
+    }
+    @Test void nextActivityUsesTheCommittedGradeBeforeAndAfterReviewProjection() {
+        UUID owner=account().userId(),release=DemoContentInitializer.CLASSROOM_RELEASE_ID;
+        UUID room=workspaces.create(owner,release,"即时建议","ON_DEMAND",key()).id();
+        UUID other=workspaces.create(owner,release,"独立空间","ON_DEMAND",key()).id();
+        var topic=learningPath.get(owner,room).steps().stream().filter(s->s.code().equals("G12")).findFirst().orElseThrow();
+        UUID concept=topic.conceptId();
+        var items=curriculum.exercises(release,concept,null,100).items();
+        var original=items.stream().filter(q->q.id().equals(topic.exerciseId())).findFirst().orElseThrow();
+        var expected=json.tree(jdbc.queryForObject("SELECT answer_spec FROM exercise WHERE id=? AND revision=?",String.class,
+            original.id().toString(),original.revision())).path("optionIds");
+        String wrong=original.options().stream().map(CurriculumService.OptionView::id)
+            .filter(id->!id.equals(expected.get(0).asText())).findFirst().orElseThrow();
+        var miss=learning.submit(owner,room,release,original.id(),original.revision(),
+            tree(Map.of("kind","CHOICE","optionIds",List.of(wrong))),key());
+        while(outbox.dispatchBatch(100)>0) { /* first mistake has a projected review */ }
+        assertTrue(learningPath.forLesson(owner,room,concept).needsRepair());
+        var variant=items.stream().filter(q->!q.id().equals(original.id())).findFirst().orElseThrow();
+        var correct=json.tree(jdbc.queryForObject("SELECT answer_spec FROM exercise WHERE id=? AND revision=?",String.class,
+            variant.id().toString(),variant.revision())).path("optionIds");
+        var answer=tree(Map.of("kind","CHOICE","optionIds",correct));
+        var win=learning.submit(owner,room,release,variant.id(),variant.revision(),answer,key());
+        assertEquals(0,win.hintLevel());
+        assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM learning_family_evidence WHERE origin_attempt_id=?",
+            Integer.class,win.id().toString()));
+        var immediate=learningPath.forLesson(owner,room,concept);
+        assertEquals(2,immediate.gradedAttempts());
+        assertEquals(1,immediate.independentCorrectFamilies());
+        assertFalse(immediate.needsRepair());
+        assertEquals(0,learningPath.forLesson(owner,other,concept).independentCorrectFamilies());
+        assertEquals("PENDING",jdbc.queryForObject("SELECT status FROM review_item WHERE origin_attempt_id=? AND concept_id=?",
+            String.class,miss.id().toString(),concept.toString()));
+        while(outbox.dispatchBatch(100)>0) { /* later independent success closes the original review */ }
+        assertEquals(immediate,learningPath.forLesson(owner,room,concept));
+        assertTrue(learning.submit(owner,other,release,variant.id(),variant.revision(),answer,key()).hintLevel()>0);
+        assertEquals(0,learningPath.forLesson(owner,other,concept).independentCorrectFamilies());
+        var retry=learning.submit(owner,room,release,original.id(),original.revision(),
+            tree(Map.of("kind","CHOICE","optionIds",expected)),key());
+        assertTrue(retry.hintLevel()>0);
+        assertEquals(1,learningPath.forLesson(owner,room,concept).independentCorrectFamilies());
+    }
+
+    @Test void familyExhaustionOffersReflectionAndDoesNotLockTheLearnerOnOneMistake() {
+        UUID owner=account().userId();
+        UUID room=workspaces.create(owner,DemoContentInitializer.CLASSROOM_RELEASE_ID,"订正","ON_DEMAND",key()).id();
+        var step=learningPath.get(owner,room).steps().get(0);
+        for(int i=0;i<2;i++) {
+            var exerciseId=step.exerciseId();
+            var question=curriculum.exercises(DemoContentInitializer.CLASSROOM_RELEASE_ID,step.conceptId(),null,100).items().stream()
+                .filter(q->q.id().equals(exerciseId)).findFirst().orElseThrow();
+            var answer=json.tree(jdbc.queryForObject("SELECT answer_spec FROM exercise WHERE id=? AND revision=?",String.class,
+                question.id().toString(),question.revision())).path("optionIds").get(0).asText();
+            String wrong=question.options().stream().map(CurriculumService.OptionView::id).filter(id->!id.equals(answer)).findFirst().orElseThrow();
+            learning.submit(owner,room,DemoContentInitializer.CLASSROOM_RELEASE_ID,question.id(),question.revision(),
+                tree(Map.of("kind","CHOICE","optionIds",List.of(wrong))),key());
+            while(outbox.dispatchBatch(100)>0) { /* settle review */ }
+            var result=learningPath.get(owner,room);
+            step=result.steps().stream().filter(s->s.code().equals("G01")).findFirst().orElseThrow();
+            assertEquals("REPAIR",step.action()); assertNotNull(step.reviewDueAt()); assertFalse(step.due());
+            assertEquals(i==0,step.freshExercise());
+            if(i==0) assertNotEquals(question.id(),step.exerciseId());
+            else {
+                assertEquals("review",step.destination());
+                assertNotEquals(step.conceptId(),result.steps().get(0).conceptId());
+                jdbc.update("UPDATE review_item SET due_at=? WHERE user_id=?",java.sql.Timestamp.from(java.time.Instant.EPOCH.plusSeconds(86400)),owner.toString());
+                assertTrue(learningPath.get(owner,room).steps().stream().anyMatch(s->s.due()&&s.code().equals("G01")));
+            }
+        }
     }
     @Test void notebookBlockSubmissionGradesRealExerciseAndRepeatedFamilyDoesNotFarmMastery() {
         UUID owner=account().userId();var workspace=workspace(owner);var exercise=curriculum.exercises(RELEASE,null,null,100).items().get(0);

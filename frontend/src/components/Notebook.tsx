@@ -1,3 +1,4 @@
+import { CodeEditor, CodeBlock } from './Code';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Layers3, Plus, RefreshCw } from 'lucide-react';
 import { ApiError, api } from '../api';
@@ -1215,9 +1216,7 @@ function NotebookAnswer({
           {repair && (
             <details open>
               <summary>原始代码 · 固定来源</summary>
-              <pre tabIndex={0} aria-label="修订对照的原始代码">
-                <code>{initialSource}</code>
-              </pre>
+              <CodeBlock label="修订对照的原始代码" source={initialSource} />
               <p className="muted small">这份代码保留来源作答，不随修订稿改变。</p>
             </details>
           )}
@@ -1225,8 +1224,7 @@ function NotebookAnswer({
             label={repair ? '修订代码 · Main.java' : '修改本题代码 · Main.java'}
             hint={`${bytes.toLocaleString()} / 32,768 字节`}
           >
-            <textarea
-              className="code-editor"
+            <CodeEditor
               rows={14}
               spellCheck={false}
               maxLength={32768}

@@ -3,8 +3,6 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-fast: 150ms;
   --motion-panel: 260ms;
-  --surface-shadow: 0 2px 5px #25312e03, 0 10px 36px #25312e04;
-  --soft: #f3f5f1;
 }
 html {
   scrollbar-gutter: stable;
@@ -214,6 +212,16 @@ h1 {
     width var(--motion-panel) var(--ease-out),
     margin-left var(--motion-panel) var(--ease-out),
     transform var(--motion-panel) var(--ease-out);
+}
+/* Crossing into the drawer layout replaces the column immediately. Otherwise the old
+   sidebar margin squeezes the composer outside the viewport during the first frames. */
+@media (max-width: 760px) {
+  .main-shell {
+    transition: none;
+  }
+  .sidebar {
+    transition-property: transform;
+  }
 }
 .workspace-picker {
   border-bottom-color: transparent;

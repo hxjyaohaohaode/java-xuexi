@@ -1,8 +1,29 @@
 import { expect, it } from 'vitest';
 import { unzipSync, strFromU8 } from 'fflate';
 import { validateScene, validateStage } from '@openmaic/dsl';
-import { buildMaicArchive, buildMaicLesson } from './openmaic';
+import { buildMaicArchive, buildMaicLesson, lessonPages } from './openmaic';
 import { testConcept } from './test/workspace';
+
+it('paginates multiline explanations without breaking statements or losing Unicode', () => {
+  const declaration = 'List<Feature> items = List.of(new Feature());';
+  const body =
+    '先观察源与目标。'.repeat(14) +
+    '\n\n' +
+    declaration +
+    '\n' +
+    '🧭检查写入条件\n'.repeat(33) +
+    'a'.repeat(550);
+  const pages = lessonPages(body);
+  expect(pages.join('')).toBe(body);
+  expect(pages.some((p) => p.includes(declaration))).toBe(true);
+  expect(
+    pages.every((p) => Array.from(p).length <= 250 && p.length > 0 && p.split('\n').length <= 9),
+  ).toBe(true);
+  expect(lessonPages('')).toEqual(['']);
+  expect(lessonPages('段落。'.repeat(77) + '\n本例声明\n' + declaration)[1]).toBe(
+    '本例声明\n' + declaration,
+  );
+});
 
 it('exports a portable OpenMAIC v1 manifest with complete typed code, source hashes and a remappable discussion roster', () => {
   const code = Array.from({ length: 17 }, (_, i) => '  // 行 ' + (i + 1)).join('\n');

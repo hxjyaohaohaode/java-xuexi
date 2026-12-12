@@ -12,6 +12,7 @@ import io.typeforge.tutor.TutorAnswerProvider.Answer;
 import io.typeforge.tutor.TutorAnswerProvider.Usage;
 import io.typeforge.tutor.TutorDocumentService;
 import io.typeforge.tutor.TutorService;
+import io.typeforge.tutor.ClassroomTools.*;
 import io.typeforge.tutor.TutorService.Mode;
 import io.typeforge.tutor.TutorSettings;
 import io.typeforge.tutor.TutorWorker;
@@ -26,6 +27,8 @@ import java.util.UUID;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.junit.jupiter.api.Timeout;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -79,6 +82,66 @@ class TutorRuntimeTest {
     private TutorService.TutorResult submit() { return tutors.submit(owner,input("PECS 通配符 extends super"),key()); }
     private TutorService service(TutorSettings configuration,HttpTutorModelProvider model) { return new TutorService(jdbc,tx,workspaces,events,json,clock,configuration,model); }
     private static TutorSettings limits(int daily,int pending) { return new TutorSettings("","","",1000,256,1_000_000,daily,pending,false); }
+
+    @Test void newestPreferencesAreNotStarvedByTheFirstTwentyNotes() {
+        UUID newest=null;
+        for(int i=0;i<23;i++) {
+            newest=workspaces.stateMemory(owner,workspace,"学习偏好 "+i,key()).id();
+            jdbc.update("UPDATE learner_memory SET created_at=? WHERE id=?",java.sql.Timestamp.from(
+                java.time.Instant.parse("2020-05-01T00:00:00Z").plusSeconds(i)),newest.toString());
+        }
+        var recent=workspaces.createContext(owner,workspace).references().stream().filter(r->r.kind().equals("MEMORY")).toList();
+        assertEquals(20,recent.size());
+        assertEquals(newest,recent.get(19).id());
+    }
+
+    private UUID chapter() {
+        return UUID.fromString(jdbc.queryForObject("SELECT id FROM concept WHERE code='G12'",String.class));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"GUIDE","NEXT_STEP","PROFILE","WRITE_JAVA","COMPLETE_JAVA","REVIEW_JAVA"})
+    void focusedTutorOnlyProducesBoundedProposals(String name) {
+        var intent=Intent.valueOf(name);
+        var editor=switch(intent) {
+            case REVIEW_JAVA,COMPLETE_JAVA -> new Editor("List<? extends Number> values=List.of(1); values.g","",";");
+            default -> null;
+        };
+        var focus=new Focus(chapter(),"lab",intent,false,editor);
+        var request=new TutorService.TutorInput(conversation.id(),snapshot.id(),Mode.EVIDENCE_ONLY,"我喜欢先做篮球例题",2,null,focus);
+        var requestKey=key();
+        var queued=tutors.submit(owner,request,requestKey);
+        assertTrue(worker.runOne());
+        var done=tutors.get(owner,queued.id());
+        assertEquals("COMPLETED",done.status(),done.errorCode());
+        assertTrue(done.evidenceRefs().stream().allMatch(card->chapter().equals(card.conceptId())));
+        assertEquals(done.proposal(),tutors.submit(owner,request,requestKey).proposal());
+        assertEquals(409,assertThrows(DomainException.class,()->tutors.submit(owner,input(request.question()),requestKey)).status());
+        schemas.validate("TutorResult",done);
+        if(intent==Intent.GUIDE) { assertNull(done.proposal());return; }
+        assertEquals(intent,done.proposal().intent());
+        assertEquals(Origin.COURSE,done.proposal().origin());
+        switch(intent) {
+            case PROFILE -> assertEquals(request.question(),done.proposal().value());
+            case NEXT_STEP -> assertTrue(done.proposal().basis().contains("还没有本节判分记录"));
+            case COMPLETE_JAVA -> assertEquals("et(0)",done.proposal().value());
+            case WRITE_JAVA -> assertTrue(done.proposal().value().contains("class Demo"));
+            case REVIEW_JAVA -> assertTrue(done.proposal().value().contains("Double"));
+            default -> fail();
+        }
+        assertNull(tutors.get(owner,queued.id()).errorCode());
+        assertThrows(DomainException.class,()->tutors.get(user(),queued.id()));
+    }
+
+    @Test void rejectsForeignConceptAndUnexpectedCodeAtAdmission() {
+        for(var invalid:List.of(new Focus(UUID.randomUUID(),"lab",Intent.PROFILE,false,null),
+            new Focus(chapter(),"read",Intent.COMPLETE_JAVA,false,new Editor("List<","","")),
+            new Focus(chapter(),"lab",Intent.NEXT_STEP,true,null),
+            new Focus(chapter(),"lab",Intent.GUIDE,false,new Editor("private","","")))) {
+            assertEquals(400,assertThrows(DomainException.class,()->tutors.submit(owner,new TutorService.TutorInput(
+                conversation.id(),snapshot.id(),Mode.EVIDENCE_ONLY,"PECS",1,null,invalid),key())).status());
+        }
+    }
 
     @Test void evidenceAnswerIsPersistentExplicitlyNonModelAndCanResumeWithNewObjects() {
         var queued=submit();assertEquals("QUEUED",queued.status());assertNull(queued.answer());

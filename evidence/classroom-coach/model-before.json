@@ -1,0 +1,82 @@
+{
+  "result": "FAIL",
+  "checks": [
+    "tab context preserved",
+    "preference preview, edit, save and revoke",
+    "grounded next activity",
+    "completion inserted at cursor and undone",
+    "phone draft preserved and five viewport widths"
+  ],
+  "headers": [
+    [
+      260,
+      171,
+      658.640625,
+      36
+    ],
+    [
+      260,
+      215,
+      658.640625,
+      41
+    ],
+    [
+      964.640625,
+      171,
+      349.359375,
+      36
+    ],
+    [
+      964.640625,
+      215,
+      349.359375,
+      41.1875
+    ]
+  ],
+  "receipts": [
+    {
+      "status": "COMPLETED",
+      "mode": "MODEL",
+      "usage": {
+        "billingState": "SETTLED",
+        "reservedTokens": 0,
+        "usedTokens": 877
+      },
+      "intent": "PROFILE",
+      "origin": "MODEL_STRUCTURED",
+      "error": null,
+      "citations": 1
+    },
+    {
+      "status": "COMPLETED",
+      "mode": "MODEL",
+      "usage": {
+        "billingState": "SETTLED",
+        "reservedTokens": 0,
+        "usedTokens": 1017
+      },
+      "intent": "NEXT_STEP",
+      "origin": "MODEL_STRUCTURED",
+      "error": null,
+      "citations": 1
+    },
+    {
+      "status": "COMPLETED",
+      "mode": "MODEL",
+      "usage": {
+        "billingState": "SETTLED",
+        "reservedTokens": 0,
+        "usedTokens": 1005
+      },
+      "intent": "COMPLETE_JAVA",
+      "origin": "MODEL_STRUCTURED",
+      "error": null,
+      "citations": 1
+    }
+  ],
+  "codeSuggestion": "System.out.println(players.get(0), \"citedChunkIds\": \"[course id]\")",
+  "errors": [],
+  "model": true,
+  "baseline": "Qwen3-0.6B-Q8_0, intermediate V021 before bounded member and response checks",
+  "failure": "Unexpected whole statement and citation metadata instead of a method suffix"
+}

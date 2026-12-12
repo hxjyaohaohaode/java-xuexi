@@ -2,30 +2,30 @@
   "schemaVersion": "1.2",
   "result": "PASS",
   "scope": "Integrated classroom verification including the packaged browser journey; isolated code execution is separately verified in CI",
-  "recordedAt": "2026-12-04T13:41:41.509521+00:00",
-  "baselineCommit": "e234dbdccd3a6274214e3057fa3773576511f157",
+  "recordedAt": "2026-12-12T09:04:36.524355+00:00",
+  "baselineCommit": "7cbe30b180b22ccece73e4a751288a2a95306b5f",
   "environment": {
-    "os": "Linux",
-    "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
-    "jdk": "javac 17.0.20.1",
+    "os": "Windows",
+    "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+    "jdk": "javac 17.0.21.1",
     "compilerRelease": 17,
-    "springBoot": "3.5.16",
+    "springBoot": "4.1.3",
     "mysql": "MySQL 8.4.13",
-    "node": "v24.22.3",
-    "python": "Python 3.12.3",
+    "node": "v24.15.0",
+    "python": "Python 3.12.13",
     "localMysqlMode": "isolated-docker"
   },
   "sourceSnapshot": {
     "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-    "digest": "ed717384c70ff37f72c182808ea1843b96685265c4ea4be407d5a07962c529e1",
-    "fileCount": 489,
+    "digest": "8935a1c19e9d24d215f4bfb2336c77e1a21631fce4a7b88300fc9df8501839eb",
+    "fileCount": 591,
     "files": {
       ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
       ".github/workflows/baseline.yml": "7ca3484cbec0ba8ef41ac6f5a6e56b33a5b5271b108183dfb41996952e73c7ac",
       ".gitignore": "d667d736976b016d4745c43271700e0ed6551610c8bddd5bca08cb407f12460b",
-      "AGENTS.md": "d69a07dc2c9696dc5a90c92909534c9c05f5f86a834c72955cd430b3b6afe95c",
-      "README.md": "4b6390fbfcc57ba8e5c7a7c40cf7d55d89c66d89fb1141a7d42c1b45bbd3eee3",
-      "agent/README.md": "135acdb095bfc86146d1630576a57731393e290af37b270703b7ab766387de7d",
+      "AGENTS.md": "ee91c9790430dae7f41656a5cf01fd22d7dc42f944408be4bb645118900d5577",
+      "README.md": "b1852892b9f4d7140cdf08f9331bc7507b24738f8279013b4edcdb19c394d7ba",
+      "agent/README.md": "30742575f501559e295b883d164507fb0e16ba22cba0d4fadbdd1303809f0029",
       "agent/artifact-examples.json": "658422e9efa5fb481866785d90ca852f3fa7a394e62a208c82732c35996c71d9",
       "agent/capability-matrix.json": "32c99259a7f3f7a498b48dd92297314b5e0b31d7de4b50dd00c8d28d9aa82250",
       "agent/cluster-evaluation-cases.json": "e88fa89c49fe37a0dd4255d45518ef705a895247eb7e4899a0cf1ee3f4b8f722",
@@ -36,9 +36,9 @@
       "agent/run-policy.json": "c00433c894ce85fdfdd563f915fb99277afc6c4235933d7b5b7c3c591f8228b6",
       "agent/system-prompt.md": "90ed866cd6be0054d3a75ccac28b0e87a6634b15ebe4f3bb045cb77e9816c87a",
       "agent/tools.json": "13cd68bf1546aecac4bbe50095913a9f6b3571113267f131d3b8d6cb5516e067",
-      "backend/README.md": "fce5c830ec7dcb1fe9ec9478b1a25e550c2a352951d576f1bd2aefabd73a9188",
-      "backend/pom.xml": "333cff6e8bcd1905bcb8ef44459016b597c353e139306aaa2cc043c21ed8f246",
-      "backend/src/main/java/io/typeforge/TypeForgeApplication.java": "3554363b1b9a6990b0bced041770fe934a2a858a24dd2c5ac501c3a966cdb890",
+      "backend/README.md": "a3350f6992964497cb38d6a3abc8c8927e32438ee1b77f22d98564636723d201",
+      "backend/pom.xml": "ef623a802948fd626c8368a793e0300275bcabf59bd1ad2bef646db90196fc88",
+      "backend/src/main/java/io/typeforge/TypeForgeApplication.java": "bcc0dcadac429c59e34552bf84c6118a2cef9889883b0d10f8311216b2a8498a",
       "backend/src/main/java/io/typeforge/artifacts/ArtifactAccountClosureParticipant.java": "2fcb1dea9ebc0b9411ba111cd98039b41e67b993dc7e63db37732fed6994212d",
       "backend/src/main/java/io/typeforge/artifacts/ArtifactController.java": "82bc65e208d2d5ee7312f9cf53493a0b98d6d605d21c0e802bdc006b85a235d2",
       "backend/src/main/java/io/typeforge/artifacts/ArtifactExportController.java": "c2641f03060cc2e5c72d2591a1d57eca355194acae6fd3c065a69ca8736328d9",
@@ -113,18 +113,19 @@
       "backend/src/main/java/io/typeforge/lab/LabService.java": "7f5deed545ad5010b96aff68c0b1a1e2795e73939d5ec9fa4f758ad1452f2a86",
       "backend/src/main/java/io/typeforge/lab/TypeRelationEvaluator.java": "0baf393102eeccaa7a44f6dbc089b7d5457862ae8d60c157f69603f7763c067a",
       "backend/src/main/java/io/typeforge/lab/package-info.java": "702f274e7b60cc70ac0ff6cc91efa3f16ea7c032afddb3a3665b985eab0b1c6a",
-      "backend/src/main/java/io/typeforge/learning/CoursewareController.java": "018553ee5f82d214b09636d86d836da8aaa9882af92beab5b57bef4d8d83baed",
+      "backend/src/main/java/io/typeforge/learning/CoursewareController.java": "e593113b68bbe31e17d22ff2c786bae59982e4b15af0db89bedd307eced497fb",
       "backend/src/main/java/io/typeforge/learning/CoursewareStudyController.java": "5adbb89d250fc24a73faa56379213732dc5ee9a1f271b1ef157519dddb975b8e",
       "backend/src/main/java/io/typeforge/learning/CoursewareStudyService.java": "b0b89afc1ddad31e7d34da7dea340788b8ac38a938b305b3b159cbb6370f7be7",
       "backend/src/main/java/io/typeforge/learning/InterestApplications.java": "ce31ff4ed46670b07fc006ec8f35b95d30fa791c46032b51e123529a637df95f",
       "backend/src/main/java/io/typeforge/learning/LearningEvidenceProjection.java": "e0d76a9357a48fdcd41d8b0aaa4b76508ba5d1f5eac7e77f201d5004f7dade30",
       "backend/src/main/java/io/typeforge/learning/LearningProjection.java": "62ac5e2703f35129dd704a44210e936ce767f1b465f0008158769777b536a40d",
+      "backend/src/main/java/io/typeforge/learning/LearningRoute.java": "a030c171340fd6d2f28af26e615f1aa6d76b14aa9301ea4a1f13b8ff473ae39a",
       "backend/src/main/java/io/typeforge/learning/LessonBriefStore.java": "8ed688984ea98400f5d79554e6ef899c3ea447214ada2211d83681338754dbbc",
-      "backend/src/main/java/io/typeforge/learning/PersonalCourseware.java": "cdedccda6fdd767f90b7c00adbc4e373217d8806eea3447e65220f6426c2bb1e",
-      "backend/src/main/java/io/typeforge/learning/PersonalLearningPath.java": "53092cf8741473dcdd409af49e6f81f578d679da3aa5bcd09d2bba866d343dc4",
+      "backend/src/main/java/io/typeforge/learning/PersonalCourseware.java": "0205694c075b3169972ae5ac9eedc07464560a516ee06d0dbeb2bd1dc726c127",
+      "backend/src/main/java/io/typeforge/learning/PersonalLearningPath.java": "a0c3305e2c878b4c3062496418eb9ea448c4114d262b52adb46acbd69d0b1a51",
       "backend/src/main/java/io/typeforge/learning/PersonalLessonOutline.java": "1b21776a213b1c86124531ffa7dc7e77c725e0c03a177483138944aeb950bf38",
       "backend/src/main/java/io/typeforge/learning/PersonalSlideSource.java": "8b21bc229047d2c6c0201f12321e516d3356f4bfcbf4504317d96305a3e9513e",
-      "backend/src/main/java/io/typeforge/learning/ReadingController.java": "9d29b837fc5f907a576d97d78d46873c551342517b4dd80613069adcf3687fef",
+      "backend/src/main/java/io/typeforge/learning/ReadingController.java": "bf45d64371d55750e80c716daac53ccaf59421f40e62d7b406b60d6a465bd8fa",
       "backend/src/main/java/io/typeforge/learning/ReadingIndexInitializer.java": "73d211b88f59afc88a406ae5578d5094bb8bb19da94239ceaa0af71944244156",
       "backend/src/main/java/io/typeforge/learning/ReadingService.java": "f938349341776413c423a30e2751befa3e715e2e8c144a811a19c33ba486f696",
       "backend/src/main/java/io/typeforge/learning/package-info.java": "0236d4903e43ca69e833e0e4a27000a1131f8362564fa33d724d39abcb376b49",
@@ -143,7 +144,7 @@
       "backend/src/main/java/io/typeforge/operations/RequestMetrics.java": "4b5430e84fcf653ddf5aa9af3c77c3ef6a9d73896b2ecffaf2ae51e5b840745c",
       "backend/src/main/java/io/typeforge/operations/RequestMetricsFilter.java": "e66e11d3474f92c4179bfa0e73a9041d9bcfc23ef36c197cdce8665399516d9a",
       "backend/src/main/java/io/typeforge/operations/RuntimeCapabilityProvider.java": "936dffb23fb60d5aa349094c0406d1a784d3eb994901ef5ac32c319eb6ebde42",
-      "backend/src/main/java/io/typeforge/operations/RuntimeConfiguration.java": "71aebce3c7641cf3d044a35768a9336a2f5e2a34825ac47ec332ac471102b34d",
+      "backend/src/main/java/io/typeforge/operations/RuntimeConfiguration.java": "4e39b0bf710d0e9c2d73dd44f9904211e87f98998d637170ab6617dc5b966aa3",
       "backend/src/main/java/io/typeforge/operations/ScaffoldSecurity.java": "ed5611c1b19ab7201524c9602717dcddfe28a22c8cf89946d07dd235296f742c",
       "backend/src/main/java/io/typeforge/operations/events/ActivityProjection.java": "21d43292e627f51dfd8d8fe61e5b32619879919ee8bc6e4e9658cacb50175204",
       "backend/src/main/java/io/typeforge/operations/events/DomainEventConsumer.java": "d5adcf6fb24ecad15aa4d06dc8dc8db2a7a45d3d03843001d754fdfe43556195",
@@ -169,6 +170,8 @@
       "backend/src/main/java/io/typeforge/operations/migrations/h2/V017__courseware_study_runs.java": "d2961c37cfcfdcddfe937205305000990dcaa975ca5de524dd31623744e8169d",
       "backend/src/main/java/io/typeforge/operations/migrations/h2/V018__teaching_review_edits.java": "48ef13e146946bc000ce1ca47b73de504ce3a3c17f2ca5544f1d3338ba2eadb1",
       "backend/src/main/java/io/typeforge/operations/migrations/h2/V019__private_learning_materials.java": "deb022e9f960201df23c739fe1becd15562415591d4bf927e7cc9b5812c61cd6",
+      "backend/src/main/java/io/typeforge/operations/migrations/h2/V020__learning_route.java": "523469e4559dc3c682a4535d12298ccc9938202cbb2a8836665e23b3ff056f11",
+      "backend/src/main/java/io/typeforge/operations/migrations/h2/V021__classroom_assistance.java": "a3647aa5b9d2fec42e3e08ee3d8c85d508ff3f0f7b86b9546b7d1987f54aea39",
       "backend/src/main/java/io/typeforge/operations/package-info.java": "7e02654fd773ff359f849571ca576269b892733d60f72583a7feced533c43243",
       "backend/src/main/java/io/typeforge/orchestration/AgentAccountClosureParticipant.java": "a9b66060dfce8001299ef415e2f656182d6749e92766d93941a3169a0477b2c6",
       "backend/src/main/java/io/typeforge/orchestration/AgentTool.java": "858c103342bbe01412b81b8192e070318a6eb913166f40b19e6a4dc8441d727c",
@@ -194,10 +197,12 @@
       "backend/src/main/java/io/typeforge/shared/Page.java": "63eab6c27b254d37e6d42eed6900f221ccbd1f856aaa0c28d4b1e26a8305b9d8",
       "backend/src/main/java/io/typeforge/shared/SchemaCatalog.java": "958ac34741e71312a7e61fb59e84cea4d71281b1a3edb9b2113b5f6d2294601b",
       "backend/src/main/java/io/typeforge/shared/Transfers.java": "9005ca6a67ed3d26515c737af416179140401f479f64e0ba0d08ae378df2cdb2",
+      "backend/src/main/java/io/typeforge/tutor/ClassroomTools.java": "78e4fdd9c19810d25b6a9e1be649e8177075537612ff05a8bdc19286256ec3c7",
       "backend/src/main/java/io/typeforge/tutor/CoursewareSlideSource.java": "e6432a02e727b62d4cddd249c204af7efe0d6b764ed3b71d52bb52e35584f271",
       "backend/src/main/java/io/typeforge/tutor/CoursewareSlides.java": "d45ac598bef98945b4f8241bf6b3de1405784df5f072ae00b2fc376b84980fb5",
       "backend/src/main/java/io/typeforge/tutor/EvidenceWorkflow.java": "85e27c6a7e8319b643545da1a13ac65955736f458420efc790051ab8f1aff175",
-      "backend/src/main/java/io/typeforge/tutor/HttpTutorModelProvider.java": "5d918e7e93d680961cd5f687a263d3e2380e37a02a83f2d903b925eda2a17b04",
+      "backend/src/main/java/io/typeforge/tutor/HttpTutorModelProvider.java": "1c2d721bf9e8fb4b917279403d2d24e7792d80cf7251d51739d8d72d0b26b2a4",
+      "backend/src/main/java/io/typeforge/tutor/LessonSignals.java": "0e55388cd91ebf57f932ad7c24255dedcc6c70d14ea8606bb947e70dfe4a19f6",
       "backend/src/main/java/io/typeforge/tutor/LocalContextTool.java": "26dbf5e53a9a8d2a4f28e5353c05ed807ea40710f26b0a0ce2a94e8d92799ae8",
       "backend/src/main/java/io/typeforge/tutor/LocalSearchTool.java": "f5f8f9c2655938731fd94b4a944a52b27e3241e3b42c0a2f9d3c21c31009a881",
       "backend/src/main/java/io/typeforge/tutor/ReviewedApplication.java": "0c9f62b3ecbc1d3430db7c5cbe4cc523468900560ede6c9cfd6e72ea30cb35f7",
@@ -208,79 +213,81 @@
       "backend/src/main/java/io/typeforge/tutor/StudyWorkflowService.java": "4a2175b50fdff7cf51c510ccd2cc5ed3380608e6a168f2a203e9c24aaba2dffb",
       "backend/src/main/java/io/typeforge/tutor/TeachingTurn.java": "e0851d2fe1f4c2cc3ef970a507670ab9d3198a63d52b14bbc313779f988b3f94",
       "backend/src/main/java/io/typeforge/tutor/TutorAccountClosureParticipant.java": "b4dede40dab73f4cd71e11ca08cf53719b16440bf678f76bba39f1d4b6249a2d",
-      "backend/src/main/java/io/typeforge/tutor/TutorAnswerProvider.java": "2fc409ac7ba712259d8cd285227f89fdc674daa36f2575393448f142fdb40a87",
-      "backend/src/main/java/io/typeforge/tutor/TutorController.java": "f4ab3e24ff05521f00a976b27ed185dfe5066e3918cbfbed0b2453072aaad4a1",
-      "backend/src/main/java/io/typeforge/tutor/TutorDocumentService.java": "a5e2555744f169ff8b503f3c03c2aa08d7a25a6c7cb7af5f2b8a77b9e5e03113",
-      "backend/src/main/java/io/typeforge/tutor/TutorService.java": "97b0cf3a41fd7627dd2536edc7716908dfb3ccccd2498b3a1fe95569112fdf06",
+      "backend/src/main/java/io/typeforge/tutor/TutorAnswerProvider.java": "474b7815016d0565bac53ea5bc6505234e1214a5b903668e7c599f656b22d572",
+      "backend/src/main/java/io/typeforge/tutor/TutorController.java": "0a03378963b9530b5ada1a0a6887ee9c3516cd9bbc8450e3db2db5722bb2c5e0",
+      "backend/src/main/java/io/typeforge/tutor/TutorDocumentService.java": "b75649df30358a89b13a43220dab6fb9d64fb81285b52dc3ea029fd9808b6e83",
+      "backend/src/main/java/io/typeforge/tutor/TutorService.java": "6d5c7c749c9d4559138f273565975e6920148ec6447a3c7a5beae50d74373e85",
       "backend/src/main/java/io/typeforge/tutor/TutorSettings.java": "235b852150c34410d2ab52e0fb034ded6ab9e3c30c7df39bcc7551904e20ad7e",
-      "backend/src/main/java/io/typeforge/tutor/TutorWorker.java": "8e40be8448fd997bcfc6942d86099e6820fc2f6e525aae3ce9e95eaa4a643ecd",
+      "backend/src/main/java/io/typeforge/tutor/TutorWorker.java": "31e946d01a98321851035c4d55c32715e7aca40f20920429b8da9407e3913883",
+      "backend/src/main/java/io/typeforge/tutor/UpperBoundGuidance.java": "abb51e030da3a66817d9cd6c14e5cd27797c03f6fc80c64672c5efcc9afbbfad",
       "backend/src/main/java/io/typeforge/tutor/package-info.java": "77de580412e25f6d589d345df2b00ce7f81a93917c4b7d8c0ad4df0ca52f2336",
       "backend/src/main/java/io/typeforge/workspace/LearningContextJournal.java": "864604bbfffc09f8510c9393f7733582d94d4cceb9cc92094e9da4ec40269bd7",
       "backend/src/main/java/io/typeforge/workspace/ReferenceInvalidator.java": "dd84f4dea8c07e3a25fcc262d5528556be840bc321f29c32ba1ab47964ce910b",
       "backend/src/main/java/io/typeforge/workspace/WorkspaceAccess.java": "6bef9d00e743341c94907b1a768d936af2870e9d83669ef0e26b8e8d39827f59",
       "backend/src/main/java/io/typeforge/workspace/WorkspaceContextStore.java": "a3ce2ae25847f6c59f5cd63c5eea6b0d7aa91d56322285546f5487a10df1d5b1",
       "backend/src/main/java/io/typeforge/workspace/WorkspaceController.java": "39c4fa0854610594182e6991840853453c7a470b4785b0eca9a2265fac45afaa",
-      "backend/src/main/java/io/typeforge/workspace/WorkspaceService.java": "d474eb19c35dfe2bd6a09ff8bfe8b90b4428cfecf6053ea274b49af43feec30d",
+      "backend/src/main/java/io/typeforge/workspace/WorkspaceService.java": "13127072456bc006a2afdea6330aabdb8b3def2f1266631f4e5eb6b4c46c8b5a",
       "backend/src/main/java/io/typeforge/workspace/package-info.java": "0ffe1b4bec1ddca76b36bbea20556aecbeb6d701f7784335831f85a04292a5a1",
       "backend/src/main/resources/application-mysql.properties": "dd56728bcfd182ea09ee8af05ba25bfc9cdfd3d269d890374f7cc14dca6e5240",
       "backend/src/main/resources/application-test.properties": "cadcae581694b1693699f635418965e791278ab959bcb78a4abd04dcaba8fd97",
-      "backend/src/main/resources/application.properties": "fd06d77fe284b314b56477560394ad0a99ffed5a8503c7729170cc715c75d3a3",
+      "backend/src/main/resources/application.properties": "6b021df0347f16a8203c3089339bc24fd501738527f121dda4334231d07d5f6c",
       "backend/src/main/resources/fonts/OFL.txt": "babcfe66c8a098b2fa279bc724a3a342f8124f77ce18941fbcc1bbb39823cded",
       "backend/src/main/resources/fonts/README.txt": "3d1d0152ec27330fc4e722be5a0638c4554383b722e58538ae04ff0162c642d5",
       "backend/src/main/resources/fonts/TypeForgeCJK.ttf": "9afc508b09e2cd3448d8a345b87a3919c94cd4220818ddb8cc613f825557c420",
-      "backend/src/test/java/io/typeforge/AccountLifecycleIntegrationTest.java": "7e01aa16d66065c1a672d751bc351de167b8644fb3dd2e72069ea7f5d8326d0f",
+      "backend/src/test/java/io/typeforge/AccountLifecycleIntegrationTest.java": "024cb3fc53202470a09fbfe769c2fdcc78fea80bd2f64461d989fec7520e282d",
       "backend/src/test/java/io/typeforge/AgentPlanTest.java": "30534f099cf7c2ec75ba351bfb7c029a452574a0c7daf2e6e0ca214284bba8b1",
       "backend/src/test/java/io/typeforge/ArtifactFileExportTest.java": "25c844cdfa6c6690c8c499ba990da50b27584f9b1b1f9ad069e91b9f731d0ec0",
-      "backend/src/test/java/io/typeforge/BatchImportIntegrationTest.java": "790c926aaada8e5d3a6f62b1d53e81186a7102532c6e6f2a98fc1a2b4797365a",
+      "backend/src/test/java/io/typeforge/BatchImportIntegrationTest.java": "af2afdacae57ec5156203eed41e508270ad61597f1ea591b86a5e814cf6314b6",
       "backend/src/test/java/io/typeforge/CodeRubricSemanticsTest.java": "89b2b2e033350084406e82eb1f94b2c9ee310bc933190ad1b6ab0fb16e02759c",
       "backend/src/test/java/io/typeforge/CompileHttpProtocolTest.java": "d4976a1427cae7ee010a694e4f69ce7fad020589984d210cee845eb7b3ecbdf7",
-      "backend/src/test/java/io/typeforge/CompileQueueTest.java": "4c6e60d051ae467db5f06e1411e0f62dfb52641bc0a58e47617b496b4b2c52da",
-      "backend/src/test/java/io/typeforge/ContentComparisonIntegrationTest.java": "9dff32a8a82eb17d5e4131d7ea35f2e4bfceaa5829cc84ce5aa5c24bb5ac7ca7",
-      "backend/src/test/java/io/typeforge/CoursewareStudyIntegrationTest.java": "7912cf6bda20add7e7796c2ef0548dd0fca377dad3f801d1285c76ec1cf680b1",
+      "backend/src/test/java/io/typeforge/CompileQueueTest.java": "9b46cb3b3a4b33e84864411b236f1e80151290620c0786bb598e0d54978d937d",
+      "backend/src/test/java/io/typeforge/ContentComparisonIntegrationTest.java": "aab52d67f1d53088565e4db20a04befd2d5e17191aa68fecf592208cb1da237b",
+      "backend/src/test/java/io/typeforge/CoursewareStudyIntegrationTest.java": "c954f46126c65e2f4372a1bbe14da177b04d991bd4193d3ef9ed678c4955ef9f",
       "backend/src/test/java/io/typeforge/DurableAgentRuntimeTest.java": "1a968f4202069f03eea435a5412a463872f28b33a21cbb8b21d4048def1236f9",
-      "backend/src/test/java/io/typeforge/EvaluationWorkbenchIntegrationTest.java": "43d8986abbb46b78635f533b34cdd6d4adf72633250d6b08524d7d287765743f",
+      "backend/src/test/java/io/typeforge/EvaluationWorkbenchIntegrationTest.java": "c7246a420cf897fe4ed030a5a3a8e4ad0d67cc09f98fff317ee26fa19ebfbcbf",
       "backend/src/test/java/io/typeforge/EvidenceWorkflowRecoveryTest.java": "9e84547cddd76e647e7cfbec6c821b444a3d0c17f1270c7b09411f456306aebb",
-      "backend/src/test/java/io/typeforge/ExerciseHintCapabilityIntegrationTest.java": "cd77dc1648da2997b3d3b4b551c07e15637c32b48b152797148ae79615c7a724",
+      "backend/src/test/java/io/typeforge/ExerciseHintCapabilityIntegrationTest.java": "82299747053c008102965594f3a417b47023ab7a5bd5badfe04141343d8e587b",
       "backend/src/test/java/io/typeforge/FiniteTypeEvaluatorTest.java": "b20553f34e4685614cc30d97a2ddb19094c5a65711877ef29a0416f4e124b2e3",
-      "backend/src/test/java/io/typeforge/FrameworkHttpTest.java": "c88c12d05a9c77d1624de59eb08759f7b6a6f197ec74976f9b3b81af0c25658a",
-      "backend/src/test/java/io/typeforge/FullLearningLoopIntegrationTest.java": "87ea02b44ef556fb833cbe23e7160fb624bdefe94e2603adf95cd297a5d833ca",
+      "backend/src/test/java/io/typeforge/FrameworkHttpTest.java": "7558626ae73461e8a31de6da02cd05877dd5bdedace612a6c214120bfdb733c7",
+      "backend/src/test/java/io/typeforge/FullLearningLoopIntegrationTest.java": "8547967f1cd33b8f5864fa8611f51aa6d4b253820357c8df4246270899bba8b4",
       "backend/src/test/java/io/typeforge/GenericEdgeCasesTest.java": "eedf58512e17ee23f13c78767b4d0d8db367c099664b5d6bdb7eaa30ad35018a",
       "backend/src/test/java/io/typeforge/GenericSemanticsTest.java": "edd96f9d51b39d9c5d314a515f06b137485c4f46d343ff518b3c561eb95dc18d",
       "backend/src/test/java/io/typeforge/HttpSessionFixture.java": "1225c4505d6e21c36d4f120a324567df4f4df4915a51ba25e6cc25e293d74af3",
-      "backend/src/test/java/io/typeforge/InteractiveLearningTest.java": "275f9d2b0aa20f2e4ab1a0e266cdb6e4db2abe6b3f20d22b88da9d1a9eba8a72",
+      "backend/src/test/java/io/typeforge/InteractiveLearningTest.java": "0f80c1b9b53c21676d91c2166e1d544aa53604dacbdb91073a46545ba1d045fe",
       "backend/src/test/java/io/typeforge/KnowledgeRuntimeTest.java": "49698c13165363ca7e339e28e2a9d96a276c8d192421a8c130482983f8c85f26",
       "backend/src/test/java/io/typeforge/LearningEditorialFixture.java": "67d5107b39b4e5450bb17ea91eee8c4d4a331898dad572c58fdcb141f0e50178",
       "backend/src/test/java/io/typeforge/LocalLearningToolsTest.java": "44a30e9ae5c384fda9bb3c7a5b4a935b6fcb9f56a6cc999d5b6e4685a9547edc",
-      "backend/src/test/java/io/typeforge/NotebookInteractionIntegrationTest.java": "b8d4c429ed8772d9e4cf8cd0543b39e43e780153416d14176038dc6f7bc3d976",
-      "backend/src/test/java/io/typeforge/OpenMaicExperienceTest.java": "12112be04579cc1af272c964af6c5a5121cabcc2531e0099113db5e033dd69d0",
-      "backend/src/test/java/io/typeforge/PersonalCoursewareTest.java": "adf0f415d5daefeefec839832c508d378bd2fdc7f42f7721f556a0b7e22a3a61",
-      "backend/src/test/java/io/typeforge/PrivateAssetsIntegrationTest.java": "df76bf5c5c2aa02d01269da08fa18a1453b4c0488b20185608a828a175ed62a8",
+      "backend/src/test/java/io/typeforge/NotebookInteractionIntegrationTest.java": "14c6a1a1a8d51dc5ff4d4608185092c4a84304280bd7081653d439393fda05bd",
+      "backend/src/test/java/io/typeforge/OpenMaicExperienceTest.java": "46fb37c9c2811a72fede245e021aeef7892926b554d68562b9cfc713d9797a33",
+      "backend/src/test/java/io/typeforge/PersonalCoursewareTest.java": "175bd249146a71019979076c518c3c26e15a48aa2011a35c689ce782e69868ee",
+      "backend/src/test/java/io/typeforge/PrivateAssetsIntegrationTest.java": "2a86e29d92b84b430b6082bcb0d5f49ddd1d9742015b114d540521ac2fee5601",
       "backend/src/test/java/io/typeforge/PrivateModuleDatabaseFixture.java": "4f5b924a19e97c858c719c373d3ccd5957815380782cf2b9d5cc0c51c3c00c44",
       "backend/src/test/java/io/typeforge/RootArchitectureInvariantsTest.java": "88950ad57c42812eb1ff126ab3f37d706dfa38193be75e8592eeeca25be8ee35",
       "backend/src/test/java/io/typeforge/StudyModelWorkflowTest.java": "fdc0f75528991871ee6c3f37ac49c36be38fb83f1eaf7cd25ffb6caef0cc25d6",
       "backend/src/test/java/io/typeforge/StudyWorkflowIntegrationTest.java": "57e7869d65819e5dc7fa6440c4447e9d0301db1853ee3c088bee381f9d707a6b",
-      "backend/src/test/java/io/typeforge/TextLearningIntegrationTest.java": "ba25112c4f66671000f4c9d5aa1153795d23f28c29bae59d7553ef3848d6e2f6",
+      "backend/src/test/java/io/typeforge/TextLearningIntegrationTest.java": "1435da69cd3904208a37dc50c07ce98f44278eaacabc4ed3c724653bb44a9659",
       "backend/src/test/java/io/typeforge/TransactionIsolationTest.java": "b0b4385f5032b645138d9d27c88aa2555edf204db792682e26b8a5cb60f1f003",
-      "backend/src/test/java/io/typeforge/TutorHttpBoundaryTest.java": "9874a27842181456f20750f272e89ee241cd7b325dc2a132bbc56eb0b9bc62ab",
-      "backend/src/test/java/io/typeforge/TutorHttpProviderTest.java": "35a10784ef85f3dad293535c37f34a6043ca370a611e1b3934be2203a09eae83",
-      "backend/src/test/java/io/typeforge/TutorRuntimeTest.java": "9e84be81e3b30f0b9cfe67764eea7d06a1ffed828ad48ce9d5ba0212da81b4f8",
+      "backend/src/test/java/io/typeforge/TutorHttpBoundaryTest.java": "70ae10226564d721886f6900013ae526e9a6ef6dedfc3bf5a78475fd914c9085",
+      "backend/src/test/java/io/typeforge/TutorHttpProviderTest.java": "983538a5b3c68c0fb7d3ddf8edf9fc553597140c2f95acf3e780df69487a5977",
+      "backend/src/test/java/io/typeforge/TutorRuntimeTest.java": "b01879318bf5ff644b9f4579ed05157ede19c17d4a53d02b9051b3dda0668493",
       "backend/src/test/java/io/typeforge/WorkspaceArtifactReferenceTest.java": "8f88075f588fccc7cb95a4cce89765316919596c397a36b801900522170c66c1",
-      "backend/src/test/java/io/typeforge/WorkspaceContextSelectionTest.java": "cfc3eff792eaf3240a29fb364c7395a13523c29ef23cb4d9fad5e01885e4b86c",
+      "backend/src/test/java/io/typeforge/WorkspaceContextSelectionTest.java": "3e5ad6e6a6000d7dfbaeac834f7dce4a19984090bbceb85160207ae108cbe53f",
       "backend/src/test/java/io/typeforge/artifacts/MaterialPdfTest.java": "e8b0bd4b6789290c65d7e6e67fa79b1cd86a45acd46cd0d7bddcc4082c6a24c4",
       "backend/src/test/java/io/typeforge/exercise/TextRubricTest.java": "de23dae4bd14074461e6b95af095dc3b7dec6b2c28b166aa365b02a372b63864",
       "backend/src/test/java/io/typeforge/ingestion/BoundedDocumentTextTest.java": "4dc92b659285bf3e97b05b9ca610546fe801d8c1596b67a34eea659e2ce7a15f",
       "backend/src/test/java/io/typeforge/learning/InterestApplicationTest.java": "462d4d93c9fd48749830d5bc769de7e2a71ec818124e21ef1a307c6b1ab0e988",
-      "backend/src/test/java/io/typeforge/publishing/ContentWorkbenchIntegrationTest.java": "a602c7ca924bab0d1f57afbb52e3f4d33ce7a36ac1a76e70141b67736120cf9a",
+      "backend/src/test/java/io/typeforge/publishing/ContentWorkbenchIntegrationTest.java": "ccc38136ad37d721a6bc90cdef0c844d50ab8fdba8d23d923fa9a08ed1d9efa0",
       "backend/src/test/java/io/typeforge/tutor/LessonActivityCoverageTest.java": "4be0e752a8260c8d2eb350e56593369a166ad4ef4ce387815f14017b82228803",
+      "backend/src/test/java/io/typeforge/tutor/UpperBoundGuidanceTest.java": "58c82a21a65a66f802b26b2038ce3d75bc1676841887ae08ef1b865d8c61cd05",
       "backend/src/test/resources/course/peer-search-20261118.json": "07f2123e92ee51fff1bcaf887becbe3a02ba18b9996e2a6070e7dd0d11c32479",
       "backend/src/test/resources/media/README.md": "94de1d18b9fd6c0cc44fb7b66db27d855def01d4d36d78d9cde9290198dc7f5e",
       "backend/src/test/resources/media/clip.mp4": "65775ccadb76fb8a20ee01adeefe1678dc94a671c6a461e5f4311087ee5079f9",
       "backend/src/test/resources/media/tone.mp3": "639197b10c6ae9e98b9337c1f8ec9083f38bada45fe0cee3c58487d610be3421",
       "backend/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker": "8eca853a5a457f17e0479b71dfbe95f2a13aff9eeff250261ecdc8ca9b847a6a",
-      "contracts/README.md": "f9f8a3c6bc5a28d58ca0f37bd7a5cc4b1f6668fb0761ca574e51dc6bca482a21",
+      "contracts/README.md": "675f8a5f98e4b9f1916b0d2c043ac1b1f6902484244fe74879aaa494641cc19b",
       "contracts/modules.json": "62895d20f98e67f1d40165febaeecb6b226408f60a4e68eeaca65ebef5b036ca",
-      "contracts/openapi.json": "5953ebb91764487f6bac1e597d9f2d8bb407c13aadac2bfde0d6301062ead4aa",
-      "database/README.md": "df30790dda1013e67fc0df68c5095f7224b450a83606fbb597c3e2f4b788d34a",
+      "contracts/openapi.json": "5623e859ede8b8087401d2786e9d2ca22bb4344830b3d22ffc884521987bc1d7",
+      "database/README.md": "1bad59c5c8ed328f7db1f29c7ff611dbb87fd97acb67067c0dbcaaba51a9bc28",
       "database/V001__baseline.sql": "e1a1cbb328f092f3b7788cfd57d846d526e0cd8a3de3fefde42cf11879b47896",
       "database/V002__agent_workspace.sql": "1c13efbb02105da2daa8b38898fba87185bb5751c2992fe00c7c501b13abe730",
       "database/V003__runtime_integrity.sql": "7270c47cb6d93910ce6d9e6da390fc9608454493296272676e7248bd9ef426fa",
@@ -300,23 +307,25 @@
       "database/V017__courseware_study_runs.sql": "7a9c7fd7efd284a7d49ed1a3f5bc38f97e99a497068e20112f6dde76d49b1288",
       "database/V018__teaching_review_edits.sql": "7f1288e163fc78869ae389a4daa8dea538e0d943f0dc4f512d565646d9852421",
       "database/V019__private_learning_materials.sql": "f2004d60b653856bfc93ddfaeb0b9d421c0b8ef45c461988ed93e87c06011cdd",
-      "database/data-dictionary.md": "9029a52b89047bba0adcc96b0ed6299016eaefa260643c3db4764c0082221dd7",
-      "database/migrations.lock.json": "bb9504e7d8264d658c87bdbd90939db1031f1fbc48afa524eea36ca0f4813d4d",
+      "database/V020__learning_route.sql": "59a93a1d40aab91b5a45a862093829aad163245303c7f49f2d588da32dc934d0",
+      "database/V021__classroom_assistance.sql": "b925ff40cb52afd039891f08b9ead851a966ad8467c9dde239cec055539edba3",
+      "database/data-dictionary.md": "c23450359417e51109bc83a4abde39f8c84d69fa76b7a97bf18ed78f58a24ca5",
+      "database/migrations.lock.json": "e9230dccac9e9db21f3f3568d9d599b9c9a0105e0bf5c3457c434b390b6c062f",
       "database/seed-demo.sql": "640dd344bbaabcc81491e720c5e2a6e47ba1687f9cdef31c7c6ed71fdf52953f",
       "docs/00-blueprint.md": "684e50435ad673f56bd92a6e69d969b1f9f496249959b62cd8c921eb5cbf400c",
-      "docs/01-architecture.md": "d1c322c0bd75a4d0a140eaa6fc603dd13a3637462c14d14d0fe7a50ddd0aef0f",
-      "docs/02-modules.md": "8b1b2dcb0a0aeb79d9dbca6d918c1e3fda6a91ab4705c38bf9ef8f773d32ab11",
-      "docs/03-data.md": "564cbc39784f09fbb5cc4eee598fcf0c4a4e7a5b7ae559619a9472f73baef354",
+      "docs/01-architecture.md": "67399ca98839b190b46ea0787f282e3761c50641c894b42f8da84ec9e59adb63",
+      "docs/02-modules.md": "2b8fd9562e44b239b4295ccc265bedc89174694df32b8456162675a4fd9ed906",
+      "docs/03-data.md": "a486ca299360a84967dd3485ce01d242f12bc1ba7dac3d1f19a33073a78a00d4",
       "docs/04-api.md": "4a3910d63bc866a2be3c620d175ade4e1900bc944a576fe7c927d4404a71b354",
       "docs/05-knowledge.md": "41501dd76588f24f83320ff9e1cb07f75753293c0e48ef64848754161adcabae",
-      "docs/06-agent.md": "d3c437fada8911ead76afc06ee5008c3a6278b44daab1eb31bab22676d19e6ac",
-      "docs/07-frontend.md": "d79c7a2ef909d43ae7349c1c925462b4bedca7c6d0cbad4219c0b32be4d95f83",
+      "docs/06-agent.md": "b44fb0e82ffac590f86b93ec12bf78fd0dcaf4f76977239def1c2d31425c99d8",
+      "docs/07-frontend.md": "115da956a7b185454b2b066969e2d573307d474991b13669e633cb1a33960641",
       "docs/08-quality.md": "568e77cce056510459f454ac2bc3dfe76a06049c9a5fd06c1d5c6f08a1104dcf",
       "docs/09-team-plan.md": "ee323f42b34135a9da1fd60b29807024476d52d4be2cb4b53fb8161b92db1072",
       "docs/10-agent-cluster.md": "f5d8f58bdc518654de97781081792b15e2a219c5e715b52b3f3c167be1a66698",
       "docs/11-learning-artifacts.md": "a2091f1054e7854c95b10f9acf19d18bfb4dd6051a62e32cffaba37e13502877",
       "docs/13-architecture-upgrade.md": "d289e8ad0e47dc9973f44f62dc9ad6d67be956a9125aa07b95b6af516ef059cb",
-      "docs/14-research-decisions.md": "d1f7c4f9ad09486543ba726173cd07ebaa4ad684ee6110abbd0da93cb61ce3e8",
+      "docs/14-research-decisions.md": "2793d2dcea94aed2649ac6755a65eb057b20da6374921b57bc6f9fd06005301e",
       "docs/15-frontend-state-network.md": "37f0acb4014156276c48014ea91cf113e8cc0aedf8f7f5d6ce8b8738d0068648",
       "docs/16-course-delivery.md": "32c54461bf6a06b164315a3502556ac618720de358dc2ad42eee957c227f811c",
       "docs/22-account-assets-operations.md": "0c610a1919b51578ee03d8a4b6884d552c405783768c18066f01643ddbcf33b9",
@@ -326,140 +335,223 @@
       "docs/25-integrated-classroom.md": "3547fe70b95c5dbfa1a4f48c972afa5d63f2706f778eb09fb2878a647fde6e9b",
       "docs/26-personal-courseware.md": "5d788a09ac18392e493f7b8265bc56a7d0881513e684f2141e342ba9f293b4f0",
       "docs/27-interest-led-classroom.md": "c667a49afc9350a58639716218fa05d9654df9b961d1311768eb669cb1e075ec",
+      "docs/28-learning-route.md": "dc863048cbab087fa147a9a7f626d2e42c344999c2180f0c50e4a827d0b5bbd6",
+      "docs/29-classroom-coach.md": "5b99ee6615701dbcadc9921a54afe1754ff8fc1f3d34dd3b27ef114bdb097888",
       "docs/images/classroom-desktop.webp": "406c1e771bfa4b7131f5d3b2d0c7e4765040c2ce789f2a7f9c94e959eb9740a4",
       "docs/images/classroom-mobile.webp": "16811a2dc35808887ee83a984e96a0fad89b0f438c31d6ffd63622a525498e98",
-      "evidence/ai-context.md": "99c691e5beae140a7d9c0032b2beca016e91e428a28728e8accef9ea815962d9",
+      "evidence/ai-context.md": "6b04a1a0f8392e4cca2969d30e5ba2f4768a8efe01c250b2d3a91228086b23ce",
+      "evidence/classroom-coach/README.md": "f2a7825eb1143c7f71608aead55e24a41ace56297942b7b2f0a208366bb6eee0",
+      "evidence/classroom-coach/checks.json": "4c5013f9515d7ada4ffa9e7484c020be27b8c9239d2c177d47974b86b39aa1d7",
+      "evidence/classroom-coach/code.png": "a122faa7b274cffa6ae524ec11c183db0e66ead91a0e2e4528e29efdea805e7b",
+      "evidence/classroom-coach/desk.png": "b437e2e3b6cb2c368b058efc2be57cf1e83d11c928764e56101a29eb3d635b2b",
+      "evidence/classroom-coach/guide.png": "968e07f9402135de95ddd9373a74f1e661ed5108542b591a426cb6bbd68a068d",
+      "evidence/classroom-coach/model-before.json": "2f0e10ccdd5d39c577660cd2bb3e01f01e346cd3df8a4e9d6ef08c94c79f4901",
+      "evidence/classroom-coach/model-code.png": "a0bf8b7a00e851294a1742952db6763fcfe462eb20949a36a9b8e0282a5db032",
+      "evidence/classroom-coach/model-next.png": "0eac0731a2314e58f0fabec37cb7e0f029b35d378e94eb3705df0274842b1e7e",
+      "evidence/classroom-coach/phone.png": "9874b7a6010325380b9dcf2ca1b6e26ce9709abc27753531801ea0693b9434f0",
+      "evidence/classroom-coach/quality-before.json": "99c20733ca42f0b3cb36857e1833b567d75130c415e7a8f3142836670efd3867",
+      "evidence/classroom-coach/write-java.png": "bdbdf88d55949bab01eb7a59eda488e0c40771d0d474504e77a870f4b3dcf593",
       "evidence/classroom-model-review.json": "36d15d5f4cba052b5b85a0238eae06a5e0b91d11162095277ec24eaeade86963",
       "evidence/classroom-model-review.md": "de91d9cff672c0b57560630eea39373546969258ee03d8e95c15a6f1dd02f00d",
       "evidence/course-acceptance-matrix.csv": "e814ab7719b5cf61ac70438d04d0b362c84c4ef7312dae38bbb2f0fdff8ea233",
       "evidence/development-review-v05.md": "35e901030919e6a644264ae2df3c9d407d2bc448a24373e75cf6dc6956682b14",
       "evidence/development-review-v06.md": "29555cfda0a5382be1ec2d246dafe670cee3d71a4e9df5925cb5e0188b7c4fc2",
+      "evidence/focus-ui/measurements.json": "a1ac659950d4ab9adaafa501b07a2ac069c2d13021931390985b030a3eccd04c",
       "evidence/h2-shutdown-regression.json": "2f955f91dc74ee48911f358f81c37eb88acb36ec6dd0f2c0832db73537851462",
       "evidence/inputs.md": "20c063334e5fc20674442a7f3ecd3193e6b36e4058c0c471c36d13cdec62ac0b",
       "evidence/interest-led-classroom-model.json": "8e78c1662eb2b71f050a3bf4231b7aee365ae18d4980ff6abb59ac4f1a89e808",
+      "evidence/learning-route/README.md": "5d89c0ca32725882e24763c0a957fa95d27bff65ad89e00417d80b325e35e8c3",
+      "evidence/learning-route/baseline-matches.json": "848b79cb8d2b7b5eacdc5b19224677c248c823707dcb1883798ce09df8bb4d52",
+      "evidence/learning-route/bound-examples.json": "c58526df1b887901416812c19401803e9a6a27eed45afcd9e1620b77890ffffb",
+      "evidence/learning-route/classroom.png": "249039f612847c321a2ca874b47b78b108e4e7ced4f3018fd81e101c1e3380f9",
+      "evidence/learning-route/conflict.png": "09ee56ce574d4aa939086c3d14e92e5aa05f78de00c428c8d01d83342fb8c1db",
+      "evidence/learning-route/demo-upgrade.json": "d2d92295e515de0e53aec08eb6df6c851365ea6caccbb9a15a59d24d210852a9",
+      "evidence/learning-route/feedback.png": "b619693391791b99964ee4ec514ff513c4c0735f13fd42840f2371ed241b9b6c",
+      "evidence/learning-route/h2-route.json": "2e7a0c86a03d2728aa6b29f6fe2de18efd81f1ee4938c975003c80983963b3f2",
+      "evidence/learning-route/home.png": "7eb36241439ed6b495adb58682904e66ebd263f0bd8c065bedf5a34ec535ca65",
+      "evidence/learning-route/mentor-before.json": "afbd7b0834f86c20cac10958d0bc02420fb45f8fec390e6c72a59a746ce74461",
+      "evidence/learning-route/mentor.json": "67fe8341c96b89001edb7f7ff165203c7ae82e07162cf58da7945f32931db595",
+      "evidence/learning-route/mentor.png": "b54564caf4645c5ca60e8d688e80689b843335ce8230d7e41cdf0c8da13bef86",
+      "evidence/learning-route/model-editions.json": "40091b385fc3744ee2b43a670a7feadf0d16b8e963f61fb70c9dc286e00dff89",
+      "evidence/learning-route/mysql-route.json": "fcd332c956456d5e2c672c9583b93b3d886617ad4438935d86063c12170cc95f",
+      "evidence/learning-route/npm.json": "acae466ab7cd6e6fca0bcecac1db7e266f50085c60466655ab5a7b16d919c72b",
+      "evidence/learning-route/outline.png": "e84b91ce54c8750fd1e26bae652509fa9d6914227d759510d4ca2b62d83eaedd",
+      "evidence/learning-route/parallel-run.json": "1fe08ddc4ecacf0a4273d6dac52dce09cc75c57cf1b85cadad328d74b467799a",
+      "evidence/learning-route/phone-home.png": "a0397d9096999a076422993cea26f713abb050f843a66d77f6e5ec2380bbe401",
+      "evidence/learning-route/phone.png": "de3ea306bd2ebb9b717f07908e2b8c671c6bbbddfd69be95020e10c21384fc13",
+      "evidence/learning-route/program.json": "38f63b74c01c90b25e26084de4a2e2d9d1f4536b16ac832760779b44aed6ffb8",
+      "evidence/learning-route/runtime-libraries.json": "278a491f4702960413f3ae39e3516f630afab81ed2799aab982af75d8d4b4a70",
+      "evidence/learning-route/settings.png": "744ec4d071ed9d5e6db9cd676fba905aeddc7c3f16ccc60bc7c12c45844a8c92",
+      "evidence/learning-route/variant.png": "0c413380eddc304d5efb1db8562b126d3eaf4dae8510e4630a7f244464fd7e03",
+      "evidence/learning-route/worker-load.json": "3304e23bd6137e950fda46820855f84f3324efd574777dfe5cd8ec68d4a10304",
+      "evidence/learning-route/worker.json": "9ffd6d55b60d89bf4354e276fab5e308f3883b3844b249e6071a8bde76a613f8",
       "evidence/main-sync-20261204/README.md": "36a05fbc3491d836ddd30151417cbdd43af27f2a91ea58c1ca376e73b3d76373",
       "evidence/main-sync-20261204/compiler-docker.json": "07ebb432e599e9b3b23384d9251b74b08b19bc1e98a6a1df7df4d350f7ee1549",
       "evidence/main-sync-20261204/live-classroom.json": "811d52ec2377731340eb36437c407a5704fcee243561ad8dc20b12ef136b9850",
       "evidence/main-sync-20261204/program-runtime.json": "4bb56baa0890488e2350124d2ed6c2d0254224eac8ea88c57661b2be5e12c0db",
       "evidence/personal-courseware-model.json": "95bee5e82e289123d5634fb78d4814468c7ac8ec760ebb6fabe9445fdf7c2e15",
       "evidence/personal-courseware-model.md": "b3be3348050ade02d3ee5601a4af38757a4be64501dc3b3d9136490226b501e5",
-      "evidence/traceability.csv": "cb5034932417a02f9c8ff4d33965ff118b9f60c68ddba8499e68db45ab7e8551",
+      "evidence/studio-ui/README.md": "cadeb3ff673da51092e18e626f206ed4d273f445248c1d528197715fe4d78b17",
+      "evidence/studio-ui/answer.png": "fd70fabf6cd283fed1f148ba187988aa2eb1d298fca1d308950d8db84fe74677",
+      "evidence/studio-ui/auth.png": "cc6c8995dd8b4f457a8b4d2c475e063e146ebc8665f1f9726a14c9a457e5cab7",
+      "evidence/studio-ui/checks.json": "a32457372af3b7c3ff7f3a3c50902c6ff8ce2ce20e4e320588a082600a12f9e2",
+      "evidence/studio-ui/code-review.png": "aaafc8d79aa4d5d6a31fdd43bf0da97d6de3dd53ca3ebf68423e1c73f7972a4d",
+      "evidence/studio-ui/code.png": "2a133652497e5e060cf3f90a633de9cb3865489a0136a67cf9dbe045469f734e",
+      "evidence/studio-ui/diagnostic.png": "9ac084083f4a742067052c8eaa25d0f58e118f43fdb21009ac1156c1773897d3",
+      "evidence/studio-ui/gallery.png": "a82bb3627a961ee9c015dbd92881404f01b7d2722f961d654cd70de14df8c52d",
+      "evidence/studio-ui/home.png": "1aef1c27bd8774133ae4e9ece45e79a498828a903c1af8d594dc4a9af8adaf16",
+      "evidence/studio-ui/index.html": "22d0f00811987d3112c24e5a6ec56de0b9b3a6f40dc7057aeeab19720e8ccbf6",
+      "evidence/studio-ui/lesson.png": "662e91f60548810d579895e156f9e1e76fc1ced0508654a658940b84f136a6f8",
+      "evidence/studio-ui/model-code.png": "fbc8a040afee5de766d4addc37482cb6b85553dff2a4c0ef92568532121536a7",
+      "evidence/studio-ui/model-next.png": "78ef6f65c7f4ed309920933124d0c57ff6d6a64b8d8316b274e416fdabba47fe",
+      "evidence/studio-ui/model-review.png": "b95a44db4aa02e19c6361261812abd1f1e68fc568b9826e8f86381c0344601f2",
+      "evidence/studio-ui/model-write.png": "80a8256841d6a2956ff2689aa707acee75c6733dc1d5edf2fda51b6346803a6b",
+      "evidence/studio-ui/night.png": "6cf5b26cdb0494c10282966d8999a0ba5bd4e677212539dd83d417c45b8e97ea",
+      "evidence/studio-ui/phone-home.png": "d161c587c39a7c69c929e0b4c01d476b34d381b1b2facf1cb908986b48148165",
+      "evidence/studio-ui/phone.png": "bfe9485e948c0cb81f43ae5e4b7b351185f69d0487a2eeb0059201042ef31327",
+      "evidence/studio-ui/prior-answer.png": "a0df81aee1db783916c4ac4c2f23383d5ce788e96d9012f4f0ee15fb47d55b5d",
+      "evidence/studio-ui/prior-auth.png": "2114eaf99863b57aca5861a02e48212bc9434666c871b265905650fa9656a359",
+      "evidence/studio-ui/prior-code.png": "ac0d282a098d03cafd34a37549bf6124d2e0166b86c43bb63024b9117dcd159e",
+      "evidence/studio-ui/prior-home.png": "07e325a2157491b0595d6157865ff33200bb9122d2b7b5209b8618dac3dee086",
+      "evidence/studio-ui/prior-lesson.png": "32274cf420a7d8b873c1a492509f6c2cb48c34bfa2389d6e4a41821c9f5c67c4",
+      "evidence/studio-ui/prior-phone-home.png": "49eb888d61c8c530ee0a7782c73fc982cc9f8854d07540315b85c291baa7ee65",
+      "evidence/studio-ui/prior-phone.png": "2d0fd49e2fd3a8880d4892827baa4556853d492841d66754357f1581e126e6bf",
+      "evidence/studio-ui/references.json": "17de40a9b7489d872faead5468579fd522c8c66b40e03939b7245f013a265dde",
+      "evidence/traceability.csv": "640ac737998f4195f1e1d09a39516e4b7b5862dd879dae7579ad6007f6b6e797",
       "frontend/.gitignore": "63fa8234cc9d77ae1d515140848ec1abc485a8f99c34a0c9281d52574bed2226",
       "frontend/.prettierignore": "a82980327d097840983733fad3a308da13b28d62fdab3415ebcd0efe49e39e7f",
       "frontend/.prettierrc.json": "d7fa1c1dee12b930b45e1f8c465b07da95fa519cfd9e3e503c76dc762617b1fb",
-      "frontend/README.md": "9b4a6f8f21232dedcb9e86c72551fac32c8d5ccff4793c7f52da387f91f378f0",
+      "frontend/README.md": "6da05c5fbd4b5b39d7cf21762dd11a0d2eee2aa7f01f6b35c6d788825c87c320",
       "frontend/design-tokens.json": "cd74ee3904a10200313e81fb15be9828c5dcc87f837466691b6233686e563468",
-      "frontend/index.html": "3917c24c66a4a30f1f7a18fe4f2726d6656b7d1a1f3a8d3132374cab82dc5c38",
+      "frontend/index.html": "d254b7f596354a9c5f466f49f6c66d329ee408e435f89e3817e4bd837501f7ef",
       "frontend/interaction-implementation.md": "7cf321d9746959aca53fc9a77e0ad45b9e7a5c5402653e058e76b07db3904bc2",
-      "frontend/package-lock.json": "b87d0f09b96e978ac2e4a78d42a84278e06cba53b46beb21dd6cf30a18c2b72e",
-      "frontend/package.json": "30d73c9232e37f9a6998fcdd1421af751759db60a37ab985e76085373cb12c8a",
+      "frontend/package-lock.json": "e03d218f63f138e95a9a056a9d56cce4ccc5bc4017cfc5793e02a6ee102ca149",
+      "frontend/package.json": "4383d167f55ba5fd51ee7082485a8ee80a15e61162212dc585eabb0341ee7df9",
       "frontend/postcss.config.mjs": "3a90b9697d480c220f90e5df8662c4977d450df65c187747544bbd88414639d8",
-      "frontend/public/favicon.svg": "17a3c0a9906ea2d9a9cc3c63e176900582188df917bdd158ecc5f1bebccbd78a",
+      "frontend/public/favicon.svg": "4ae126831eb75b6a5abeb195e2a9336e7c93230f4359e3c3313f32aecc66f250",
       "frontend/reference-ledger.csv": "0b7d54a915a30c71dd1036f9f84634290ce60b7f5670e3bd6bed98b81f825afd",
-      "frontend/src/App.test.tsx": "5028a1b2da734c1d338dd7e84dcb12852b109e3c03690b6ace00c8b3187fadec",
-      "frontend/src/App.tsx": "4588cae761bdc32cb9e501809cef69ef9cb568cbdbaffb7a4874a39755a5ecb1",
+      "frontend/src/App.test.tsx": "7b3d60ffcc03d7c186feb476b2676ff25aac1ab2957c1a58874cc8db90e31ec4",
+      "frontend/src/App.tsx": "01f5c11ebb09176ba0f12992a3afb54044acbabe2f6fa541cb59b67dd9483be0",
       "frontend/src/answers.ts": "3b0ee842f0a08c63d13a7d64742aca23072c0860fd52af60a82259e930018bef",
-      "frontend/src/api.test.ts": "08dcd2644f9ca731db206a2b01fa8aa508dffda8e0206321f62c34166fddfe4c",
-      "frontend/src/api.ts": "6f6d7056a34b50f86cbcec295d89e1fce5f09ef088680e818294a6127875e9d5",
+      "frontend/src/api.test.ts": "d82a7acc52e43a2115a0bc67a952b42f1bbe7cb68ec1cdb574bba7b98caee006",
+      "frontend/src/api.ts": "6f8ff989b8f67beb4082fd4d85c49eed767714d3ea7197c5a9f2f789fe6eacdc",
       "frontend/src/artifactLabel.ts": "845801abee70380c519bf4d249d40fad853511f77e2b30be55e901cb5eea5643",
-      "frontend/src/classroom.css": "8f324222180f5acd1e9370f487ba4e3acf6e8e2b93477d352064948827c4fe5c",
+      "frontend/src/classroom.css": "6fbed6c94e0494a6ab0c2617b4fa778cb6165d90b6cc6643bea03677461c6686",
+      "frontend/src/codeProposal.test.ts": "fc46a0ac3c2e6d5e6ee2beeeb339f083ee26ef0945aba9c2b3b9ced69b47d4e2",
+      "frontend/src/codeProposal.ts": "69f07604789ed9371821cfa25e5aefd7909acf5f47f736421a638c62c3461b18",
+      "frontend/src/components/AfterAnswer.tsx": "0d3f985e219f2ea30de128b628740a555014fa604b8cd1e4106fc1f176c148fa",
       "frontend/src/components/Assets.tsx": "b3508c75c7c818aa724f064e73db7de5cffa520855169916d99362f72880cbeb",
       "frontend/src/components/BatchImports.test.tsx": "f1d1a9a7ca9fe0fbcfd0a1fb0e621380b37ef5ac3ff11f4b96193b78073bb813",
       "frontend/src/components/BatchImports.tsx": "57dea4b8e8949de03ec0aaab44e5559b2aa7206d30c8d17b2c55327b12a8e3ff",
       "frontend/src/components/ClassroomExport.tsx": "8275b9d2bd32eed40d8802f9e2d8bdb4c73d3a609d891eb2d60c3767458d33ff",
+      "frontend/src/components/Code.tsx": "b930badab6a9a4c4f112872af855176d24cc08f4bc36629ac02258c5d4cb32a2",
+      "frontend/src/components/CodeCoach.tsx": "925edd173a202db2d4e240a953de75320b1ee8fc38a153b363c054e3cc4da369",
       "frontend/src/components/CommandPalette.tsx": "5affce01c9b419f6d14d15e00f3d89f68f9c4e6d02d4f7642e314c60879974c8",
-      "frontend/src/components/Compiler.tsx": "6393fc9a0c32d08ca2bfe46256b7f4dfe53c79ad28c95bf9f0628e0daa972083",
+      "frontend/src/components/Compiler.tsx": "43bf14e58d57d6ed4f055b2a8748bb89e6f390cd636b1a97a1e52df8963f0532",
       "frontend/src/components/ConceptMap.test.tsx": "8d78d6fe17c4f7c3211fe0b036289558077b2099dc38731191f28b0cc1959fe2",
       "frontend/src/components/ConceptMap.tsx": "f19943e312e68f7333b96d0b14395c6d422799f1364aeff9d52de88572c924c1",
       "frontend/src/components/ContentDiff.tsx": "a9b07483cbffdc3f0716959a7b502e6ce51975de320554c0e9961e100ccf1cec",
       "frontend/src/components/CourseExamples.test.tsx": "36d3f8baa1138a461b40fc32faabb444e5944cf717d760e7bf5d9741df3f4f38",
-      "frontend/src/components/CourseExamples.tsx": "03977d75ba57fabb3d0ec2f4ec0be99fe6d8850cb7d691b3bf58b1627158b28b",
+      "frontend/src/components/CourseExamples.tsx": "ffb49348014a2874c0a1f7393d0d7055bbaf1b8287cc83583b10d89a52780168",
       "frontend/src/components/CoursewareExperiment.tsx": "7fd599aede74177efdf1cd03eaad8256b682415ff8fd301d0ab6b1f213f8f680",
       "frontend/src/components/CoursewareStudy.test.tsx": "6cc6dec562128c37db87e0b4af02a0c6cf0ba7366b502cc9889fbe160dca8aba",
       "frontend/src/components/CoursewareStudy.tsx": "c25a8703404e9df380443df256f932fb5c228a642deff17ebdd6d8695b57a2d3",
       "frontend/src/components/ErrorBoundary.tsx": "bfa25d2e8639f581911e59d162ae172d632622dde8707b7b8e7fd876231ddd89",
+      "frontend/src/components/Interaction.tsx": "48ea6a2c0103aa9222fef188df885da487641678f675c226bc84cbca69980d09",
+      "frontend/src/components/Landscape.tsx": "90c7c145180cd7c65c1417063b497f0428bf2b3460dc1e9fa905dfd596b6346e",
       "frontend/src/components/LearningAnalytics.tsx": "0276d106364d4ed36b6c50ad8329fcf8af419bd66b9a9e14d2970a912d7436f1",
       "frontend/src/components/LessonCheck.test.tsx": "264a7c137578cc6b94097e407e1fe8a3f2c18b7169066152525ce65c8ac8a217",
-      "frontend/src/components/LessonCheck.tsx": "68c20bdc5c408a0c5d2114ceb5d1e2437930ea564a6f1ba519f46e011bb37cac",
+      "frontend/src/components/LessonCheck.tsx": "2d5e762ba4620daa7078ca3205f15e71d013c2631a7f79422f0d9c9771cd73a7",
       "frontend/src/components/LessonNotes.tsx": "b10f54166765f2c097d739be756cfe499e86bc515d0822008099830d9bf3d815",
       "frontend/src/components/LessonOutline.test.tsx": "bb700378c5afd37f4f9b48635d420b1f32ee4a55217d0a8680ebe8333ae22a3a",
-      "frontend/src/components/LessonOutline.tsx": "a8424613602940475b26d88126a93be37ea3a1994ee6c99545738dbf2fc5ac59",
-      "frontend/src/components/LessonPractice.tsx": "b119a118620f10fb96bfb7b0cc6b50bc66789311e6f45458bdf9fe69372c5d56",
-      "frontend/src/components/LessonSpeech.tsx": "ffd10b058cc11461091e96a5fd8398b34f729a649d48abdff8237c81506baa58",
-      "frontend/src/components/MaicLessonPlayer.tsx": "2eec9796b39b198c7083f87da3b396a4267cbaed060dfd23897215552d8e2bb0",
+      "frontend/src/components/LessonOutline.tsx": "4a1297ea0067cf1d48ad294a649771c5ca0940778eff130ceb0afd12b4522fcf",
+      "frontend/src/components/LessonPractice.tsx": "1c05e4942546ca9a5956b08895ecf274c2e32c1bcc81e3b76c0a176eee9925eb",
+      "frontend/src/components/LessonSpeech.tsx": "cf574b9bcc713e1fd48353d44977baf97a4614226d4049a0fb11642b6f202e00",
+      "frontend/src/components/MaicLessonPlayer.tsx": "fb803c897e922ccdd855bebe07166fd759291690f3785ab55c19d3473116e241",
+      "frontend/src/components/MentorAnswer.tsx": "0f6b87babf50ea66560dbd5511f5fbc786e1320fab57bf5c2b9301c53166ae1f",
+      "frontend/src/components/MentorProposal.tsx": "3d505d2bd1c8adda1973fcbeef99952f55f7ce6f207c53f4f4cad00164787d72",
       "frontend/src/components/Notebook.test.tsx": "d3691ecfd1bd863737ff85b4204700d6f22de733cf5d779f350c78ed85e0208d",
-      "frontend/src/components/Notebook.tsx": "7ca4b91cc9d8a634ec5ca071b2d51aa55b4b08581bb1be4aa597002c93b38ce7",
-      "frontend/src/components/PersonalLesson.test.tsx": "ef7308dd26877548fa272851facc0392e44e3a3fcca5034d1b20f0341d4b080a",
-      "frontend/src/components/PersonalLesson.tsx": "9fea520b38401268bd4080194d5ff4e5c6d412dcb0d7ed4f88bf30c05aa41186",
+      "frontend/src/components/Notebook.tsx": "7cfd5fd9f4a28847a03d7298136094062abcb922414bdf1d88a5cb1be74263fb",
+      "frontend/src/components/PersonalLesson.test.tsx": "994eab56ecb74150fed36641b287aee3224462db30e99731c18861e2df1c6086",
+      "frontend/src/components/PersonalLesson.tsx": "d34b72569434cecb9e8bbfbbe5c44790fd0294ed7a2a24b0cc82ad3967b23ad9",
+      "frontend/src/components/RouteControls.tsx": "b51ec225fc9aca2981d619c4ab5061fca8b290337d4dec2286b2de777ca0ca77",
       "frontend/src/components/RunDebrief.tsx": "284099bfdeaa53647a98adc0a8420fa7a8b819112e74c58b171a74a911a93865",
       "frontend/src/components/SlideEditor.test.tsx": "68a5d90ff75785f5e2c2fb634fd7174d78aafbb7aaff6a3731debc3ce4cbbc12",
       "frontend/src/components/SlideEditor.tsx": "0a785618874e71993d23d19338ee4fed3f8ae1fdcbe0cc77f2c3a09616a6d27d",
-      "frontend/src/components/SourcePreview.test.tsx": "c2d3cbeed77e605ff96682deff7df2142df0cc1957d47b9887485b5aee6d68fb",
-      "frontend/src/components/SourcePreview.tsx": "eee22360d871a80000c65532f8a1884deb5aae2fd3b1ad559e8d2b47419aecbc",
+      "frontend/src/components/SourcePreview.test.tsx": "316696a49c3a0a2c023f54a1c7d7609f78dcb895c4bb0528f516bbb2f2e89e8b",
+      "frontend/src/components/SourcePreview.tsx": "9811e86193a1b6d52b0a960f6829789b6bf7c53b3468f7ef958a8d95e8af9952",
+      "frontend/src/components/Studio.test.tsx": "9785790965de403af6f34ab1405b5eb3d04922755ebb5ce2088dc885e1b01022",
       "frontend/src/components/TextAnswer.tsx": "0fd87ec4f993c080551464e07313983ff65f10883abde0be7f1f9d4460af86c1",
       "frontend/src/components/TextRuleEditor.tsx": "53155dbe54779a518cd9a889560735ee5c029448b75fed804459bc9e093c9eb2",
+      "frontend/src/components/code.css": "42d58c2f8c6bbcb7d525a0bd9304e93792bd6ae18090e1f12668838c50456ee6",
       "frontend/src/components/course-examples.css": "377cd2ca0d53c172ef195dbc26dac669d4da103f61c0bdc660e67c793df03467",
-      "frontend/src/components/maic-player.css": "4f5977c128e65642b64861504b84e380ee6cabad0ccf1d338900a8ea5b08b3c4",
+      "frontend/src/components/maic-player.css": "5becc61a88c2a9685fc5f274504867f4a43563611b3a0d422fcc0e2003d075f5",
       "frontend/src/components/ui.tsx": "b946225255f45f556b48715d82960930785d313f2f1830126be21088c915a01b",
-      "frontend/src/context.tsx": "829dd359f13bf4c7825d761892b4082558a9b24d36063c1a3a15e9281cab9fb5",
+      "frontend/src/context.tsx": "2bd38378db383c25f890d7d4c253bfa9ef137c2173eaa9ba70b31d38dd659d16",
       "frontend/src/evaluation-types.ts": "881105e2af50a0aab4249e79a39cc8db0dccb9bcc0da00bfec0bec9534ca008d",
-      "frontend/src/experience.css": "1b08c73d222b7fbf01cd71d8b3a24a5a5cf44405e0780b80bfbadc338551a4bc",
+      "frontend/src/experience.css": "2d5e10e6ee51e079d5abc5e315620143f7ee0a777203e958fee19bb1e71e0c08",
+      "frontend/src/focus.css": "ab258775f7e879872383b6257f54313b6e95670ef752e0c0ebd83dc7946511f6",
       "frontend/src/hooks.test.tsx": "a943a541d6d5e0b60d5f8850335f1656664cffb584f1e3cd5ff93572819da4f1",
-      "frontend/src/hooks.ts": "ecfd4fdac158bb17baee2dd3ed26a3971bdf7013e83a870b45bf1c90de92c352",
+      "frontend/src/hooks.ts": "3394278979d1bf284c89ac2db71193cbfb1b807e2175c773a875424c40255d63",
+      "frontend/src/journey.css": "232dbd57b43e544128b421cfa85d13ec80c331997c9f7a09fe017a67e67a90b0",
+      "frontend/src/learningRoute.test.tsx": "44abfac92ef8c4d59545d088fcad60916fd416d63681bc8ada21a817d35b1014",
+      "frontend/src/learningRoute.ts": "eed9d57f970a14c53520feb0f3520c6d0c12a7e2286917057ec422b3dc4e2c36",
       "frontend/src/lessonText.ts": "d5be4b2de050eda53a9ce394ddad3ef99cb8f3c29411cd992d68cd7d3219fb58",
-      "frontend/src/maic-experience.css": "7b11e4c6cfd290e74482685be85f6f7fc0f148845cfce84ad6b34a396e900769",
-      "frontend/src/main.tsx": "47964fbdd0a23cde7760665bdf6acdfdb0fdd33467f4b786151acdd9802cfc37",
+      "frontend/src/maic-experience.css": "843f58579330390b16d2812509080ee6b457a8b53624b17db35be653a445161c",
+      "frontend/src/main.tsx": "d7ccaae964134bf02eba357f00c3d083b69b3cc0fa5a093ec7505d321867a261",
+      "frontend/src/mentor.css": "0ee86c5312f941e9d9a1e521be3dbbfdccd76caae858e81c41ff7e2c75ea2bdd",
       "frontend/src/notebook-types.ts": "cb51092ea31610a9c4ffd9ef8d2b5669e83dceacf679691b819fce7ec83f4e0f",
-      "frontend/src/openmaic.test.ts": "d51fe5b252a1041bb9d0a7c372bb816a7843aa51b3cf744dd9445f449124f5b3",
-      "frontend/src/openmaic.ts": "074228ecaf3aab85f5bc9fbf2cbb16157d738598649d72a551ca1b986a26d159",
+      "frontend/src/openmaic.test.ts": "18ef4b21efd9393c94a65f60cc8c8461087783f1f06807423a4c7bea2bad5108",
+      "frontend/src/openmaic.ts": "e0d6e03d60e22458b7090c3932e95bdcc56b6cd34be1191dc7bb1368351fd49e",
       "frontend/src/pages/Account.test.tsx": "1daad25beb9b6596d8f6b568f17fa983563e930313bf3f937ccb57ee38975c09",
       "frontend/src/pages/Account.tsx": "336038b04df8e72238c1fc63767c6b229895067a084abffc032ae9fb3ca70ed8",
-      "frontend/src/pages/Agents.tsx": "516b1776edf02436c2f0d23580ac2a82e31fce5beaba54dc164db4ad0effcc7f",
-      "frontend/src/pages/Auth.tsx": "4eb340ad5fa253e0f624f045bd36162996cc1b35159739c61d524c62927c5ec5",
+      "frontend/src/pages/Agents.tsx": "6ca6b6654dde2ee4289497072eb4bc437b0a0a645689ae8f2654ba928f9a0ce3",
+      "frontend/src/pages/Auth.tsx": "a1a8ea6abf6dc3686b46b603c6c9d2d29e4525302d632335e0f763a3dfe54957",
       "frontend/src/pages/Content.test.tsx": "b39b1ba4dc079d80967033ac69b00f596ab7b18e713a8787991097745ac1630d",
       "frontend/src/pages/Content.tsx": "a5b6bc752873ce8c7675d6028c75e5871590c598110f6d5fe842bee5416776f5",
       "frontend/src/pages/Evaluation.test.tsx": "baefba4e658715f83c129d214c69249c4c6cca7f8e2f0f014f922fba80b3be85",
       "frontend/src/pages/Evaluation.tsx": "a960e6816079775892fea449bc41b4e0d49ca54ed30dea80ca2d733ff7c6bc09",
-      "frontend/src/pages/Home.test.tsx": "56b8478b42d48468f3dd197e822fef8cb37b66beca19d0e00c799fca8aa1a270",
-      "frontend/src/pages/Home.tsx": "e185c420a36b799d48d89d77287cad6585fa319922d5ff56c8336acf1bb7b5c1",
+      "frontend/src/pages/Home.test.tsx": "eda7335e96ef03e81753d533223071d84f1d1a5a0f80ba9d104376312d8426b2",
+      "frontend/src/pages/Home.tsx": "019107251eb506b9c7d2d8b59158a2880057439812a86e4f7253c9d3e602ae65",
       "frontend/src/pages/Lab.test.tsx": "861f460a5f65b044ac9498e794b6727e152f7363c674271fc06cdaf006f81982",
-      "frontend/src/pages/Lab.tsx": "eefb748cd13a0a3d3e852e46a1c16c8f26b5112c22f129362c1692e07600b4b2",
-      "frontend/src/pages/Learning.test.tsx": "8b8e4359961979f6ba1c91f0347798ef85707427c1dd847704e35031ace9c715",
-      "frontend/src/pages/Learning.tsx": "760814a4fec5b0d2b39205965918a1c5dcee473f391253ba203ca639555d891b",
-      "frontend/src/pages/Library.tsx": "b9b72e70d6163bc6a7d5d1bbf757d841ab81344c2267884646fdae46fab25049",
+      "frontend/src/pages/Lab.tsx": "51849e2712971bbac4ef9438e4c0a1be2c4270c340a80120136e32f4c7e36340",
+      "frontend/src/pages/Learning.test.tsx": "b95a1ff84622864b3c556e96efbdcb27082a21fafdee51bac9d067fcb9c1d792",
+      "frontend/src/pages/Learning.tsx": "ffb7292b61055f219ec2d60b52d9210a72897116767804145c5e005e54a54198",
+      "frontend/src/pages/Library.tsx": "c2d77ee8b044cc87e898031276447fbc54caa3411cdeb0fa78cfb7b795dfe87c",
       "frontend/src/pages/Operations.test.tsx": "3bcf580280171d5f871c454ea81b92731b4358c1b72897dfb0859994c8edbc3d",
       "frontend/src/pages/Operations.tsx": "d9ca4f172249aaac3e925cc2a027db1ee03944adc415cb6f7d187dacbd50c0f4",
       "frontend/src/pages/Personal.test.tsx": "7eed684728f813f04ca3a68c50f23e6b3209f2e475da8549a76eaf25841f7552",
       "frontend/src/pages/Personal.tsx": "71058ddb62f7567ba36bc8cb64dc4015e0b9323d4d878d5ba0e607e6fdefdea1",
-      "frontend/src/pages/Practice.test.tsx": "fbfff4123d44c739e2ce3b9151498007c9fdc6df8dc0721759f0211526b6e8e8",
-      "frontend/src/pages/Practice.tsx": "c3ac007c4bf382bffc91c9546b80403e91068fe17de3e244353f2f010db940c5",
-      "frontend/src/pages/Progress.tsx": "803ddc85ac9a27475c30b089e234aa5ffc3dce8a549e2991166dd9d25024ec21",
-      "frontend/src/pages/Projects.tsx": "886d09959572d16dea919b526179b2309a089ceaa26e3b31ad063cad7454228d",
+      "frontend/src/pages/Practice.test.tsx": "84a5343e4dd9b1656a4b81900c13a4e6aa15ee7522db7520e5276beb4e18713b",
+      "frontend/src/pages/Practice.tsx": "7810a912b79442c521f6d271dc14f8934ebfa1bc8f5641eb5429c5ccc6323ce0",
+      "frontend/src/pages/Progress.tsx": "b5e91f70c10f08cbed971eead6c977ec9b30d54e2dac5a6aab9d6e1028a7b9a7",
+      "frontend/src/pages/Projects.tsx": "73ac21bc71a740f3b0989aaf06a826cb4309af000d7b2625fb7870598352c0a9",
       "frontend/src/pages/Studio.test.tsx": "96b9ed3dfa1d8f07c3f3ba4a17baf532daeac1d587503aaac1c57254b540ae73",
       "frontend/src/pages/Studio.tsx": "ed022527d0e4ef8a0bbc3f73b7f87a79cebc42537996bd0022f3fc25ef18e495",
-      "frontend/src/pages/Tutor.tsx": "16fadce3cd4c59d7bdff6e8cdb9800870db98b472c3a0679d45480589f87eeef",
+      "frontend/src/pages/Tutor.tsx": "5925422124ef0cc4d6a344dde7c9452c954192758e1a86e0881621292c923ae4",
       "frontend/src/pages/operations.css": "3848d8720447525364c086f6b489b247d2ab4cf0e9fde0786a09b28e098ee936",
       "frontend/src/state.test.ts": "14e92c7485bea17fd152e5e89630f2fb1e7c20d6449dc4a900054de8279ebabc",
       "frontend/src/state.ts": "58c66e1b9421e60ef9ff8913bbf7e0ff6142c6c27e02cfc965ebde200633e354",
-      "frontend/src/styles.css": "9aaac68b852a747828e8f6624ee15d1407626362b246ba665a713c5b8ea919f4",
+      "frontend/src/studio.css": "4dcd6b6a507a4fc07693bd128c0cde5708abd0ea9a0aa72d9f9dc9c245b046ce",
+      "frontend/src/styles.css": "5fcf0b84548bb3df7767429497a9eb59e45e71eb288d1723685ea09844b54c68",
       "frontend/src/test/setup.ts": "7c35a2e906e7da3a429c42158474e37bb5fab80a4c727907a3779884de4c83a6",
       "frontend/src/test/workspace.tsx": "5b00305d2f4842a8d656b62b4b92fd93d7c3766120dbbb97badcd17eb3cc9a6e",
-      "frontend/src/types.ts": "e7bff05593d744561b44b6a3953c62f12aae5169b2f7a9c5f8552405cf148423",
+      "frontend/src/types.ts": "68089c86b3be9d49d6608e3341074e9dc76868b1dea628f306358cb62e567d3c",
       "frontend/src/workbench.css": "8371f98220e68ab879284df7cbbd647905db6bf1d371d67eaffc0eda3bc41a1b",
       "frontend/state-contract.json": "b406aba79bc6aaae3dbf850b5731a91516a71bb99d169084c4768de8d3c44a6e",
-      "frontend/tests/browser.mjs": "714ea2f07f7da79fa5f8b4cf6b9b99b603966adbea60fafbab332034fec832b1",
-      "frontend/tests/classroom-archives.mjs": "bcbaef002835dec2abcf54ddb1ce6c73231533d35d7db00d2d336e3bb3e8f093",
+      "frontend/tests/browser.mjs": "14a261a466253f0a4a2a6abb6aace4ddf506c5017a13536dc67bc72caabb0191",
+      "frontend/tests/classroom-archives.mjs": "c3adce29afe88616979c075b83ee0415e7a6d91e57da315f7d9d4b830c0719e7",
       "frontend/tests/classroom-journey.mjs": "b528ed3f2a20b3edac1c3427288e9b9f7a51be56bbd0c9862347f64c49b5682d",
-      "frontend/tests/live-dom.test.tsx": "447a30b5817ec38cc4595126429198a79c346f1f6e2882a5fa25904b8870718e",
+      "frontend/tests/live-dom.test.tsx": "c8e726af03912c3cd7d8bac83bcbfbad0e387a48a56eefde17e4b3c18b6cb704",
       "frontend/tests/maic-playback.mjs": "1040c23fb33194cf8be79ce0ffa0cd1ba8f96e94cdeaf449378d12ccf9700fa5",
-      "frontend/tests/openmaic-experience.mjs": "46c4660b8b1fefccaa283572e27967e23e0dbf1604e79d003869cf1df27ef39f",
-      "frontend/tests/personal-courseware.mjs": "b5f7508830fcf7e13f38ae4dc0b8c0556795bc4fecc89b575fcab374514b0855",
+      "frontend/tests/openmaic-experience.mjs": "dbb3d528265cf431c1fa7155dc5d94b06da1eb9f065013b0011ef1412f6333b5",
+      "frontend/tests/personal-courseware.mjs": "b274641ab7dac03580c89f3c9ab713210c00e7ca56602b6a1bb27f52e9a0fedc",
       "frontend/tests/program-runtime.mjs": "1f8a3149b1d88b43533ee0e36cb0133179c6aefdbc49493252c95f0972de65f0",
       "frontend/tests/validate-maic-schemas.py": "aa724ac3263ed753753ad72372ab7da5debec39bf4ad462c0cda0e501d7614af",
       "frontend/tests/workbench-journey.d.mts": "ad835b9cefdbb85c06845ff1e4cfd377adf025a70dd9e40cb69d18e96cdee070",
-      "frontend/tests/workbench-journey.mjs": "6e90cec154eef6d74c8f238c4b223e1d661bc57b3134d5fbba246019422e91e4",
+      "frontend/tests/workbench-journey.mjs": "a8fd738c57509a1c867aad2e89f6f229b129d1290423e5458ba75a939f335a26",
       "frontend/tsconfig.json": "47561f3f27d357589d429c1b6304e006b097f8483fa6ad54e3def0b7bce4f385",
-      "frontend/vite.config.ts": "2c11bc65922e2e6c491d699e1ea8b313ebd70bd87354920cd38be49461676a25",
+      "frontend/vite.config.ts": "0ba909122783d1216108bce9df5e88fdbcb67154bd20f20d8399979b17433509",
       "frontend/vite.live.config.ts": "5fe2554471e9497be3ccdcbaee1ef9fca0c95936adfb0fba96265df0f2557241",
       "integrations/dsh-classroom/README.md": "65e072d96f114b6587fa0fe563991ca3574b4576587a57eac7ebf7ca6e153795",
       "integrations/dsh-classroom/classroom.js": "7be0ee859d52d25ec9853fa83e9f75be493d2bc04f71e89ee7bf81da82236c45",
@@ -477,34 +569,44 @@
       "knowledge/runtime-lessons.json": "c54679c7cf3417b7025551fa0f0790dc56f66580f99dde9b3eaa79b53a2dea9b",
       "knowledge/sources.json": "9dd3d387d1870a4b9cc2f817d9fba87765da3d65b04b080553992a15885ff355",
       "requirements-dev.txt": "f05b125ce5fe722d3b07c7d39216074421794588c88c31b8d21c11275b84d960",
+      "scripts/audit_runtime_jars.py": "a943a6c3bb19387a30a451764d8e69ca557c1575f24871d6daecef94bcc10ff4",
       "scripts/browser_runtime.py": "6ce58a784699ed3de2c14aec576d26a768a5073af47e18604b8d0d3f93f00bec",
       "scripts/configure_openrouter.ps1": "3d82ad4e58ecd5d060505a095a93da90ae703cb4b0114e19c0a86d29bb0a98bb",
       "scripts/openrouter_gateway.py": "72cfaf43d1c5c37fc4c6c4c3d007604951bc2d9a710be6f907c49936d33f79db",
       "scripts/prepare_ci_mysql.py": "0b33d95b72966d47003c794ed663f0c5fdafa821b3e9ab88f8e7568791fedc0d",
-      "scripts/record_verification.py": "5ddebd4a0d85217c29203514b23d553ee201cc3b52f139e634d5adfd2fa016b9",
+      "scripts/record_verification.py": "b28833ff9a8358a7789e5a347a9e2fc6b008fbf30ede1750a144479946d4de1b",
       "scripts/smoke_runtime.py": "c289ce469f488b2046acd20299d211149cbde3bd9bd243f916d8fb274ff121b0",
       "scripts/start_openmaic_preview.ps1": "4472bf79b6254fd633c119b0d175e388c75f5ca7eb6461c7e04e2ecb7b4b6017",
       "scripts/sync_contract_index.py": "88ea5b03862ef1fd153edccb16640d4a393a3554fc9002066c6525551ce3578d",
+      "scripts/test_audit_runtime_jars.py": "c45b91042d424f59c3809ebd622cb1034c2443ed9c9e9b27ff3adc41a99affe2",
       "scripts/test_browser_runtime.py": "a510e145c47cdf43c95b14b619e97690d15c3cddf78e048aee9e8ca02f098573",
       "scripts/test_openrouter_gateway.py": "202f892d5028e7845e4e41e8cc3507ab4da9e2568e24e3d020c18bf24331243e",
       "scripts/test_verification_inputs.py": "336e91da56e33c8dc2913cd0a7e744a42f8a118baeaa1b6c7166aa1708ce8fb7",
       "scripts/update_openmaic_contract.py": "6f377d7b2713b837c3d272171596519a3e1aec35b5d88b7a8b2cf042200faecd",
       "scripts/verification_inputs.py": "0aa9387807931e13d4f77b7d640c9ecac937085d51b837d5631136c3fc595c91",
       "scripts/verify.py": "fa1fad1a8388e9de63c1d7d137756879df5d12bafdf2dad990e8d1784fff8775",
+      "scripts/verify_bound_examples.py": "5d434c84631c9863dc5c3b42b1027c17b0a5722b8d95b12859c774710a0d9adf",
+      "scripts/verify_classroom_coach.mjs": "0660d313c17ad50954d69388473af7ad7e14e4abb9ddbaae51d0e2d022a5f2ec",
       "scripts/verify_content_mysql.py": "20e8aca8e01f49372b1def752e16f066e532a1f53f107c7ffb16367d1bb468ea",
       "scripts/verify_course_examples.py": "75cfcb15187c987430ae6dd0c4de46cb2988a38bcf6ec603801ae54f18fb20f1",
+      "scripts/verify_demo_upgrade.py": "9f3dd3663b7cfce5e00e9a6beba60d7636578c5e6e5bd0c5f1f51529cd0464d3",
+      "scripts/verify_focus_ui.mjs": "629ec40960b9107165ca9d4c6add363819ecd6cf326a33cf17ba3f3b5626b88c",
       "scripts/verify_frontend.py": "b3e1a9040448ae7604ead859dd9fd557726f1eee52a68a2fc3a48ad388541c82",
       "scripts/verify_java.py": "316f94e7ca946e11d278078751476d33ad89bdfcc4ae3861d3bbae57e302a26a",
+      "scripts/verify_learning_route.mjs": "0ae28b7e8d91873358c6b7d38fceb215e6968b0a6086b72e7b1ef54ade3a78e5",
       "scripts/verify_live_classroom.py": "ffe5bd2b8a4eb54a8aad02e5726c27843620d23f06850a0ccf5c87d83e55910e",
-      "scripts/verify_mysql.py": "bf509eb747ed3a160fab1f1347e51284f48b321a471f9b1f0410f2cd937831ef",
+      "scripts/verify_mentor_review.mjs": "1ddf6029879b3a5dc7836fedcb011df82f30b93bb8953a5509665fa10cae823e",
+      "scripts/verify_mysql.py": "33278fafa1ac8f82dad6e98fc1799ceed2e2c42fe004be5ba49d75e4681f019a",
       "scripts/verify_private_modules_mysql.py": "9a50f487d8506e2d5e9540cbf62c9849e1ba856cd2f5f2903b848f3a80d0b81c",
+      "scripts/verify_studio_ui.mjs": "20f36deefce393cb5c8d136629cb80658f437d0c9045066c104f04547b242a53",
       "scripts/verify_transaction_isolation.py": "affec0f21bb9c0af3bd1a10108cb701cb78951a88ab83b2ea20bb30b296bace4",
+      "scripts/verify_tutor_upgrade.py": "b5fefe0b87510aa404d2679df33482029c8a00b7f93c6446d8d7073f066dc863",
       "scripts/verify_v06_modules_mysql.py": "9277b621b8f022b138657e09bd7edc59b2fc073b82d09493b0289b7bf1133b85",
       "workers/compiler/Dockerfile": "d62f0ea4238c1267348e5afc9263dc3f8e61d4cf10e2e848617bc44489e9fcf4",
       "workers/compiler/Dockerfile.broker": "84bcaf2c3fadc362f0ddfb16953f7a2626d8892413e3290ada5b8c6a5e947f64",
       "workers/compiler/README.md": "e9c2879672ed9951ce6a9340582449d26b4f399fadad20c2e2f114c8c7a8ca68",
-      "workers/compiler/runner.py": "882de27b8c3c75adde52da06ec122097f47cc219108a38f74894353214a049a2",
-      "workers/compiler/server.py": "09cef33c2ba0c39f083b1efe595aab1dd74018ec92c4fec40c34f60b36e960a0",
+      "workers/compiler/runner.py": "796532067713b1e37620bc8aa3aa73406d458ac88cb79c194d26afae2dc8199c",
+      "workers/compiler/server.py": "66ac8bc559acf0de94beb6e10ec921031b0ea44363081dcb7b7ed6d53d561eec",
       "workers/compiler/start_workbench.py": "18a1175d4ad001e288e26a247a6aa97bbb704dd20a2271519440a4363a2a3488",
       "workers/compiler/test_verifier.py": "b07a4736129a6bf53bc85a00ae976956c9eaf5580f986788dfc926b5a3c9c1a0",
       "workers/compiler/test_worker.py": "05f4f01e22346dab81fdd3b5bd0575a565f339455a71b5a4d02d54af0c15871a",
@@ -517,22 +619,22 @@
   },
   "java": {
     "result": "PASS",
-    "generatedAt": "2026-12-04T13:07:01.852786+00:00",
+    "generatedAt": "2026-12-12T08:49:17.738003+00:00",
     "command": "mvn -B -ntp -f backend/pom.xml clean verify",
     "scope": "Actual complete clean build; current JUnit source methods and every finite parameter invocation required",
     "verificationInputs": {
       "schemaVersion": 1,
       "scope": "backend",
       "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-      "digest": "c3bf0d8ac9ab195d5d2b9e8023ea6c3fb093015cf964587c480a36d49010fc26",
-      "fileCount": 273,
+      "digest": "ac68f20fa68ca1845798a342b6e4816e2d66ddab94e6dce7406f3140487e9e24",
+      "fileCount": 282,
       "extraFiles": [
         "scripts/verify_java.py"
       ]
     },
     "mavenExitCode": 0,
     "inputsUnchanged": true,
-    "tests": 506,
+    "tests": 538,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
@@ -735,6 +837,12 @@
           "invocations": 1
         },
         "repeatedEmbeddedImagesAreRejectedBeforeUnboundedHtmlAllocation": {
+          "kind": "Test",
+          "invocations": 1
+        }
+      },
+      "io.typeforge.artifacts.MaterialPdfTest": {
+        "extractsActualTextAndRejectsImageOnlyOrOversizedPageSets": {
           "kind": "Test",
           "invocations": 1
         }
@@ -1201,6 +1309,36 @@
           "invocations": 1
         }
       },
+      "io.typeforge.exercise.TextRubricTest": {
+        "declaredNormalizationIsWholeAnswerNfkcWhitespaceAndOptionalRootCase": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "caseSensitiveJavaNamesRemainDifferent": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "normalizationCannotMergePositiveAndNegativeCalibration": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "rubricRequiresBoundedPositiveAndNegativeAuthoredExamples": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "invisibleControlsAndInvalidUnicodeCannotBeSmuggledIntoMatching": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "normalizationExpansionIsBoundedAfterCanonicalization": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "acceptedTextIsLiteralAndNotRegexOrExecutableInstructions": {
+          "kind": "Test",
+          "invocations": 1
+        }
+      },
       "io.typeforge.ExerciseHintCapabilityIntegrationTest": {
         "capabilityContractIncludesHintsIndependentlyOfCompilerAndModel": {
           "kind": "Test",
@@ -1333,6 +1471,64 @@
           "invocations": 1
         }
       },
+      "io.typeforge.ingestion.BoundedDocumentTextTest": {
+        "utf8NormalizationPreservesCodeIndentationAndSupplementaryCharacters": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "actualWordDocumentExtractsParagraphsTablesAndLiteralJavaSymbols": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "strictWordNamespaceAndTabsRemainReadable": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "unsupportedFormatsAndFalseExtensionsNeverCreateFakeText": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "emptyBinaryAndInvalidUtf8AreRejectedWithoutReplacementCharacters": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "limitsRejectInsteadOfSilentlyTruncating": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "xmlEntitiesCannotReadFilesOrContactExternalEndpoints": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "contentTypesMustBeStructuredAndDeclareTheActualWordPart": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "embeddedProgramsAndArchiveTraversalAreRejected": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "expansionAndXmlDepthAreBounded": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "overpopulatedArchivesAndMalformedXmlAreRejected": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "alternateCompatibilityBranchesAreNeverImportedTwiceAsBodyText": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "trackedMovesAndUnresolvedEditsCannotSilentlyDuplicateOrReinterpretTheSource": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "filenamesCannotCarryHostPathsControlsOrUnlimitedMetadata": {
+          "kind": "Test",
+          "invocations": 1
+        }
+      },
       "io.typeforge.InteractiveLearningTest": {
         "preferencesUseRealIdentityQuotedEtagAndCompareAndSwap": {
           "kind": "Test",
@@ -1347,6 +1543,18 @@
           "invocations": 1
         },
         "personalizedRouteChangesFromReadingToPracticeToRepairAndStaysInOneWorkspace": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "routeModesBookmarkRetriesAndForeignReferencesRespectThePublishedWorkspace": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "nextActivityUsesTheCommittedGradeBeforeAndAfterReviewProjection": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "familyExhaustionOffersReflectionAndDoesNotLockTheLearnerOnOneMistake": {
           "kind": "Test",
           "invocations": 1
         },
@@ -1449,6 +1657,12 @@
           "invocations": 1
         },
         "invalidQueryAndLimitAreRejectedAtTheServiceBoundary": {
+          "kind": "Test",
+          "invocations": 1
+        }
+      },
+      "io.typeforge.learning.InterestApplicationTest": {
+        "java17ChecksTheActualLabUnitForBothAnswersAndRunsEveryReviewedPositiveCase": {
           "kind": "Test",
           "invocations": 1
         }
@@ -1635,6 +1849,68 @@
           "invocations": 1
         },
         "closingAccountRemovesItsUploadedBytesIncludingArchivedSpacesAndPreservesOtherUsers": {
+          "kind": "Test",
+          "invocations": 1
+        }
+      },
+      "io.typeforge.publishing.ContentWorkbenchIntegrationTest": {
+        "actualSessionsPublishAndLearnersReadSearchAndGradeWithoutAnswerLeak": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "registrationAndBodyFieldsCannotGrantEditorialPrivilegeAndCsrfIsRequired": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "codeRubricsRequireIndependentReviewAndNeverLeakFromPublicExercise": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "staleAuthenticatedEditorSessionCannotIgnoreRoleRevocation": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "manualCaptureComputesHashesPreservesCodeIndentationAndDeduplicates": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "aCapturedReceiptCannotBeReboundToADifferentSource": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "authorCannotApproveOwnExerciseAndRejectedRevisionRequiresNewVersion": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "reviewPinsTitleAndPrivateAnswerInsteadOfOnlyTheKnowledgeBody": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "demoReviewedFlagsDoNotSatisfyFormalIndependentReview": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "malformedStoredAnswerFailsAsAControlledEditorialConflict": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "buildingRequiresApprovedContentAndCompletePrerequisiteKnowledge": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "publicationCasHistoryAndRetryPreserveExistingPersonalReleasePins": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "indexAndManifestIntegrityFailuresDoNotPartiallyPublish": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "concurrentPublishersWithSameActiveRevisionHaveExactlyOneWinner": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "editingPublishedKnowledgeAppendsAndDoesNotChangeAnExistingCourse": {
           "kind": "Test",
           "invocations": 1
         }
@@ -1889,6 +2165,26 @@
           "invocations": 1
         }
       },
+      "io.typeforge.tutor.LessonActivityCoverageTest": {
+        "orderedRequestsRemainDistinctFromDepthAndFromNegativeOrUnrelatedClauses": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "openBriefKeepsChoiceWithOneExpertAndOffersDifferentMovesAcrossSeveralExperts": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "shortExpertPlanCompletesEveryRequestedActivityUsingFrozenCodeAndLocalEditionAlsoHonorsIt": {
+          "kind": "Test",
+          "invocations": 1
+        }
+      },
+      "io.typeforge.tutor.UpperBoundGuidanceTest": {
+        "onlyExplicitDenialsForStandardWrappersWithinAnUpperBoundQuestionAreMatched": {
+          "kind": "Test",
+          "invocations": 1
+        }
+      },
       "io.typeforge.TutorHttpBoundaryTest": {
         "completeHttpJourneyIncludesConversationRequestEvidenceAndDraftDocument": {
           "kind": "Test",
@@ -1907,6 +2203,10 @@
         "fixedCourseCriteriaSurviveEvenAnIncorrectModelReply": {
           "kind": "ParameterizedTest",
           "invocations": 5
+        },
+        "numericContradictionDoesNotBecomeTheLessonOrTheSavedDocument": {
+          "kind": "Test",
+          "invocations": 1
         },
         "depthBudgetIsOnTheWireAndProviderCanReturnMoreThanOneThousandTokens": {
           "kind": "Test",
@@ -1933,6 +2233,18 @@
           "invocations": 1
         },
         "slowConfiguredProviderRetainsBoundedLeaseDeadlineAndUnknownDispatchFence": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "functionToolsAreScopedAndFailuresRetainKnownUsage": {
+          "kind": "ParameterizedTest",
+          "invocations": 12
+        },
+        "classroomChecksTheVisibleCodeAndTheChosenHintLevel": {
+          "kind": "ParameterizedTest",
+          "invocations": 6
+        },
+        "localQuestionsNeverLeakIntoAProviderRequest": {
           "kind": "Test",
           "invocations": 1
         },
@@ -1986,6 +2298,18 @@
         }
       },
       "io.typeforge.TutorRuntimeTest": {
+        "newestPreferencesAreNotStarvedByTheFirstTwentyNotes": {
+          "kind": "Test",
+          "invocations": 1
+        },
+        "focusedTutorOnlyProducesBoundedProposals": {
+          "kind": "ParameterizedTest",
+          "invocations": 6
+        },
+        "rejectsForeignConceptAndUnexpectedCodeAtAdmission": {
+          "kind": "Test",
+          "invocations": 1
+        },
         "evidenceAnswerIsPersistentExplicitlyNonModelAndCanResumeWithNewObjects": {
           "kind": "Test",
           "invocations": 1
@@ -2074,182 +2398,6 @@
           "kind": "Test",
           "invocations": 1
         }
-      },
-      "io.typeforge.artifacts.MaterialPdfTest": {
-        "extractsActualTextAndRejectsImageOnlyOrOversizedPageSets": {
-          "kind": "Test",
-          "invocations": 1
-        }
-      },
-      "io.typeforge.exercise.TextRubricTest": {
-        "declaredNormalizationIsWholeAnswerNfkcWhitespaceAndOptionalRootCase": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "caseSensitiveJavaNamesRemainDifferent": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "normalizationCannotMergePositiveAndNegativeCalibration": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "rubricRequiresBoundedPositiveAndNegativeAuthoredExamples": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "invisibleControlsAndInvalidUnicodeCannotBeSmuggledIntoMatching": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "normalizationExpansionIsBoundedAfterCanonicalization": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "acceptedTextIsLiteralAndNotRegexOrExecutableInstructions": {
-          "kind": "Test",
-          "invocations": 1
-        }
-      },
-      "io.typeforge.ingestion.BoundedDocumentTextTest": {
-        "utf8NormalizationPreservesCodeIndentationAndSupplementaryCharacters": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "actualWordDocumentExtractsParagraphsTablesAndLiteralJavaSymbols": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "strictWordNamespaceAndTabsRemainReadable": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "unsupportedFormatsAndFalseExtensionsNeverCreateFakeText": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "emptyBinaryAndInvalidUtf8AreRejectedWithoutReplacementCharacters": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "limitsRejectInsteadOfSilentlyTruncating": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "xmlEntitiesCannotReadFilesOrContactExternalEndpoints": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "contentTypesMustBeStructuredAndDeclareTheActualWordPart": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "embeddedProgramsAndArchiveTraversalAreRejected": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "expansionAndXmlDepthAreBounded": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "overpopulatedArchivesAndMalformedXmlAreRejected": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "alternateCompatibilityBranchesAreNeverImportedTwiceAsBodyText": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "trackedMovesAndUnresolvedEditsCannotSilentlyDuplicateOrReinterpretTheSource": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "filenamesCannotCarryHostPathsControlsOrUnlimitedMetadata": {
-          "kind": "Test",
-          "invocations": 1
-        }
-      },
-      "io.typeforge.learning.InterestApplicationTest": {
-        "java17ChecksTheActualLabUnitForBothAnswersAndRunsEveryReviewedPositiveCase": {
-          "kind": "Test",
-          "invocations": 1
-        }
-      },
-      "io.typeforge.publishing.ContentWorkbenchIntegrationTest": {
-        "actualSessionsPublishAndLearnersReadSearchAndGradeWithoutAnswerLeak": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "registrationAndBodyFieldsCannotGrantEditorialPrivilegeAndCsrfIsRequired": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "codeRubricsRequireIndependentReviewAndNeverLeakFromPublicExercise": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "staleAuthenticatedEditorSessionCannotIgnoreRoleRevocation": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "manualCaptureComputesHashesPreservesCodeIndentationAndDeduplicates": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "aCapturedReceiptCannotBeReboundToADifferentSource": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "authorCannotApproveOwnExerciseAndRejectedRevisionRequiresNewVersion": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "reviewPinsTitleAndPrivateAnswerInsteadOfOnlyTheKnowledgeBody": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "demoReviewedFlagsDoNotSatisfyFormalIndependentReview": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "malformedStoredAnswerFailsAsAControlledEditorialConflict": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "buildingRequiresApprovedContentAndCompletePrerequisiteKnowledge": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "publicationCasHistoryAndRetryPreserveExistingPersonalReleasePins": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "indexAndManifestIntegrityFailuresDoNotPartiallyPublish": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "concurrentPublishersWithSameActiveRevisionHaveExactlyOneWinner": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "editingPublishedKnowledgeAppendsAndDoesNotChangeAnExistingCourse": {
-          "kind": "Test",
-          "invocations": 1
-        }
-      },
-      "io.typeforge.tutor.LessonActivityCoverageTest": {
-        "orderedRequestsRemainDistinctFromDepthAndFromNegativeOrUnrelatedClauses": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "openBriefKeepsChoiceWithOneExpertAndOffersDifferentMovesAcrossSeveralExperts": {
-          "kind": "Test",
-          "invocations": 1
-        },
-        "shortExpertPlanCompletesEveryRequestedActivityUsingFrozenCodeAndLocalEditionAlsoHonorsIt": {
-          "kind": "Test",
-          "invocations": 1
-        }
       }
     },
     "suites": [
@@ -2259,7 +2407,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 49.915,
+        "seconds": 37.279,
         "testCases": [
           "accountClosureIsAtomicOnWrongConfirmationAndDoesNotEraseConcurrentPasswordChange",
           "sessionsArePrivateRevocableAndNeverExposeCookieOrAddress",
@@ -2283,7 +2431,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 0.115,
+        "seconds": 0.161,
         "testCases": [
           "rejectsDuplicateDependency",
           "writerWaitsForActiveReader",
@@ -2318,7 +2466,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 20.567,
+        "seconds": 10.745,
         "testCases": [
           "identicalExportsReuseBytesAndObsoleteCacheIsReclaimed",
           "docxRoundTripKeepsEditableChineseTextAndSourceMetadata",
@@ -2333,12 +2481,23 @@
         ]
       },
       {
+        "name": "io.typeforge.artifacts.MaterialPdfTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 1.177,
+        "testCases": [
+          "extractsActualTextAndRejectsImageOnlyOrOversizedPageSets"
+        ]
+      },
+      {
         "name": "io.typeforge.BatchImportIntegrationTest",
         "tests": 16,
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 15.787,
+        "seconds": 11.849,
         "testCases": [
           "realMultipartSessionRequiresCsrfAndEditorialRoleThenConfirmsSeparately",
           "sameFilesAcrossBatchesReuseVerifiedCaptureWithoutDuplicatingProvenance",
@@ -2364,7 +2523,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 13.225,
+        "seconds": 35.879,
         "testCases": [
           "everyPublishedCodeLabExampleHasVerifiedPositiveAndNegativeFixedSource",
           "emptyCompilableAndRawUnsafeProgramsDoNotPassTheTypeContract",
@@ -2378,7 +2537,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 1.858,
+        "seconds": 1.918,
         "testCases": [
           "mismatchedHashLeaseAndIsolationPolicyFailClosed",
           "oversizedResponseIsStoppedAtTheTransportBoundary",
@@ -2397,7 +2556,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 17.594,
+        "seconds": 13.122,
         "testCases": [
           "cancellingAnActiveJobRejectsLateLeaseAndDoesNotInventAnAttempt",
           "expiredLeaseAndQueueDeadlineArePersistedAsInfrastructureFailures",
@@ -2423,7 +2582,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 12.309,
+        "seconds": 6.216,
         "testCases": [
           "comparesImmutableFieldsWithStablePathsAndRetainsHashHeaders",
           "realHttpSessionCanReadDiffAndLearnerCannotProbeIt",
@@ -2440,7 +2599,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 13.233,
+        "seconds": 8.486,
         "testCases": [
           "aForeignAccountAndAnotherOwnedWorkspaceCannotReadOrProduceThePlan",
           "actualRoleDagPreservesOrderedPageBodiesPromptsScopedEvidenceAndTheOriginalPrivateSnapshot",
@@ -2454,7 +2613,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 9.465,
+        "seconds": 3.191,
         "testCases": [
           "stableExecutionKeysAndSettlementPreventDuplicateCharges",
           "unknownExternalEffectRetainsReservationAcrossCrashAndCannotBeBlindlyRetried",
@@ -2490,7 +2649,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 13.515,
+        "seconds": 8.789,
         "testCases": [
           "cursorPagesNeverDuplicateAndBadBoundsDoNotScanHistory",
           "caseBoundsAmbiguityForeignMembershipAndConceptMismatchRejectAtomically",
@@ -2527,10 +2686,27 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 9.621,
+        "seconds": 2.173,
         "testCases": [
           "aReconstructedWorkerResumesAnExpiredClaimWithoutRepeatingCommittedSteps",
           "aFullBatchOfRevokedSnapshotsCannotPermanentlyStarveAHealthyWorkspace"
+        ]
+      },
+      {
+        "name": "io.typeforge.exercise.TextRubricTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.048,
+        "testCases": [
+          "acceptedTextIsLiteralAndNotRegexOrExecutableInstructions",
+          "caseSensitiveJavaNamesRemainDifferent",
+          "invisibleControlsAndInvalidUnicodeCannotBeSmuggledIntoMatching",
+          "rubricRequiresBoundedPositiveAndNegativeAuthoredExamples",
+          "normalizationExpansionIsBoundedAfterCanonicalization",
+          "declaredNormalizationIsWholeAnswerNfkcWhitespaceAndOptionalRootCase",
+          "normalizationCannotMergePositiveAndNegativeCalibration"
         ]
       },
       {
@@ -2539,7 +2715,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 11.316,
+        "seconds": 5.578,
         "testCases": [
           "advertisedHintsStillEnforceOwnershipVersionAndLevel",
           "threeLevelHintsAndNotebookActionsRemainAvailableAndAssistedWithoutAWorker",
@@ -2552,7 +2728,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 30.437,
+        "seconds": 94.149,
         "testCases": [
           "assignmentSubsetAgreesWithRealJavac(String, String)[1]",
           "assignmentSubsetAgreesWithRealJavac(String, String)[2]",
@@ -2604,7 +2780,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 11.242,
+        "seconds": 1.481,
         "testCases": [
           "healthActuallyQueriesDatabaseWithoutClaimingProviderReadiness",
           "noBusinessOrAdminRouteIsAccidentallyPublic",
@@ -2617,7 +2793,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 15.731,
+        "seconds": 9.317,
         "testCases": [
           "jsonSizeAndIntegerBoundsApplyBeforeNarrowingOrObjectMaterialization",
           "pauseResumeCancelUseEpochFencingAndSteeringRequiresAnActualPlanner",
@@ -2636,7 +2812,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 12.303,
+        "seconds": 52.018,
         "testCases": [
           "anInterfaceCanBeTheLeftmostErasureBound",
           "arraysAreCovariantButValidateTheirActualComponentTypeAtRuntime",
@@ -2670,7 +2846,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 16.593,
+        "seconds": 48.309,
         "testCases": [
           "validatesWithRealJavac(String, String, boolean, boolean)[1]",
           "validatesWithRealJavac(String, String, boolean, boolean)[2]",
@@ -2709,21 +2885,48 @@
         ]
       },
       {
-        "name": "io.typeforge.InteractiveLearningTest",
-        "tests": 15,
+        "name": "io.typeforge.ingestion.BoundedDocumentTextTest",
+        "tests": 14,
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 16.398,
+        "seconds": 0.218,
+        "testCases": [
+          "embeddedProgramsAndArchiveTraversalAreRejected",
+          "trackedMovesAndUnresolvedEditsCannotSilentlyDuplicateOrReinterpretTheSource",
+          "overpopulatedArchivesAndMalformedXmlAreRejected",
+          "filenamesCannotCarryHostPathsControlsOrUnlimitedMetadata",
+          "utf8NormalizationPreservesCodeIndentationAndSupplementaryCharacters",
+          "unsupportedFormatsAndFalseExtensionsNeverCreateFakeText",
+          "alternateCompatibilityBranchesAreNeverImportedTwiceAsBodyText",
+          "strictWordNamespaceAndTabsRemainReadable",
+          "actualWordDocumentExtractsParagraphsTablesAndLiteralJavaSymbols",
+          "contentTypesMustBeStructuredAndDeclareTheActualWordPart",
+          "xmlEntitiesCannotReadFilesOrContactExternalEndpoints",
+          "expansionAndXmlDepthAreBounded",
+          "emptyBinaryAndInvalidUtf8AreRejectedWithoutReplacementCharacters",
+          "limitsRejectInsteadOfSilentlyTruncating"
+        ]
+      },
+      {
+        "name": "io.typeforge.InteractiveLearningTest",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 10.949,
         "testCases": [
           "readingReceiptIsServerTimedAndNotMasteryEvidence",
+          "familyExhaustionOffersReflectionAndDoesNotLockTheLearnerOnOneMistake",
           "oldRendererAndTamperedSourceFailWithoutRenderingUnderFalseIdentity",
           "labsPersistReplayAuthorizeAndNeverIncreaseMastery",
           "missingAncestorIndexCannotBypassMemoryRevalidation",
+          "nextActivityUsesTheCommittedGradeBeforeAndAfterReviewProjection",
           "notebookBlockSubmissionGradesRealExerciseAndRepeatedFamilyDoesNotFarmMastery",
           "operatorRolesRequireExistingAccountsAndAreAuditedWithoutCreatingCredentials",
           "realExportPersistsEscapedBytesPrivateDownloadAndRejectsStaleSources",
           "operatorBootstrapWaitsForEditorialAdmissionBeforeLockingAnyAccount",
+          "routeModesBookmarkRetriesAndForeignReferencesRespectThePublishedWorkspace",
           "personalizedRouteChangesFromReadingToPracticeToRepairAndStaysInOneWorkspace",
           "svgExportContainsNoExecutableMarkupAndRetainsFullLabels",
           "svgExportRejectsJsonLegalButXmlForbiddenTextWithoutPublishingBrokenBytes",
@@ -2739,7 +2942,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 10.254,
+        "seconds": 1.409,
         "testCases": [
           "tamperedPublishedBodyFailsIntegrityInsteadOfReturningStaleHashEvidence",
           "reinitializationDoesNotDuplicateOrOverwritePublishedFixtures",
@@ -2758,12 +2961,23 @@
         ]
       },
       {
+        "name": "io.typeforge.learning.InterestApplicationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 56.906,
+        "testCases": [
+          "java17ChecksTheActualLabUnitForBothAnswersAndRunsEveryReviewedPositiveCase"
+        ]
+      },
+      {
         "name": "io.typeforge.LocalLearningToolsTest",
         "tests": 8,
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 9.887,
+        "seconds": 1.401,
         "testCases": [
           "workflowPersistsHashesOfTheRealSchemaInputsForBothTypedTools",
           "contextToolReturnsTheExistingValidatedSnapshotWithoutCreatingState",
@@ -2781,7 +2995,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 15.168,
+        "seconds": 8.375,
         "testCases": [
           "reviewNavigationUsesAdmittedOwnerSourcesAndRejectsRevokedOrChangedVersions",
           "typeFlowUsesRealLabResultsAndDurableCasWithoutMasteryInflation",
@@ -2806,7 +3020,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 11.836,
+        "seconds": 4.064,
         "testCases": [
           "unsupportedOrOversizedDocumentsCannotCreatePartialAssetsOrArtifacts",
           "documentsRetainOriginalBytesAndFrozenTextAndRevocationInvalidatesDependentContext",
@@ -2821,7 +3035,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 12.751,
+        "seconds": 4.931,
         "testCases": [
           "everyPublishedConceptHasItsOwnCitedActivityAndRetainsOfficialPractice",
           "frozenReadingBoundaryAndAdmittedRealGradeChangeQuestionAndScaffoldingWithoutLeakingAnswers",
@@ -2839,7 +3053,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 12.431,
+        "seconds": 4.532,
         "testCases": [
           "quotaUsesStoredBytesAndRevocationFreesActualPayload",
           "assetRevocationInvalidatesDirectAndTransitiveSourceRevisions",
@@ -2852,12 +3066,37 @@
         ]
       },
       {
+        "name": "io.typeforge.publishing.ContentWorkbenchIntegrationTest",
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 15.512,
+        "testCases": [
+          "editingPublishedKnowledgeAppendsAndDoesNotChangeAnExistingCourse",
+          "reviewPinsTitleAndPrivateAnswerInsteadOfOnlyTheKnowledgeBody",
+          "indexAndManifestIntegrityFailuresDoNotPartiallyPublish",
+          "aCapturedReceiptCannotBeReboundToADifferentSource",
+          "registrationAndBodyFieldsCannotGrantEditorialPrivilegeAndCsrfIsRequired",
+          "actualSessionsPublishAndLearnersReadSearchAndGradeWithoutAnswerLeak",
+          "malformedStoredAnswerFailsAsAControlledEditorialConflict",
+          "authorCannotApproveOwnExerciseAndRejectedRevisionRequiresNewVersion",
+          "codeRubricsRequireIndependentReviewAndNeverLeakFromPublicExercise",
+          "demoReviewedFlagsDoNotSatisfyFormalIndependentReview",
+          "concurrentPublishersWithSameActiveRevisionHaveExactlyOneWinner",
+          "manualCaptureComputesHashesPreservesCodeIndentationAndDeduplicates",
+          "staleAuthenticatedEditorSessionCannotIgnoreRoleRevocation",
+          "buildingRequiresApprovedContentAndCompletePrerequisiteKnowledge",
+          "publicationCasHistoryAndRetryPreserveExistingPersonalReleasePins"
+        ]
+      },
+      {
         "name": "io.typeforge.RootArchitectureInvariantsTest",
         "tests": 24,
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 17.787,
+        "seconds": 12.645,
         "testCases": [
           "embeddedArtifactAndReviewLinksCannotBypassTheTypedInputManifest",
           "timestampTiesAndReverseUuidOrderCannotStarveTheWorkspaceHead",
@@ -2891,7 +3130,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 10.736,
+        "seconds": 4.09,
         "testCases": [
           "unknownModelUsageCommitsItsHoldAndNeverAutomaticallyRetries",
           "foreignReviewTargetIsRejectedWithKnownBillingAndNoComposedFile",
@@ -2913,7 +3152,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 13.377,
+        "seconds": 3.717,
         "testCases": [
           "modelModeDoesNotPretendToWorkWithoutConfiguredProvider",
           "namedGoalSkipsUnrelatedMistakeInRecentContext",
@@ -2937,7 +3176,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 14.089,
+        "seconds": 6.097,
         "testCases": [
           "idempotencyRejectsChangedTextAndPrivateAttemptCannotCrossAccounts",
           "threeHintsMarkFirstAnswerAssistedAndSurviveCrossWorkspaceSameFamily",
@@ -2957,10 +3196,34 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 9.523,
+        "seconds": 1.247,
         "testCases": [
           "transactionTemplateUsesReadCommittedJdbcConnection",
           "readAfterOwnerLockSeesCommittedWorkspaceChange"
+        ]
+      },
+      {
+        "name": "io.typeforge.tutor.LessonActivityCoverageTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.012,
+        "testCases": [
+          "shortExpertPlanCompletesEveryRequestedActivityUsingFrozenCodeAndLocalEditionAlsoHonorsIt",
+          "orderedRequestsRemainDistinctFromDepthAndFromNegativeOrUnrelatedClauses",
+          "openBriefKeepsChoiceWithOneExpertAndOffersDifferentMovesAcrossSeveralExperts"
+        ]
+      },
+      {
+        "name": "io.typeforge.tutor.UpperBoundGuidanceTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.004,
+        "testCases": [
+          "onlyExplicitDenialsForStandardWrappersWithinAnUpperBoundQuestionAreMatched"
         ]
       },
       {
@@ -2969,7 +3232,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 13.101,
+        "seconds": 6.57,
         "testCases": [
           "completeHttpJourneyIncludesConversationRequestEvidenceAndDraftDocument",
           "cancelUsesExpectedEpochAndForeignRequestIdsRemainPrivate",
@@ -2978,17 +3241,36 @@
       },
       {
         "name": "io.typeforge.TutorHttpProviderTest",
-        "tests": 31,
+        "tests": 51,
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 10.956,
+        "seconds": 9.75,
         "testCases": [
+          "functionToolsAreScopedAndFailuresRetainKnownUsage(String)[1]",
+          "functionToolsAreScopedAndFailuresRetainKnownUsage(String)[2]",
+          "functionToolsAreScopedAndFailuresRetainKnownUsage(String)[3]",
+          "functionToolsAreScopedAndFailuresRetainKnownUsage(String)[4]",
+          "functionToolsAreScopedAndFailuresRetainKnownUsage(String)[5]",
+          "functionToolsAreScopedAndFailuresRetainKnownUsage(String)[6]",
+          "functionToolsAreScopedAndFailuresRetainKnownUsage(String)[7]",
+          "functionToolsAreScopedAndFailuresRetainKnownUsage(String)[8]",
+          "functionToolsAreScopedAndFailuresRetainKnownUsage(String)[9]",
+          "functionToolsAreScopedAndFailuresRetainKnownUsage(String)[10]",
+          "functionToolsAreScopedAndFailuresRetainKnownUsage(String)[11]",
+          "functionToolsAreScopedAndFailuresRetainKnownUsage(String)[12]",
           "reviewerCannotIgnoreAnExplicitRequestedActivityEvenWithOnlyJsonObjectSupport",
+          "classroomChecksTheVisibleCodeAndTheChosenHintLevel(String)[1]",
+          "classroomChecksTheVisibleCodeAndTheChosenHintLevel(String)[2]",
+          "classroomChecksTheVisibleCodeAndTheChosenHintLevel(String)[3]",
+          "classroomChecksTheVisibleCodeAndTheChosenHintLevel(String)[4]",
+          "classroomChecksTheVisibleCodeAndTheChosenHintLevel(String)[5]",
+          "classroomChecksTheVisibleCodeAndTheChosenHintLevel(String)[6]",
           "selectedProgrammingAttemptContributesOnlyItsMatchingPublicCompilerObservation",
           "timeoutKeepsUnknownReservationAndDoesNotBlindlyReplay",
           "personalizedReviewSelectsAnActivityWhoseClaimsComeFromTheFrozenCase",
           "slowConfiguredProviderRetainsBoundedLeaseDeadlineAndUnknownDispatchFence",
+          "localQuestionsNeverLeakIntoAProviderRequest",
           "redirectsNeverForwardTheCredentialAndOversizedResponsesAreBounded",
           "learnerTextCannotSelectThePlannerProtocol",
           "cancellationDoesNotWaitForHttpAndLateOutputOnlySettlesUsage",
@@ -2997,6 +3279,7 @@
           "dispatchedCrashIsUnknownButLossOfConfigurationBeforeDispatchReleasesQuota",
           "contextWindowShrinksOptionalExcerptsAndRetainsRequiredLearnerQuestion",
           "personalPlannerCannotDiagnoseAMistakeWithoutAnAdmittedAttempt",
+          "numericContradictionDoesNotBecomeTheLessonOrTheSavedDocument",
           "disabledScopeClosesDispatchedWorkAndKeepsItsUnknownReservation",
           "depthBudgetIsOnTheWireAndProviderCanReturnMoreThanOneThousandTokens",
           "conversationHistorySurvivesACompatibleNewSnapshotAndExcludesRevokedContext",
@@ -3019,15 +3302,23 @@
       },
       {
         "name": "io.typeforge.TutorRuntimeTest",
-        "tests": 16,
+        "tests": 24,
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 10.016,
+        "seconds": 3.621,
         "testCases": [
+          "newestPreferencesAreNotStarvedByTheFirstTwentyNotes",
+          "focusedTutorOnlyProducesBoundedProposals(String)[1]",
+          "focusedTutorOnlyProducesBoundedProposals(String)[2]",
+          "focusedTutorOnlyProducesBoundedProposals(String)[3]",
+          "focusedTutorOnlyProducesBoundedProposals(String)[4]",
+          "focusedTutorOnlyProducesBoundedProposals(String)[5]",
+          "focusedTutorOnlyProducesBoundedProposals(String)[6]",
           "expiredUndispatchedLeaseCanRecoverButOriginalEpochCannotOverwrite",
           "expiredDeadlineAndLeaseAreDistinguishedFromChangedContext",
           "evidenceAnswerIsPersistentExplicitlyNonModelAndCanResumeWithNewObjects",
+          "rejectsForeignConceptAndUnexpectedCodeAtAdmission",
           "queuedAndClaimedCancellationAreIdempotentAndRejectOldResults",
           "answerToDocumentRetainsAllSourcesIsIdempotentAndBecomesStaleOnRevocation",
           "fixedScopePreventsForeignRequestsSnapshotsReleasesAndCursors",
@@ -3049,7 +3340,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 10.71,
+        "seconds": 2.68,
         "testCases": [
           "oldArtifactOnlyContextCannotBypassNaturallyExpiredTransitiveMemory"
         ]
@@ -3060,176 +3351,68 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "seconds": 12.22,
+        "seconds": 5.522,
         "testCases": [
           "explicitSelectionIncludesOlderGradedAttemptsInExactCallerOrder",
           "privateWrongWorkspaceUnfinishedAndInvalidSelectionsNeverPersistASnapshot",
           "authenticatedHttpAcceptsOptionalSelectionAndKeepsSchemaAndCsrfStrict",
           "journalReopensAfterRestartAndRehydratesOnlyPinnedSourcesIncludingAnOlderAttempt"
         ]
-      },
-      {
-        "name": "io.typeforge.artifacts.MaterialPdfTest",
-        "tests": 1,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "seconds": 0.649,
-        "testCases": [
-          "extractsActualTextAndRejectsImageOnlyOrOversizedPageSets"
-        ]
-      },
-      {
-        "name": "io.typeforge.exercise.TextRubricTest",
-        "tests": 7,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "seconds": 0.04,
-        "testCases": [
-          "acceptedTextIsLiteralAndNotRegexOrExecutableInstructions",
-          "caseSensitiveJavaNamesRemainDifferent",
-          "invisibleControlsAndInvalidUnicodeCannotBeSmuggledIntoMatching",
-          "rubricRequiresBoundedPositiveAndNegativeAuthoredExamples",
-          "normalizationExpansionIsBoundedAfterCanonicalization",
-          "declaredNormalizationIsWholeAnswerNfkcWhitespaceAndOptionalRootCase",
-          "normalizationCannotMergePositiveAndNegativeCalibration"
-        ]
-      },
-      {
-        "name": "io.typeforge.ingestion.BoundedDocumentTextTest",
-        "tests": 14,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "seconds": 0.298,
-        "testCases": [
-          "embeddedProgramsAndArchiveTraversalAreRejected",
-          "trackedMovesAndUnresolvedEditsCannotSilentlyDuplicateOrReinterpretTheSource",
-          "overpopulatedArchivesAndMalformedXmlAreRejected",
-          "filenamesCannotCarryHostPathsControlsOrUnlimitedMetadata",
-          "utf8NormalizationPreservesCodeIndentationAndSupplementaryCharacters",
-          "unsupportedFormatsAndFalseExtensionsNeverCreateFakeText",
-          "alternateCompatibilityBranchesAreNeverImportedTwiceAsBodyText",
-          "strictWordNamespaceAndTabsRemainReadable",
-          "actualWordDocumentExtractsParagraphsTablesAndLiteralJavaSymbols",
-          "contentTypesMustBeStructuredAndDeclareTheActualWordPart",
-          "xmlEntitiesCannotReadFilesOrContactExternalEndpoints",
-          "expansionAndXmlDepthAreBounded",
-          "emptyBinaryAndInvalidUtf8AreRejectedWithoutReplacementCharacters",
-          "limitsRejectInsteadOfSilentlyTruncating"
-        ]
-      },
-      {
-        "name": "io.typeforge.learning.InterestApplicationTest",
-        "tests": 1,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "seconds": 20.092,
-        "testCases": [
-          "java17ChecksTheActualLabUnitForBothAnswersAndRunsEveryReviewedPositiveCase"
-        ]
-      },
-      {
-        "name": "io.typeforge.publishing.ContentWorkbenchIntegrationTest",
-        "tests": 15,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "seconds": 22.578,
-        "testCases": [
-          "editingPublishedKnowledgeAppendsAndDoesNotChangeAnExistingCourse",
-          "reviewPinsTitleAndPrivateAnswerInsteadOfOnlyTheKnowledgeBody",
-          "indexAndManifestIntegrityFailuresDoNotPartiallyPublish",
-          "aCapturedReceiptCannotBeReboundToADifferentSource",
-          "registrationAndBodyFieldsCannotGrantEditorialPrivilegeAndCsrfIsRequired",
-          "actualSessionsPublishAndLearnersReadSearchAndGradeWithoutAnswerLeak",
-          "malformedStoredAnswerFailsAsAControlledEditorialConflict",
-          "authorCannotApproveOwnExerciseAndRejectedRevisionRequiresNewVersion",
-          "codeRubricsRequireIndependentReviewAndNeverLeakFromPublicExercise",
-          "demoReviewedFlagsDoNotSatisfyFormalIndependentReview",
-          "concurrentPublishersWithSameActiveRevisionHaveExactlyOneWinner",
-          "manualCaptureComputesHashesPreservesCodeIndentationAndDeduplicates",
-          "staleAuthenticatedEditorSessionCannotIgnoreRoleRevocation",
-          "buildingRequiresApprovedContentAndCompletePrerequisiteKnowledge",
-          "publicationCasHistoryAndRetryPreserveExistingPersonalReleasePins"
-        ]
-      },
-      {
-        "name": "io.typeforge.tutor.LessonActivityCoverageTest",
-        "tests": 3,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "seconds": 0.018,
-        "testCases": [
-          "shortExpertPlanCompletesEveryRequestedActivityUsingFrozenCodeAndLocalEditionAlsoHonorsIt",
-          "orderedRequestsRemainDistinctFromDepthAndFromNegativeOrUnrelatedClauses",
-          "openBriefKeepsChoiceWithOneExpertAndOffersDifferentMovesAcrossSeveralExperts"
-        ]
       }
     ],
     "jar": "backend/target/typeforge-backend-0.6.0-SNAPSHOT.jar",
-    "jarSha256": "72b3e2c9eab204b373919acf624f9ba9b10109b29534a7623abfd1f63ab78329",
+    "jarSha256": "9dc471a3816821e0c71658f61bc78ef570e63eef2b56f0a5099cd83720082257",
     "frontendDist": {
       "schemaVersion": 1,
       "scope": "frontend-dist",
       "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-      "digest": "c8f96a7c43825753d520ea81e900c80f14151d178fbae476da139f959a60942c",
-      "fileCount": 330
+      "digest": "e3dfc7293c013290ad90ba3bdfcb15131f151467e9c06b3f1d23b7bbbcb29af4",
+      "fileCount": 329
     },
-    "frontendInputDigest": "3cfb45a3e6cda4e4b45c859275b00d705b4affa97c71382575792825b0f6247a",
-    "durationSeconds": 700.153
+    "frontendInputDigest": "1d2097875bb2e53670e2d0240ec154de93d7218310f3fb79cb46572eb9c36589",
+    "durationSeconds": 585.141
   },
   "frontend": {
-    "numTotalTestSuites": 30,
-    "numPassedTestSuites": 30,
+    "numTotalTestSuites": 33,
+    "numPassedTestSuites": 33,
     "numFailedTestSuites": 0,
-    "numTotalTests": 84,
-    "numPassedTests": 84,
+    "numTotalTests": 109,
+    "numPassedTests": 109,
     "numFailedTests": 0,
     "numPendingTests": 0,
     "success": true,
     "build": {
       "result": "PASS",
-      "generatedAt": "2026-12-04T13:06:22.002195+00:00",
+      "generatedAt": "2026-12-12T08:24:37.739792+00:00",
       "scope": "Actual npm run check followed by npm run build; prior reports/dist cannot be reused",
       "verificationInputs": {
         "schemaVersion": 1,
         "scope": "frontend",
         "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-        "digest": "3cfb45a3e6cda4e4b45c859275b00d705b4affa97c71382575792825b0f6247a",
-        "fileCount": 117,
+        "digest": "1d2097875bb2e53670e2d0240ec154de93d7218310f3fb79cb46572eb9c36589",
+        "fileCount": 135,
         "extraFiles": [
           "scripts/verify_frontend.py"
         ]
       },
       "inputsUnchanged": true,
       "unitSummary": {
-        "numTotalTestSuites": 30,
-        "numPassedTestSuites": 30,
+        "numTotalTestSuites": 33,
+        "numPassedTestSuites": 33,
         "numFailedTestSuites": 0,
-        "numTotalTests": 84,
-        "numPassedTests": 84,
+        "numTotalTests": 109,
+        "numPassedTests": 109,
         "numFailedTests": 0,
         "numPendingTests": 0,
         "success": true
       },
       "unitFiles": [
         {
-          "name": "frontend/src/App.test.tsx",
-          "tests": 3,
-          "caseNames": [
-            "preserves an authenticated deep link but never carries its private selection across logout",
-            "preserves an authenticated deep link but never carries its private selection across expired session",
-            "preserves an authenticated deep link but never carries its private selection across initial session 401"
-          ]
-        },
-        {
           "name": "frontend/src/api.test.ts",
-          "tests": 14,
+          "tests": 16,
           "caseNames": [
+            "real request boundary keeps same-origin loopback submissions available without a network interface",
+            "real request boundary keeps the offline guard for remote hosts resembling localhost",
             "real request boundary attaches the server CSRF header and replaces it after session rotation",
             "real request boundary reuses one idempotency key after an unknown network outcome without automatic resubmission",
             "real request boundary preserves structured conflict errors and clears private state on demand",
@@ -3247,6 +3430,25 @@
           ]
         },
         {
+          "name": "frontend/src/App.test.tsx",
+          "tests": 3,
+          "caseNames": [
+            "preserves an authenticated deep link but never carries its private selection across logout",
+            "preserves an authenticated deep link but never carries its private selection across expired session",
+            "preserves an authenticated deep link but never carries its private selection across initial session 401"
+          ]
+        },
+        {
+          "name": "frontend/src/codeProposal.test.ts",
+          "tests": 4,
+          "caseNames": [
+            "preserves both sides of a cursor, and only replaces the selected span",
+            "never edits a newer draft, a review or an invalid range",
+            "keeps excerpts bounded and preserves Unicode on both edges",
+            "respects the byte cap and omits the original draft for whole-program requests"
+          ]
+        },
+        {
           "name": "frontend/src/hooks.test.tsx",
           "tests": 5,
           "caseNames": [
@@ -3258,9 +3460,21 @@
           ]
         },
         {
-          "name": "frontend/src/openmaic.test.ts",
-          "tests": 3,
+          "name": "frontend/src/learningRoute.test.tsx",
+          "tests": 5,
           "caseNames": [
+            "matches the requested topic, respects exclusions and avoids unrelated chapter numbers",
+            "opens the recommended exercise only when the destination is practice",
+            "keeps the pending ordered selection after a write conflict and explicitly preserves the newer bookmark",
+            "offers fresh practice and a prerequisite for assisted answers, never acting on another workspace receipt",
+            "adapts the one starter question to the current task and actual learner evidence"
+          ]
+        },
+        {
+          "name": "frontend/src/openmaic.test.ts",
+          "tests": 4,
+          "caseNames": [
+            "paginates multiline explanations without breaking statements or losing Unicode",
             "exports a portable OpenMAIC v1 manifest with complete typed code, source hashes and a remappable discussion roster",
             "keeps author text verbatim and separates only the seeded edition’s exact import header",
             "renders privately ordered evidence, questions and role actions without serializing workspace references"
@@ -3361,6 +3575,24 @@
           ]
         },
         {
+          "name": "frontend/src/components/Studio.test.tsx",
+          "tests": 12,
+          "caseNames": [
+            "preserves whitespace, generics, HTML-like strings and unfinished comments in Java",
+            "keeps Python strings separate from comments and degrades large sources to literal text",
+            "copies the actual insertion without surrounding code and toggles wrapping independently",
+            "shows an actionable fallback on clipboard refusal and resets it on a source change",
+            "preserves native editor refs and temporarily reveals native text for composition",
+            "follows programmatic diagnostic and backwards selections without a keyboard event",
+            "isolates model prose, steps and fenced code without executing HTML or tool-shaped text",
+            "groups the complete course counterexample while keeping the reason outside the code",
+            "shows the reason before the course counterexample without reordering a model answer",
+            "labels demo sources only when rendering the local evidence format",
+            "displays measured counts separately and retains a free-form basis without inventing counts",
+            "moves keyboard focus locally, skips disabled choices and only activates on explicit confirmation"
+          ]
+        },
+        {
           "name": "frontend/src/pages/Account.test.tsx",
           "tests": 1,
           "caseNames": [
@@ -3390,9 +3622,10 @@
         },
         {
           "name": "frontend/src/pages/Home.test.tsx",
-          "tests": 1,
+          "tests": 2,
           "caseNames": [
-            "freezes selected private material versions and previews the outline before any model work can start"
+            "freezes selected private material versions and previews the outline before any model work can start",
+            "keeps the focused classroom control when the personalized recommendation arrives late"
           ]
         },
         {
@@ -3456,29 +3689,22 @@
         "schemaVersion": 1,
         "scope": "frontend-dist",
         "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-        "digest": "c8f96a7c43825753d520ea81e900c80f14151d178fbae476da139f959a60942c",
-        "fileCount": 330
+        "digest": "e3dfc7293c013290ad90ba3bdfcb15131f151467e9c06b3f1d23b7bbbcb29af4",
+        "fileCount": 329
       },
       "commands": [
         "npm run check",
         "npm run build"
       ],
-      "durationSeconds": 39.34
+      "durationSeconds": 55.937
     },
     "unitFiles": [
       {
-        "name": "frontend/src/App.test.tsx",
-        "tests": 3,
-        "caseNames": [
-          "preserves an authenticated deep link but never carries its private selection across logout",
-          "preserves an authenticated deep link but never carries its private selection across expired session",
-          "preserves an authenticated deep link but never carries its private selection across initial session 401"
-        ]
-      },
-      {
         "name": "frontend/src/api.test.ts",
-        "tests": 14,
+        "tests": 16,
         "caseNames": [
+          "real request boundary keeps same-origin loopback submissions available without a network interface",
+          "real request boundary keeps the offline guard for remote hosts resembling localhost",
           "real request boundary attaches the server CSRF header and replaces it after session rotation",
           "real request boundary reuses one idempotency key after an unknown network outcome without automatic resubmission",
           "real request boundary preserves structured conflict errors and clears private state on demand",
@@ -3496,6 +3722,25 @@
         ]
       },
       {
+        "name": "frontend/src/App.test.tsx",
+        "tests": 3,
+        "caseNames": [
+          "preserves an authenticated deep link but never carries its private selection across logout",
+          "preserves an authenticated deep link but never carries its private selection across expired session",
+          "preserves an authenticated deep link but never carries its private selection across initial session 401"
+        ]
+      },
+      {
+        "name": "frontend/src/codeProposal.test.ts",
+        "tests": 4,
+        "caseNames": [
+          "preserves both sides of a cursor, and only replaces the selected span",
+          "never edits a newer draft, a review or an invalid range",
+          "keeps excerpts bounded and preserves Unicode on both edges",
+          "respects the byte cap and omits the original draft for whole-program requests"
+        ]
+      },
+      {
         "name": "frontend/src/hooks.test.tsx",
         "tests": 5,
         "caseNames": [
@@ -3507,9 +3752,21 @@
         ]
       },
       {
-        "name": "frontend/src/openmaic.test.ts",
-        "tests": 3,
+        "name": "frontend/src/learningRoute.test.tsx",
+        "tests": 5,
         "caseNames": [
+          "matches the requested topic, respects exclusions and avoids unrelated chapter numbers",
+          "opens the recommended exercise only when the destination is practice",
+          "keeps the pending ordered selection after a write conflict and explicitly preserves the newer bookmark",
+          "offers fresh practice and a prerequisite for assisted answers, never acting on another workspace receipt",
+          "adapts the one starter question to the current task and actual learner evidence"
+        ]
+      },
+      {
+        "name": "frontend/src/openmaic.test.ts",
+        "tests": 4,
+        "caseNames": [
+          "paginates multiline explanations without breaking statements or losing Unicode",
           "exports a portable OpenMAIC v1 manifest with complete typed code, source hashes and a remappable discussion roster",
           "keeps author text verbatim and separates only the seeded edition’s exact import header",
           "renders privately ordered evidence, questions and role actions without serializing workspace references"
@@ -3610,6 +3867,24 @@
         ]
       },
       {
+        "name": "frontend/src/components/Studio.test.tsx",
+        "tests": 12,
+        "caseNames": [
+          "preserves whitespace, generics, HTML-like strings and unfinished comments in Java",
+          "keeps Python strings separate from comments and degrades large sources to literal text",
+          "copies the actual insertion without surrounding code and toggles wrapping independently",
+          "shows an actionable fallback on clipboard refusal and resets it on a source change",
+          "preserves native editor refs and temporarily reveals native text for composition",
+          "follows programmatic diagnostic and backwards selections without a keyboard event",
+          "isolates model prose, steps and fenced code without executing HTML or tool-shaped text",
+          "groups the complete course counterexample while keeping the reason outside the code",
+          "shows the reason before the course counterexample without reordering a model answer",
+          "labels demo sources only when rendering the local evidence format",
+          "displays measured counts separately and retains a free-form basis without inventing counts",
+          "moves keyboard focus locally, skips disabled choices and only activates on explicit confirmation"
+        ]
+      },
+      {
         "name": "frontend/src/pages/Account.test.tsx",
         "tests": 1,
         "caseNames": [
@@ -3639,9 +3914,10 @@
       },
       {
         "name": "frontend/src/pages/Home.test.tsx",
-        "tests": 1,
+        "tests": 2,
         "caseNames": [
-          "freezes selected private material versions and previews the outline before any model work can start"
+          "freezes selected private material versions and previews the outline before any model work can start",
+          "keeps the focused classroom control when the personalized recommendation arrives late"
         ]
       },
       {
@@ -3704,7 +3980,7 @@
     "integration": {
       "driver": "jsdom with real HTTP; not a graphical browser",
       "status": "PASS",
-      "jarSha256": "72b3e2c9eab204b373919acf624f9ba9b10109b29534a7623abfd1f63ab78329",
+      "jarSha256": "9dc471a3816821e0c71658f61bc78ef570e63eef2b56f0a5099cd83720082257",
       "steps": [
         {
           "name": "register/login/CSRF and workspace creation",
@@ -3811,16 +4087,16 @@
       "runtime": {
         "driver": "dom",
         "jar": "typeforge-backend-0.6.0-SNAPSHOT.jar",
-        "jarSha256": "72b3e2c9eab204b373919acf624f9ba9b10109b29534a7623abfd1f63ab78329",
-        "baseUrl": "http://127.0.0.1:36957",
+        "jarSha256": "9dc471a3816821e0c71658f61bc78ef570e63eef2b56f0a5099cd83720082257",
+        "baseUrl": "http://127.0.0.1:54896",
         "status": "PASS",
         "log": "dom-server.log",
         "verificationInputs": {
           "schemaVersion": 1,
           "scope": "frontend",
           "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-          "digest": "d14a39b13ccaef3388826843cbfbe218c4dc2e1ff235256dd0a95bcd99d5f3d4",
-          "fileCount": 117,
+          "digest": "5c9e1ad05b890b53e1c75f5b177962993f2939e3950874c3d47c500999043c69",
+          "fileCount": 135,
           "extraFiles": [
             "scripts/browser_runtime.py"
           ]
@@ -3828,7 +4104,7 @@
         "editorialFixture": "Two random editors and one separate administrator, real registration/session/startup authorization, disposable database; no production review or student contribution claim",
         "editorialFixtureRegistered": 2,
         "administratorFixtureRegistered": 1,
-        "driverReportSha256": "58fbf9af95f73d95d73b9d884dcd5bc01e08dbaa9ffd8f32675c38e7bba0db2c",
+        "driverReportSha256": "88ae77eb06fff18e4d065639bcc3042a82ac99abd361c7ee2ca41cca6b0beb42",
         "jarUnchanged": true,
         "inputsUnchanged": true,
         "exitCode": 0
@@ -3969,16 +4245,16 @@
       "runtime": {
         "driver": "browser",
         "jar": "typeforge-backend-0.6.0-SNAPSHOT.jar",
-        "jarSha256": "72b3e2c9eab204b373919acf624f9ba9b10109b29534a7623abfd1f63ab78329",
-        "baseUrl": "http://127.0.0.1:47381",
+        "jarSha256": "9dc471a3816821e0c71658f61bc78ef570e63eef2b56f0a5099cd83720082257",
+        "baseUrl": "http://127.0.0.1:53115",
         "status": "PASS",
         "log": "browser-server.log",
         "verificationInputs": {
           "schemaVersion": 1,
           "scope": "frontend",
           "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-          "digest": "d14a39b13ccaef3388826843cbfbe218c4dc2e1ff235256dd0a95bcd99d5f3d4",
-          "fileCount": 117,
+          "digest": "5c9e1ad05b890b53e1c75f5b177962993f2939e3950874c3d47c500999043c69",
+          "fileCount": 135,
           "extraFiles": [
             "scripts/browser_runtime.py"
           ]
@@ -3986,7 +4262,7 @@
         "editorialFixture": "Two random editors and one separate administrator, real registration/session/startup authorization, disposable database; no production review or student contribution claim",
         "editorialFixtureRegistered": 2,
         "administratorFixtureRegistered": 1,
-        "driverReportSha256": "944cac07e94bd16415d490d84af95af56d04cfa18a99a38ab7860e0d5c1df214",
+        "driverReportSha256": "4d351478fba59fab2cfc26f24a0fbb68f13df3e098a071ccf083b75c12ab6042",
         "jarUnchanged": true,
         "inputsUnchanged": true,
         "exitCode": 0
@@ -3999,20 +4275,20 @@
       "schemaVersion": 1,
       "scope": "static",
       "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-      "digest": "ed717384c70ff37f72c182808ea1843b96685265c4ea4be407d5a07962c529e1",
-      "fileCount": 489,
+      "digest": "8935a1c19e9d24d215f4bfb2336c77e1a21631fce4a7b88300fc9df8501839eb",
+      "fileCount": 591,
       "extraFiles": []
     },
     "inputsUnchanged": true,
-    "checksPassed": 859,
+    "checksPassed": 954,
     "errors": [],
-    "operations": 140,
-    "implementedOperations": 140,
+    "operations": 141,
+    "implementedOperations": 141,
     "plannedOperations": 0,
-    "schemas": 238,
+    "schemas": 241,
     "conceptSeeds": 16,
     "frontendReferences": 209,
-    "sqlTables": 94,
+    "sqlTables": 95,
     "expertRoles": 14,
     "toolCapabilities": 18
   },
@@ -4105,6 +4381,14 @@
         "result": "PASS"
       },
       {
+        "check": "V020__learning_route.sql applies on MySQL 8.4.13",
+        "result": "PASS"
+      },
+      {
+        "check": "V021__classroom_assistance.sql applies on MySQL 8.4.13",
+        "result": "PASS"
+      },
+      {
         "check": "draft seeds import",
         "result": "PASS"
       },
@@ -4186,6 +4470,34 @@
       },
       {
         "check": "workspace context fixture 5bf9",
+        "result": "PASS"
+      },
+      {
+        "check": "route belongs to one actual workspace",
+        "result": "PASS"
+      },
+      {
+        "check": "duplicate workspace route rejected",
+        "result": "PASS"
+      },
+      {
+        "check": "orphan learning route rejected",
+        "result": "PASS"
+      },
+      {
+        "check": "route revision must be positive",
+        "result": "PASS"
+      },
+      {
+        "check": "unknown route mode rejected",
+        "result": "PASS"
+      },
+      {
+        "check": "question cannot be pinned to a reading",
+        "result": "PASS"
+      },
+      {
+        "check": "bookmark cannot use a nonexistent concept",
         "result": "PASS"
       },
       {
@@ -4857,14 +5169,14 @@
       "schemaVersion": 1,
       "scope": "schema",
       "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-      "digest": "c6790ec508da70823f8280d493506c666b400a27262e08ee7da863543f8260a8",
-      "fileCount": 23,
+      "digest": "3dd2cb41937d3827b22ea56aa81600df13a2d3a49caf8a3d1a5bb96207b1f440",
+      "fileCount": 25,
       "extraFiles": [
         "scripts/verify_mysql.py"
       ]
     },
     "engine": "MySQL 8.4.13",
-    "tables": 94,
+    "tables": 95,
     "schemaSha256": {
       "V001__baseline.sql": "e1a1cbb328f092f3b7788cfd57d846d526e0cd8a3de3fefde42cf11879b47896",
       "V002__agent_workspace.sql": "1c13efbb02105da2daa8b38898fba87185bb5751c2992fe00c7c501b13abe730",
@@ -4884,7 +5196,9 @@
       "V016__personal_courseware.sql": "88c65a3d3e7510f3d5508b6920d66f10e460691eb1c2ea06a56f04f2d55d9dfd",
       "V017__courseware_study_runs.sql": "7a9c7fd7efd284a7d49ed1a3f5bc38f97e99a497068e20112f6dde76d49b1288",
       "V018__teaching_review_edits.sql": "7f1288e163fc78869ae389a4daa8dea538e0d943f0dc4f512d565646d9852421",
-      "V019__private_learning_materials.sql": "f2004d60b653856bfc93ddfaeb0b9d421c0b8ef45c461988ed93e87c06011cdd"
+      "V019__private_learning_materials.sql": "f2004d60b653856bfc93ddfaeb0b9d421c0b8ef45c461988ed93e87c06011cdd",
+      "V020__learning_route.sql": "59a93a1d40aab91b5a45a862093829aad163245303c7f49f2d588da32dc934d0",
+      "V021__classroom_assistance.sql": "b925ff40cb52afd039891f08b9ead851a966ad8467c9dde239cec055539edba3"
     },
     "seedSha256": "640dd344bbaabcc81491e720c5e2a6e47ba1687f9cdef31c7c6ed71fdf52953f",
     "scope": "All current forward migrations and schema integrity on real MySQL; application HTTP and transaction smoke tests run separately",
@@ -4907,8 +5221,8 @@
       "schemaVersion": 1,
       "scope": "backend",
       "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-      "digest": "592ab357ef32fe0cfaacc77e4e5a08a119bc3fc892180b14066f137be4ebc378",
-      "fileCount": 273,
+      "digest": "d686821dae02cb0ac0c0d120e489c80417a314dc78e8f5bdd2ac71276b76dcb6",
+      "fileCount": 282,
       "extraFiles": [
         "scripts/verify_transaction_isolation.py"
       ]
@@ -4925,7 +5239,7 @@
       "writerCommitted": true
     },
     "inputsUnchanged": true,
-    "durationSeconds": 170.592
+    "durationSeconds": 46.25
   },
   "mysqlEditorial": {
     "result": "PASS",
@@ -4937,8 +5251,8 @@
       "schemaVersion": 1,
       "scope": "backend",
       "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-      "digest": "f9e5cc9d19c98dc046e1f81cc3e671b36469aaf0e6fcc854d6e5a8a12e2cb690",
-      "fileCount": 274,
+      "digest": "859d0d998d31e4d9973b2ab33985f567668cbf72da931f9ad4f9dc05e85c52ce",
+      "fileCount": 283,
       "extraFiles": [
         "scripts/verify_content_mysql.py",
         "scripts/verify_transaction_isolation.py"
@@ -4967,18 +5281,18 @@
     ],
     "engineVersion": "8.4.13",
     "inputsUnchanged": true,
-    "durationSeconds": 110.209
+    "durationSeconds": 72.938
   },
   "mysqlAccountsAndAssets": {
     "result": "PASS",
-    "generatedAt": "2026-12-04T12:25:24.784818+00:00",
+    "generatedAt": "2026-12-12T08:51:56.106546+00:00",
     "scope": "Explicit real-MySQL account lifecycle and private asset HTTP/SQL regression; no external media or model provider claim",
     "verificationInputs": {
       "schemaVersion": 1,
       "scope": "backend",
       "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-      "digest": "2e652e4828e20181c6b699b0828b0c90537946920303cc86c22d851c48192d74",
-      "fileCount": 274,
+      "digest": "8b5129724b7118207e7951f7b7439b94659e35a21677801efe6686fa1b43522e",
+      "fileCount": 283,
       "extraFiles": [
         "scripts/verify_private_modules_mysql.py",
         "scripts/verify_transaction_isolation.py"
@@ -5048,14 +5362,14 @@
   },
   "mysqlV06Modules": {
     "result": "PASS",
-    "generatedAt": "2026-12-04T12:28:49.760399+00:00",
+    "generatedAt": "2026-12-12T08:53:06.306653+00:00",
     "scope": "Actual MySQL 8.4 service, SQL and authenticated HTTP regression for bounded imports, revision diffs, private evaluations, TEXT grading, six Notebook blocks, personal courseware-to-slide production and admin aggregates; compiler replies in this gate are protocol fixtures, not Docker execution evidence",
     "verificationInputs": {
       "schemaVersion": 1,
       "scope": "backend",
       "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-      "digest": "b919eba10a2932cd8b48b4374fbcbd5177d711fc956becc40b735bdbcae44714",
-      "fileCount": 274,
+      "digest": "2f4e6913367c48c818cae6f01c81d160d250c7709355edbf395985195748d98a",
+      "fileCount": 283,
       "extraFiles": [
         "scripts/verify_transaction_isolation.py",
         "scripts/verify_v06_modules_mysql.py"
@@ -5269,7 +5583,7 @@
         ]
       }
     ],
-    "durationSeconds": 218.945
+    "durationSeconds": 233.782
   },
   "compilerPython": {
     "result": "PASS",
@@ -5282,7 +5596,7 @@
       "schemaVersion": 1,
       "scope": "compiler",
       "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-      "digest": "e073a65e242cd7aefe765b828699752c1cc042899e0f95fd4f36e0d8f6d04e9f",
+      "digest": "b86335d9ef79df78e7de790d65d71e6cd6241c0a6b830077ec6bbdda43d1693f",
       "fileCount": 11,
       "extraFiles": [
         "scripts/record_verification.py"
@@ -5293,7 +5607,7 @@
   "verificationGuards": {
     "result": "PASS",
     "scope": "Offline verification regressions using temporary Git trees and stub subprocesses: stale reports, changed inputs/JAR, missing suites/cases and failed drivers; no actual Maven/browser/MySQL claim",
-    "tests": 23,
+    "tests": 27,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
@@ -5301,8 +5615,8 @@
       "schemaVersion": 1,
       "scope": "static",
       "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-      "digest": "ed717384c70ff37f72c182808ea1843b96685265c4ea4be407d5a07962c529e1",
-      "fileCount": 489,
+      "digest": "8935a1c19e9d24d215f4bfb2336c77e1a21631fce4a7b88300fc9df8501839eb",
+      "fileCount": 591,
       "extraFiles": [
         "scripts/record_verification.py"
       ]
@@ -6125,24 +6439,24 @@
           "result": "PASS"
         }
       ],
-      "startedAt": "2026-12-04T13:19:46.323517+00:00",
+      "startedAt": "2026-12-12T08:59:49.035386+00:00",
       "verificationInputs": {
         "schemaVersion": 1,
         "scope": "backend",
         "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-        "digest": "4fcfc5bb6127c59d63bd83cbad53ae2af780c35788efc2a5daf4f63ad88be8de",
-        "fileCount": 273,
+        "digest": "74658b37b68e8b401c3552cfb92970f27cb67a4ffd7eeff263ff8637302513b4",
+        "fileCount": 282,
         "extraFiles": [
           "scripts/smoke_runtime.py"
         ]
       },
-      "jarSha256": "72b3e2c9eab204b373919acf624f9ba9b10109b29534a7623abfd1f63ab78329",
+      "jarSha256": "9dc471a3816821e0c71658f61bc78ef570e63eef2b56f0a5099cd83720082257",
       "engine": "H2 persistent file (not MySQL)",
       "unexpectedLogErrors": [],
       "inputsUnchanged": true,
-      "finishedAt": "2026-12-04T13:22:33.126300+00:00",
+      "finishedAt": "2026-12-12T09:00:51.780585+00:00",
       "scope": "Real HTTP authentication, learning/artifact/evidence linkage and process-restart persistence; no model/media/compiler adapters are simulated",
-      "httpRequests": 284,
+      "httpRequests": 264,
       "shutdown": "graceful process termination and restart against the same database"
     },
     "mysql": {
@@ -7035,24 +7349,24 @@
           "result": "PASS"
         }
       ],
-      "startedAt": "2026-12-04T13:19:46.327412+00:00",
+      "startedAt": "2026-12-12T08:59:15.313195+00:00",
       "verificationInputs": {
         "schemaVersion": 1,
         "scope": "backend",
         "algorithm": "SHA-256 of sorted relative path + NUL + file SHA-256 + LF",
-        "digest": "4fcfc5bb6127c59d63bd83cbad53ae2af780c35788efc2a5daf4f63ad88be8de",
-        "fileCount": 273,
+        "digest": "74658b37b68e8b401c3552cfb92970f27cb67a4ffd7eeff263ff8637302513b4",
+        "fileCount": 282,
         "extraFiles": [
           "scripts/smoke_runtime.py"
         ]
       },
-      "jarSha256": "72b3e2c9eab204b373919acf624f9ba9b10109b29534a7623abfd1f63ab78329",
+      "jarSha256": "9dc471a3816821e0c71658f61bc78ef570e63eef2b56f0a5099cd83720082257",
       "engine": "MySQL 8.4.13",
       "unexpectedLogErrors": [],
       "inputsUnchanged": true,
-      "finishedAt": "2026-12-04T13:22:35.826049+00:00",
+      "finishedAt": "2026-12-12T09:01:27.634468+00:00",
       "scope": "Real HTTP authentication, learning/artifact/evidence linkage and process-restart persistence; no model/media/compiler adapters are simulated",
-      "httpRequests": 288,
+      "httpRequests": 271,
       "shutdown": "graceful process termination and restart against the same database"
     }
   },

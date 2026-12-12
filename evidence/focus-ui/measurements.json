@@ -1,0 +1,279 @@
+{
+  "result": "PASS",
+  "gitBase": "7cbe30b180b22ccece73e4a751288a2a95306b5f",
+  "includesLocalChanges": true,
+  "jarSha256": "3628f2c2bd9bb0df751573244c7fd7cb7ef9cbb123027f42a4504abd11dbe678",
+  "beforeJarSha256": "f206b4961dba08045a71ee1a14f4f1069bbc3fabf9d16d4f1bf65624dc9808d7",
+  "scope": "Local disposable accounts, packaged app. Chromium viewport sizes in CSS pixels, Qwen3-0.6B-Q8_0 and sandboxed Java and Python. No external provider, real mobile device or production verification.",
+  "unchangedLogin": {
+    "Auth.tsx": "a1a8ea6abf6dc3686b46b603c6c9d2d29e4525302d632335e0f763a3dfe54957",
+    "screenshot1440x940": "cc6c8995dd8b4f457a8b4d2c475e063e146ebc8665f1f9726a14c9a457e5cab7"
+  },
+  "sameSampleBeforeAfter": [
+    {
+      "viewport": [
+        1440,
+        940
+      ],
+      "courseTop": [
+        508,
+        389
+      ],
+      "lessonTop": [
+        511,
+        188
+      ]
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "courseTop": [
+        508,
+        389
+      ],
+      "lessonTop": [
+        511,
+        188
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "courseTop": [
+        970,
+        407
+      ],
+      "lessonTop": [
+        463,
+        148
+      ]
+    },
+    {
+      "viewport": [
+        320,
+        640
+      ],
+      "courseTop": [
+        1085,
+        407
+      ],
+      "lessonTop": [
+        535,
+        148
+      ]
+    }
+  ],
+  "browser": "159.0.8154.6",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 940,
+      "sheetTop": 188,
+      "inputBottom": 910
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "sheetTop": 188,
+      "inputBottom": 738
+    },
+    {
+      "width": 1100,
+      "height": 768,
+      "sheetTop": 188,
+      "inputBottom": 738
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "sheetTop": 188,
+      "inputBottom": 738
+    },
+    {
+      "width": 768,
+      "height": 880,
+      "sheetTop": 188,
+      "inputBottom": 850
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "sheetTop": 148,
+      "inputBottom": 764
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "sheetTop": 149,
+      "inputBottom": 660
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "sheetTop": 149,
+      "inputBottom": 560
+    }
+  ],
+  "checks": [
+    "Profile switcher, tools and prompt menu close and return focus",
+    "Question and submit button fit the mobile viewport after switching twice",
+    "Courseware placement, unobstructed composer and drafts across eight sizes",
+    "Shortcuts select without sending. Completion and full file apply and undo. Review closes with Escape."
+  ],
+  "editorRequests": [
+    {
+      "intent": "COMPLETE_JAVA",
+      "mode": "EVIDENCE_ONLY",
+      "hasEditor": true
+    },
+    {
+      "intent": "REVIEW_JAVA",
+      "mode": "EVIDENCE_ONLY",
+      "hasEditor": true
+    },
+    {
+      "intent": "WRITE_JAVA",
+      "mode": "EVIDENCE_ONLY",
+      "hasEditor": false
+    }
+  ],
+  "regression": {
+    "frontend": 109,
+    "java": 538,
+    "browser": 25,
+    "dom": 24,
+    "mysql": {
+      "engine": "MySQL 8.4.13",
+      "checks": 177,
+      "http": 272
+    },
+    "h2": {
+      "engine": "H2 persistent file (not MySQL)",
+      "checks": 162,
+      "http": 259
+    },
+    "upgrade-demo": true,
+    "upgrade-tutor": true
+  },
+  "mysqlRoute": {
+    "checks": [
+      "G12 then G14 from goal to editable outline, no automatic model or study task",
+      "Phone lesson, route and page picker",
+      "Diagnosis jumps to a specific exercise, server bookmark retains exact question",
+      "Second browser reopens exact practice without original storage",
+      "Incorrect answer to contextual tutor, no implicit file attachments",
+      "Different exercise from the same chapter opens",
+      "Tutor advice updates from one failed attempt to an independently solved variant without resending the answer",
+      "Independent correct variant opens the matching seven-step G12 project",
+      "Changing mode preserves ordered goals and bookmark",
+      "Two browsers reject a stale edit, preserve the draft and explicitly reconcile the latest revision"
+    ],
+    "nextActivity": [
+      "practice",
+      "lab"
+    ]
+  },
+  "mysqlCoach": [
+    "tab context preserved",
+    "preference preview, edit, save and revoke",
+    "grounded next activity",
+    "Completion token contrast in both light and dark themes",
+    "completion inserted at cursor and undone",
+    "stale code cannot apply",
+    "review and whole file preview, replace, undo",
+    "phone draft preserved and five viewport widths"
+  ],
+  "studio": [
+    "Desktop to 320px with 25 consecutive frame measurements",
+    "Home and gallery, search, keyboard focus vs activation, theme, saved view and reduced motion",
+    "Goal keyboard submission, lesson outline, reading, page controls and responsive layout",
+    "Real PECS reply, exact clipboard, source wrapping, follow-up without submitting or losing draft",
+    "Editor font metrics, both scroll axes, composition events, forced colours and Tab exit",
+    "Fixed Java diagnostic selects the failing line and cannot target a modified draft"
+  ],
+  "modelChecks": [
+    "tab context preserved",
+    "preference preview, edit, save and revoke",
+    "grounded next activity",
+    "Completion token contrast in both light and dark themes",
+    "completion inserted at cursor and undone",
+    "phone draft preserved and five viewport widths",
+    "Review conclusion first, expandable complete counterexample and unchanged editor",
+    "review catches the rejected upper bound write and gives a counterexample",
+    "whole program includes List import, replaces the draft only after confirmation and supports undo"
+  ],
+  "modelCodeContrast": {
+    "light": 6.61,
+    "dark": 6.61
+  },
+  "modelOutputOrigins": {
+    "PROFILE": "MODEL_STRUCTURED",
+    "NEXT_STEP": "MODEL_STRUCTURED",
+    "COMPLETE_JAVA": "MODEL_STRUCTURED",
+    "REVIEW_JAVA": "COURSE",
+    "WRITE_JAVA": "MODEL_STRUCTURED"
+  },
+  "tutorCourseCorrection": true,
+  "isolatedPrograms": [
+    {
+      "language": "JAVA",
+      "mode": "COMPILE_AND_RUN",
+      "toolchain": "javac 17.0.21.1",
+      "debriefPhase": "RUN",
+      "status": "SUCCEEDED"
+    },
+    {
+      "language": "JAVA",
+      "mode": "COMPILE_AND_RUN",
+      "toolchain": "javac 17.0.21.1",
+      "debriefPhase": "TYPE_WARNING",
+      "status": "SUCCEEDED"
+    },
+    {
+      "language": "PYTHON",
+      "mode": "COMPILE_AND_RUN",
+      "toolchain": "Python 3.10.12",
+      "debriefPhase": "RUN",
+      "status": "SUCCEEDED"
+    }
+  ],
+  "confirmedCompletionRun": {
+    "mode": "COMPILE_AND_RUN",
+    "language": "JAVA",
+    "output": "5\n",
+    "phase": "SUCCEEDED"
+  },
+  "offlineViewer": {
+    "scenes": 30,
+    "imagesViewed": 56,
+    "pairs": 13,
+    "widths": [
+      1024,
+      768,
+      390,
+      320
+    ],
+    "errors": [],
+    "network": [],
+    "duration": 37.88,
+    "status": "PASS"
+  },
+  "recording": {
+    "width": 1440,
+    "height": 940,
+    "duration": "37.880000",
+    "nb_frames": "947"
+  },
+  "servedAsset": "a649f7fb5f215646955bdac727530bbb2c957333f7cd42c91e5dfb0cbf5c8e66",
+  "sampleLesson": "PECS",
+  "references": [
+    "https://github.com/bilalgursen/liquid-glass",
+    "https://liquidglass.onemorethink.dev/docs/popover",
+    "https://reactbits.dev/c/components",
+    "https://github.com/uiverse-io/galaxy"
+  ]
+}

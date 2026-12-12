@@ -1,16 +1,20 @@
+import { BrandMark, catchLight } from './components/Interaction';
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   BookOpen,
-  CheckSquare,
   FlaskConical,
-  FolderPen,
-  ListChecks,
   LogOut,
   Menu,
   MessageSquare,
   NotebookPen,
   Plus,
   Settings2,
+  LayoutGrid,
+  PanelsTopLeft,
+  GraduationCap,
+  FilePenLine,
+  Layers3,
+  ListTodo,
   X,
   ChevronDown,
   PanelLeftClose,
@@ -63,14 +67,14 @@ const Operations = lazy(() =>
 
 const navigation: [Route, string, typeof BookOpen][] = [
   ['home', '学习首页', House],
-  ['courses', '我的课堂', BookOpen],
+  ['courses', '我的课堂', GraduationCap],
   ['projects', '项目实训', Blocks],
   ['library', '资料库', FolderOpen],
-  ['learn', '学练课堂', BookOpen],
-  ['practice', '题库与作答记录', CheckSquare],
-  ['progress', '进度与复习', ListChecks],
+  ['learn', '学练课堂', PanelsTopLeft],
+  ['practice', '题库与作答记录', ListTodo],
+  ['progress', '进度与复习', BarChart3],
   ['lab', '类型实验', FlaskConical],
-  ['studio', '作品与错题集', FolderPen],
+  ['studio', '作品与错题集', FilePenLine],
   ['tutor', '导师与证据任务', MessageSquare],
   ['agents', '学习创作任务', Workflow],
   ['memory', '笔记与记忆', NotebookPen],
@@ -292,7 +296,8 @@ function SignedIn({
     return (
       <main className="onboard">
         <div className="brand">
-          <span className="brand-mark">{'<T>'}</span>TypeForge
+          <BrandMark />
+          TypeForge
         </div>
         <h1>给学习留一个空间。</h1>
         <p className="muted">把练习、规则、笔记和作品放在一起，让每一步可以接着往下走。</p>
@@ -456,6 +461,71 @@ function WorkspaceShell({
       (id !== 'operations' ||
         (session.roles.includes('ADMIN') && capabilities.enabled.includes('OPERATIONS_METRICS'))),
   );
+  const toolMenu = useRef<HTMLDetailsElement>(null);
+  const profileMenu = useRef<HTMLDetailsElement>(null);
+  const closeMenus = () => {
+    for (const menu of [toolMenu.current, profileMenu.current]) if (menu) menu.open = false;
+  };
+  useEffect(() => {
+    closeMenus();
+    const outside = (e: Event) => {
+      for (const menu of [toolMenu.current, profileMenu.current])
+        if (menu?.open && e.target instanceof Node && !menu.contains(e.target)) menu.open = false;
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const current = [toolMenu.current, profileMenu.current].find((m) => m?.open);
+      if (current) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeMenus();
+        current.querySelector('summary')?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    document.addEventListener('keydown', escape, true);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+      document.removeEventListener('keydown', escape, true);
+    };
+  }, [locationState.route, mobileOpen]);
+  const shortNames: Partial<Record<Route, string>> = {
+    practice: '练习',
+    progress: '进度',
+    studio: '作品',
+    library: '资料库',
+    tutor: '导师',
+    agents: '创作任务',
+    learn: '返回课堂',
+    memory: '笔记',
+    lab: '实验室',
+  };
+  function navLink(route: Route) {
+    const item = visibleNavigation.find(([id]) => id === route);
+    if (!item) return null;
+    const [id, label, Icon] = item;
+    const current = locationState.route === id;
+    return (
+      <a
+        key={id}
+        href={'#' + id}
+        title={label}
+        aria-label={label}
+        aria-current={current ? 'page' : undefined}
+        className={current ? 'active' : ''}
+        onClick={() => {
+          menuNavigation.current = mobileOpen;
+          closeMenus();
+          setMobileOpen(false);
+        }}
+      >
+        <Icon size={18} strokeWidth={1.8} />
+        <span className="nav-label">{shortNames[id] || label}</span>
+      </a>
+    );
+  }
   const selected = navigation.find((n) => n[0] === locationState.route)?.[1] || '偏好与能力';
   return (
     <WorkspaceContext.Provider
@@ -483,6 +553,7 @@ function WorkspaceShell({
       }}
     >
       <div
+        onPointerMove={catchLight}
         className={`app-layout route-${locationState.route} ${collapsed ? 'nav-collapsed' : ''}`}
       >
         {searchOpen && <CommandPalette onClose={() => setSearchOpen(false)} />}
@@ -512,9 +583,9 @@ function WorkspaceShell({
             if (e.key === 'Tab') {
               const controls = Array.from(
                 e.currentTarget.querySelectorAll<HTMLElement>(
-                  'button:not(:disabled),a[href],select',
+                  'button:not(:disabled),a[href],select,summary',
                 ),
-              );
+              ).filter((el) => el.offsetWidth > 0);
               const first = controls[0],
                 last = controls.at(-1);
               if (e.shiftKey && document.activeElement === first) {
@@ -528,7 +599,7 @@ function WorkspaceShell({
           }}
         >
           <div className="brand">
-            <span className="brand-mark">{'<T>'}</span>
+            <BrandMark />
             <span className="brand-name">TypeForge</span>
             <button
               className="mobile-only icon-button"
@@ -539,113 +610,105 @@ function WorkspaceShell({
             </button>
           </div>
           <div className="sidebar-quick-actions">
-            <a className="new-learning" href="#home">
+            <a
+              className="new-learning"
+              href="#home"
+              aria-label="新建学习"
+              title="新建学习 · Ctrl J"
+              onClick={() => {
+                setMobileOpen(false);
+                document.getElementById('learning-intent')?.focus();
+              }}
+            >
               <Sparkles size={18} />
               <span>新建学习</span>
               <kbd>Ctrl J</kbd>
             </a>
-            <button className="sidebar-search" onClick={() => setSearchOpen(true)}>
-              <Search size={17} />
-              <span>搜索</span>
-              <kbd>Ctrl K</kbd>
-            </button>
-          </div>
-          <div className="workspace-picker">
-            <label htmlFor="workspace-select">当前工作空间</label>
-            <div className="select-wrap">
-              <select
-                id="workspace-select"
-                value={workspace.id}
-                onChange={(e) => {
-                  choose(e.target.value);
-                  setMobileOpen(false);
-                  requestAnimationFrame(() =>
-                    document.getElementById('main-content')?.focus({ preventScroll: true }),
-                  );
-                }}
-              >
-                {workspaces.map((w) => (
-                  <option key={w.id} value={w.id}>
-                    {w.title}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown size={14} />
-            </div>
-            <button
-              className="text-button small"
-              onClick={() => {
-                setMobileOpen(false);
-                create();
-              }}
-            >
-              <Plus size={15} />
-              新建工作空间
-            </button>
           </div>
           <nav aria-label="学习导航">
-            {visibleNavigation
-              .filter(([id]) =>
-                ['home', 'courses', 'projects', 'studio', 'progress', 'library'].includes(id),
-              )
-              .map(([id, label, Icon]) => (
-                <a
-                  href={`#${id}`}
-                  key={id}
-                  className={locationState.route === id ? 'active' : ''}
-                  aria-current={locationState.route === id ? 'page' : undefined}
-                  onClick={() => {
-                    menuNavigation.current = mobileOpen;
-                    setMobileOpen(false);
-                  }}
-                >
-                  <Icon size={19} />
-                  <span className="nav-label">{label}</span>
-                </a>
-              ))}
-            <details
-              className="nav-advanced"
-              open={[
-                'learn',
+            {(
+              [
+                'home',
+                'courses',
                 'practice',
-                'lab',
-                'tutor',
-                'agents',
-                'memory',
-                'content',
-                'evaluation',
-                'operations',
-              ].includes(locationState.route)}
-            >
-              <summary>
-                <span className="nav-label">学习与创作工具</span>
-                <ChevronDown size={14} />
+                'projects',
+                'progress',
+                'library',
+                'studio',
+              ] as Route[]
+            ).map(navLink)}
+            <details className="nav-advanced" ref={toolMenu} name="sidebar-tools">
+              <summary title="更多工具">
+                <LayoutGrid size={18} />
+                <span className="nav-label">更多工具</span>
+                <ChevronDown size={13} />
               </summary>
-              {visibleNavigation
-                .filter(
-                  ([id]) =>
-                    !['home', 'courses', 'projects', 'studio', 'progress', 'library'].includes(id),
-                )
-                .map(([id, label, Icon]) => (
-                  <a
-                    href={`#${id}`}
-                    key={id}
-                    className={locationState.route === id ? 'active' : ''}
-                    aria-current={locationState.route === id ? 'page' : undefined}
-                    onClick={() => {
-                      menuNavigation.current = mobileOpen;
-                      setMobileOpen(false);
-                    }}
-                  >
-                    <Icon size={17} />
-                    <span className="nav-label">{label}</span>
-                  </a>
-                ))}
+              <div className="nav-palette">
+                {(
+                  [
+                    ['课堂', ['learn', 'lab', 'tutor']],
+                    ['整理与创作', ['memory', 'agents']],
+                    ['管理', ['content', 'evaluation', 'operations']],
+                  ] as [string, Route[]][]
+                ).map(([title, routes]) => {
+                  const links = routes.map(navLink).filter(Boolean);
+                  return links.length ? (
+                    <div key={title}>
+                      <strong>{title}</strong>
+                      {links}
+                    </div>
+                  ) : null;
+                })}
+              </div>
             </details>
           </nav>
           <div className="sidebar-bottom">
+            <details ref={profileMenu} className="profile-menu" name="sidebar-tools">
+              <summary title="学习档案">
+                <Layers3 size={17} />
+                <span className="nav-label">学习档案</span>
+                <ChevronDown size={13} />
+              </summary>
+              <div className="workspace-picker">
+                <label htmlFor="workspace-select" className="sr-only">
+                  当前学习档案
+                </label>
+                <div className="select-wrap">
+                  <select
+                    id="workspace-select"
+                    value={workspace.id}
+                    onChange={(e) => {
+                      choose(e.target.value);
+                      setMobileOpen(false);
+                      requestAnimationFrame(() =>
+                        document.getElementById('main-content')?.focus({ preventScroll: true }),
+                      );
+                    }}
+                  >
+                    {workspaces.map((w) => (
+                      <option key={w.id} value={w.id}>
+                        {w.title}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown size={14} />
+                </div>
+                <button
+                  className="text-button small"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    create();
+                  }}
+                >
+                  <Plus size={15} />
+                  添加学习档案
+                </button>
+              </div>
+            </details>
             <a
               href="#settings"
+              aria-label="偏好与能力"
+              title="偏好设置"
               onClick={() => {
                 menuNavigation.current = mobileOpen;
                 setMobileOpen(false);
@@ -654,7 +717,7 @@ function WorkspaceShell({
               className={locationState.route === 'settings' ? 'active' : ''}
             >
               <Settings2 size={18} />
-              <span className="nav-label">偏好与能力</span>
+              <span className="nav-label">偏好设置</span>
             </a>
             <div className="account">
               <span className="avatar">{session.username.slice(0, 1).toUpperCase()}</span>
@@ -701,11 +764,13 @@ function WorkspaceShell({
               >
                 {collapsed ? <PanelLeftOpen size={19} /> : <PanelLeftClose size={19} />}
               </button>
-              <span>学习工作台</span>
-              <span className="separator">/</span>
-              <strong>{selected}</strong>
+              {locationState.route !== 'learn' && (
+                <strong>{shortNames[locationState.route] || selected}</strong>
+              )}
             </div>
+            {locationState.route === 'learn' && <div id="lesson-toolbar" />}
             <button
+              title="搜索 · Ctrl K"
               className="topbar-search icon-button"
               aria-label="搜索课程与作品"
               onClick={() => setSearchOpen(true)}
@@ -782,7 +847,7 @@ function WorkspaceShell({
                 ['home', '首页', House],
                 ['courses', '课堂', BookOpen],
                 ['projects', '实训', Blocks],
-                ['studio', '作品', FolderPen],
+                ['studio', '作品', FilePenLine],
               ] as const
             ).map(([id, label, Icon]) => (
               <a
@@ -799,9 +864,6 @@ function WorkspaceShell({
               <span>更多</span>
             </button>
           </nav>
-          <footer className="workspace-footer">
-            课程：Java 泛型与类型安全 <span>工作空间隔离 · 服务端确认后保存</span>
-          </footer>
         </div>
       </div>
     </WorkspaceContext.Provider>

@@ -1,10 +1,38 @@
 import { webcrypto } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
-import { ApiClient, ApiError, safeSourceUrl } from './api';
+import { ApiClient, ApiError, canTryApi, safeSourceUrl } from './api';
 
 const response = (value: unknown, status = 200) =>
   new Response(JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json' } });
 describe('real request boundary', () => {
+  it('keeps same-origin loopback submissions available without a network interface', async () => {
+    const offline = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    try {
+      for (const hostname of ['localhost', '127.0.0.1', '[::1]'])
+        expect(canTryApi(hostname)).toBe(true);
+      const fetcher = vi
+        .fn<typeof fetch>()
+        .mockResolvedValueOnce(response({ token: 'local', headerName: 'X-CSRF-TOKEN' }))
+        .mockResolvedValueOnce(response({ revision: 2 }));
+      const client = new ApiClient(fetcher, sessionStorage);
+      await expect(
+        client.request('/workspaces/x/learning-path', 'PUT', { revision: 1 }),
+      ).resolves.toEqual({ revision: 2 });
+      expect(fetcher).toHaveBeenCalledTimes(2);
+      expect(fetcher.mock.calls[1][1]?.headers).toMatchObject({ 'X-CSRF-TOKEN': 'local' });
+    } finally {
+      offline.mockRestore();
+    }
+  });
+  it('keeps the offline guard for remote hosts resembling localhost', async () => {
+    const offline = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    try {
+      expect(canTryApi('localhost.example.org')).toBe(false);
+      expect(canTryApi('example.org')).toBe(false);
+    } finally {
+      offline.mockRestore();
+    }
+  });
   it('attaches the server CSRF header and replaces it after session rotation', async () => {
     const fetcher = vi
       .fn<typeof fetch>()

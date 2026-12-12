@@ -1,0 +1,40 @@
+{
+  "result": "FAIL",
+  "reason": "Human review rejected a false explanation of numeric upper bounds and a missing import. Original smoke checks were too weak.",
+  "observations": [
+    {
+      "task": "REVIEW_JAVA",
+      "status": "COMPLETED",
+      "error": null,
+      "answer": "List<Double> 作为反例，检验了 List<? extends Number> 与 List<? super Number> 的编译问题。",
+      "proposal": "List<Double> 无法编译，因为 List<? extends Number> 的 add 方法需要接收 Number 类型，而 List<Double> 不符合该类型要求。",
+      "usage": {
+        "billingState": "SETTLED",
+        "reservedTokens": 0,
+        "usedTokens": 650
+      },
+      "evidence": 1,
+      "originalIntact": true
+    },
+    {
+      "task": "WRITE_JAVA",
+      "status": "COMPLETED",
+      "error": null,
+      "answer": "class Main {\n    public static void main(String[] args) {\n        List<Integer> scores = List.of(5, 8);\n        System.out.println(scores.get(0));\n    }\n}",
+      "proposal": "class Main {\n    public static void main(String[] args) {\n        List<Integer> scores = List.of(5, 8);\n        System.out.println(scores.get(0));\n    }\n}",
+      "usage": {
+        "billingState": "SETTLED",
+        "reservedTokens": 0,
+        "usedTokens": 680
+      },
+      "evidence": 1,
+      "originalIntact": true,
+      "undone": true
+    }
+  ],
+  "ordinaryQuestion": {
+    "result": "FAIL",
+    "question": "PECS 中为什么 List<? extends Number> 可以读出 Number，却不能安全写入 Integer？给一个编译反例。",
+    "scope": "G12, one synthetic MODEL conversation. Checks the observed hierarchy error, sources, metering and saved text. Does not certify arbitrary claims."
+  }
+}
